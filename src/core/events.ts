@@ -1,0 +1,70 @@
+/**
+ * Event bus tipis. Dipakai untuk reaksi berantai (chain reaction), UI, dan
+ * sistem yang tidak boleh saling import langsung.
+ */
+
+export interface GameEvents {
+  'resource:empty': { name: string }
+  'resource:changed': { name: string; value: number; max: number }
+  'score:add': { points: number; total: number }
+  'player:hit': { hp: number }
+  'player:dead': { score: number }
+  'twist:start': { duration: number }
+  'twist:end': { cooldown: number }
+  'modifier:toggle': { key: string; value: boolean | number }
+}
+
+type Handler<T> = (payload: T) => void
+
+export class EventBus<M extends object = Record<string, unknown>> {
+  private map = new Map<string, Set<Handler<never>>>()
+
+  /** Berlangganan. Mengembalikan fungsi unsubscribe. */
+  on<K extends keyof M & string>(type: K, fn: Handler<M[K]>): () => void {
+    let set = this.map.get(type)
+    if (!set) {
+      set = new Set<Handler<never>>()
+      this.map.set(type, set)
+    }
+    set.add(fn as Handler<never>)
+    return () => this.off(type, fn)
+  }
+
+  once<K extends keyof M & string>(type: K, fn: Handler<M[K]>): () => void {
+    const off = this.on(type, (payload) => {
+      off()
+      fn(payload)
+    })
+    return off
+  }
+
+  off<K extends keyof M & string>(type: K, fn: Handler<M[K]>): void {
+    this.map.get(type)?.delete(fn as Handler<never>)
+  }
+
+  emit<K extends keyof M & string>(type: K, payload: M[K]): void {
+    const set = this.map.get(type)
+    if (!set || set.size === 0) return
+    // Snapshot: handler boleh unsubscribe saat event berjalan.
+    for (const fn of [...set]) {
+      try {
+        ;(fn as Handler<M[K]>)(payload)
+      } catch (err) {
+        console.error(`[events] handler "${type}" gagal`, err)
+      }
+    }
+  }
+
+  clear(type?: keyof M & string): void {
+    if (type) this.map.delete(type)
+    else this.map.clear()
+  }
+
+  get count(): number {
+    let n = 0
+    for (const set of this.map.values()) n += set.size
+    return n
+  }
+}
+
+export const events = new EventBus<GameEvents>()
