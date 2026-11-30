@@ -1,4 +1,8 @@
-/** Satu-satunya file "tema". Reskin = tulis ulang file ini, jangan sentuh kode lain. */
+/**
+ * Satu-satunya file "tema". Reskin = tulis ulang file ini, jangan sentuh kode lain.
+ * File ini sengaja lebih dari 200 baris karena isinya data, bukan logika.
+ */
+import type { UpgradeDef } from './systems/upgrades'
 
 export interface Palette {
   bg: string
@@ -11,6 +15,33 @@ export interface Palette {
   good: string
 }
 
+export type PaletteKey = keyof Palette
+
+/** Perilaku musuh yang sudah diimplementasikan di scenes/game/enemies.ts. */
+export type EnemyBehavior = 'chase' | 'dash' | 'shoot' | 'split' | 'boss'
+
+export interface EnemyDef {
+  behavior: EnemyBehavior
+  hp: number
+  speed: number
+  radius: number
+  /** Jumlah sisi bentuk; < 3 = lingkaran. */
+  sides: number
+  color: PaletteKey
+  score: number
+  /** Nilai XP gem yang dijatuhkan. */
+  xp: number
+  /** Bobot peluang spawn. 0 = tidak spawn acak (mis. boss / anak split). */
+  weight: number
+  /** Mulai muncul di gelombang ke-berapa. */
+  fromWave: number
+  fireDelay?: number
+  bulletSpeed?: number
+  dashSpeed?: number
+  splitInto?: string
+  splitCount?: number
+}
+
 export const config = {
   title: 'NEON DRIFT',
   subtitle: 'hackathon starter',
@@ -20,7 +51,7 @@ export const config = {
 
   palette: {
     bg: '#05060a',
-    grid: '#101528',
+    grid: '#16204a',
     fg: '#e8f0ff',
     dim: '#5b6b8c',
     accent: '#3ef0c8',
@@ -29,11 +60,23 @@ export const config = {
     good: '#ffe066',
   } satisfies Palette,
 
+  /** Efek layar. Matikan yang berat bila FPS turun. */
+  fx: {
+    bloom: true,
+    bloomStrength: 0.8,
+    vignette: 0.55,
+    scanlines: 0.07,
+    warpGrid: true,
+    /** Matikan bloom otomatis bila kerja per frame > 14 ms selama 3 detik. */
+    autoDegrade: true,
+  },
+
   texts: {
     play: 'MULAI',
+    platformer: 'DEMO PLATFORMER',
     retry: 'ULANGI',
     menu: 'MENU',
-    hint: 'WASD / panah: gerak  ·  klik / SPACE: tembak  ·  E: REVERSE',
+    hint: 'WASD: gerak  ·  klik / SPACE: tembak  ·  SHIFT: dash  ·  E: reverse  ·  M: suara',
     best: 'TERBAIK',
     score: 'SKOR',
     gameOver: 'GAME OVER',
@@ -44,45 +87,126 @@ export const config = {
     muteOff: 'SUARA: OFF',
     timeLeft: 'WAKTU',
     newBest: 'REKOR BARU',
+    wave: 'GELOMBANG',
+    boss: 'BOS DATANG',
+    bossDown: 'BOS TUMBANG',
+    levelUp: 'NAIK LEVEL',
+    pickUpgrade: 'PILIH UPGRADE',
+    pickHint: 'klik kartu atau tekan 1 / 2 / 3',
+    combo: 'COMBO',
+    level: 'LV',
     debugInvert: 'INV',
     debugOne: 'ONE',
     debugFlip: 'FLIP',
     debugGhost: 'GHOST',
     debugLink: 'LINK',
     tutorial: 'TUTORIAL',
+    platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
+    coins: 'KOIN',
+    levelClear: 'LEVEL SELESAI',
   },
 
-  /** Stat pemain. */
+  /** Stat awal pemain. Upgrade mengubah salinannya, bukan objek ini. */
   player: {
-    radius: 13,
-    speed: 330,
+    radius: 12,
+    speed: 320,
     hp: 3,
-    fireDelay: 0.15,
-    bulletSpeed: 760,
+    maxHp: 3,
+    fireDelay: 0.16,
+    bulletSpeed: 820,
     bulletRadius: 4,
-    bulletLife: 1.1,
-    invulnTime: 1.2,
-    knockback: 240,
+    bulletLife: 0.9,
+    damage: 1,
+    shots: 1,
+    spread: 0.16,
+    pierce: 0,
+    magnet: 110,
+    orbiters: 0,
+    dashSpeed: 1000,
+    dashTime: 0.13,
+    dashCooldown: 0.8,
+    invulnTime: 1.1,
   },
 
-  /** Stat musuh + kurva kesulitan. */
-  enemy: {
-    radius: 15,
-    speed: 92,
-    spawnDelay: 0.85,
-    spawnDelayMin: 0.3,
-    spawnRamp: 0.985,
-    maxAlive: 48,
-    score: 10,
-    contactDamage: 1,
+  /** Arketipe musuh: data saja, perilaku dipilih lewat `behavior`. */
+  enemies: {
+    chaser: { behavior: 'chase', hp: 1, speed: 105, radius: 13, sides: 0, color: 'danger', score: 10, xp: 1, weight: 10, fromWave: 1 },
+    dasher: { behavior: 'dash', hp: 2, speed: 60, radius: 12, sides: 3, color: 'good', score: 20, xp: 2, weight: 5, fromWave: 2, dashSpeed: 560 },
+    shooter: { behavior: 'shoot', hp: 3, speed: 70, radius: 15, sides: 5, color: 'accent2', score: 30, xp: 3, weight: 3, fromWave: 3, fireDelay: 2.2, bulletSpeed: 230 },
+    splitter: { behavior: 'split', hp: 4, speed: 62, radius: 22, sides: 4, color: 'danger', score: 40, xp: 3, weight: 3, fromWave: 4, splitInto: 'mini', splitCount: 3 },
+    mini: { behavior: 'chase', hp: 1, speed: 150, radius: 8, sides: 4, color: 'danger', score: 5, xp: 1, weight: 0, fromWave: 99 },
+    boss: { behavior: 'boss', hp: 90, speed: 42, radius: 44, sides: 8, color: 'danger', score: 1000, xp: 25, weight: 0, fromWave: 99, fireDelay: 1.4, bulletSpeed: 210 },
+  } satisfies Record<string, EnemyDef>,
+
+  /** Ritme permainan: gelombang berdurasi tetap, bos tiap N gelombang. */
+  waves: {
+    duration: 22,
+    bossEvery: 4,
+    spawnDelay: 0.9,
+    spawnDelayMin: 0.18,
+    /** Pengali jeda spawn tiap gelombang (< 1 = makin padat). */
+    ramp: 0.88,
+    maxAlive: 80,
   },
+
+  /** Kurva XP: kebutuhan level n = base * growth^(n-1). */
+  xp: { base: 5, growth: 1.45, gemLife: 12 },
+
+  combo: { window: 2.4, killsPerStep: 6, maxMult: 8 },
 
   /** Mekanik twist contoh: membalik arah musuh + skor ganda. */
-  twist: {
-    duration: 6,
-    cooldown: 12,
-    fleeSpeed: 130,
-    scoreMult: 2,
+  twist: { duration: 6, cooldown: 12, fleeSpeed: 130, scoreMult: 2 },
+
+  /** Pilihan saat naik level. Efek deklaratif terhadap stat pemain. */
+  upgrades: [
+    { id: 'rapid', name: 'Rapid Fire', desc: 'Tembak 18% lebih cepat', effects: [{ stat: 'fireDelay', mul: 0.82, min: 0.04 }] },
+    { id: 'multi', name: 'Split Shot', desc: '+1 peluru per tembakan', max: 5, effects: [{ stat: 'shots', add: 1 }] },
+    { id: 'power', name: 'Overcharge', desc: '+1 damage peluru', effects: [{ stat: 'damage', add: 1 }] },
+    { id: 'pierce', name: 'Piercing', desc: 'Peluru tembus +1 musuh', max: 3, effects: [{ stat: 'pierce', add: 1 }] },
+    { id: 'speed', name: 'Thrusters', desc: 'Gerak 12% lebih cepat', max: 4, effects: [{ stat: 'speed', mul: 1.12 }] },
+    { id: 'magnet', name: 'Magnet', desc: 'Jangkauan tarik gem +50%', max: 4, effects: [{ stat: 'magnet', mul: 1.5 }] },
+    { id: 'dash', name: 'Blink', desc: 'Cooldown dash -25%', max: 3, effects: [{ stat: 'dashCooldown', mul: 0.75, min: 0.2 }] },
+    { id: 'vital', name: 'Vitality', desc: '+1 nyawa maksimum dan pulih 1', max: 3, weight: 0.7, effects: [{ stat: 'maxHp', add: 1 }, { stat: 'hp', add: 1 }] },
+    { id: 'orbit', name: 'Orbit Blade', desc: '+1 pisau yang mengitari kamu', max: 4, weight: 0.8, effects: [{ stat: 'orbiters', add: 1 }] },
+  ] satisfies readonly UpgradeDef[],
+
+  /** Demo platformer (scenes/platform.ts). Level = ASCII, lihat systems/tilemap.ts. */
+  platform: {
+    tile: 30,
+    /** # padat, ^ duri, c koin, P pemain, X pintu keluar. */
+    level: [
+      '################################',
+      '#..............................#',
+      '#...c.c.c.c.c.c.c.c.c.c........#',
+      '#...........................X..#',
+      '#.........................######',
+      '#..............................#',
+      '#...................c.c.c......#',
+      '#..................######......#',
+      '#..............................#',
+      '#............c.c.c.............#',
+      '#...........######.............#',
+      '#..............................#',
+      '#.....c.c......................#',
+      '#....#####.....................#',
+      '#.......................c.c....#',
+      '#..P.........^^^^^^............#',
+      '################################',
+      '################################',
+    ],
+    sprites: {
+      /** Palet karakter sprite -> kunci warna di palette. */
+      palette: { A: 'accent', B: 'bg', F: 'fg', G: 'good' } as Record<string, PaletteKey>,
+      idle: [
+        ['..AAAA..', '.AAAAAA.', '.ABAABA.', '.AAAAAA.', '..AAAA..', '.AAAAAA.', '.A.AA.A.', '..A..A..'],
+        ['........', '..AAAA..', '.AAAAAA.', '.ABAABA.', '.AAAAAA.', '.AAAAAA.', '.A.AA.A.', '..A..A..'],
+      ],
+      run: [
+        ['..AAAA..', '.AAAAAA.', '.ABAABA.', '.AAAAAA.', '..AAAA..', '.AAAAAA.', '..AA.A..', '.A....A.'],
+        ['..AAAA..', '.AAAAAA.', '.ABAABA.', '.AAAAAA.', '..AAAA..', '.AAAAAA.', '.A.AA...', '..A..A..'],
+      ],
+      coin: [['.GG.', 'GFGG', 'GGGG', '.GG.']],
+    },
   },
 
   /**
@@ -101,3 +225,5 @@ export const config = {
 } as const
 
 export type Config = typeof config
+export type EnemyKind = keyof typeof config.enemies
+export type PlayerStats = { -readonly [K in keyof typeof config.player]: number }

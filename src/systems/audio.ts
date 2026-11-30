@@ -1,6 +1,18 @@
 import { readNumber, writeNumber } from '../core/storage'
 
-export type SfxName = 'shoot' | 'hit' | 'hurt' | 'explode' | 'pickup' | 'ui' | 'twist'
+export type SfxName =
+  | 'shoot'
+  | 'hit'
+  | 'hurt'
+  | 'explode'
+  | 'pickup'
+  | 'ui'
+  | 'twist'
+  | 'dash'
+  | 'levelup'
+  | 'boss'
+  | 'jump'
+  | 'coin'
 
 const MUTE_KEY = 'muted'
 const MUSIC_NOTES = [220, 261.63, 329.63, 392, 329.63, 261.63]
@@ -45,32 +57,58 @@ export class AudioSystem {
     }
   }
 
-  sfx(name: SfxName): void {
+  /** `pitch` mengalikan semua frekuensi (mis. naik seiring combo). */
+  sfx(name: SfxName, pitch = 1): void {
     if (!this.ctx || !this.master || this.muted) return
+    const k = Math.max(0.25, Math.min(4, pitch))
+    const t = (type: OscillatorType, f0: number, f1: number, dur: number, vol: number, delay = 0): void =>
+      this.tone(type, f0 * k, f1 * k, dur, vol, delay)
     switch (name) {
       case 'shoot':
-        this.tone('square', 880, 420, 0.08, 0.09)
+        t('square', 880, 420, 0.08, 0.07)
         break
       case 'hit':
-        this.tone('triangle', 560, 240, 0.09, 0.12)
+        t('triangle', 560, 240, 0.09, 0.12)
         break
       case 'hurt':
-        this.tone('sawtooth', 240, 70, 0.28, 0.15)
+        t('sawtooth', 240, 70, 0.28, 0.15)
         this.noise(0.16, 0.1, 900)
         break
       case 'explode':
         this.noise(0.32, 0.22, 1400)
-        this.tone('sine', 130, 40, 0.3, 0.14)
+        t('sine', 130, 40, 0.3, 0.14)
         break
       case 'pickup':
-        this.tone('sine', 660, 1320, 0.12, 0.11)
+        t('sine', 660, 1320, 0.12, 0.11)
         break
       case 'ui':
-        this.tone('sine', 440, 660, 0.07, 0.08)
+        t('sine', 440, 660, 0.07, 0.08)
         break
       case 'twist':
-        this.tone('sawtooth', 160, 720, 0.32, 0.11)
+        t('sawtooth', 160, 720, 0.32, 0.11)
         this.noise(0.2, 0.07, 2200)
+        break
+      case 'dash':
+        this.noise(0.14, 0.12, 3200)
+        t('sine', 300, 900, 0.12, 0.06)
+        break
+      case 'levelup':
+        t('square', 523, 523, 0.1, 0.07)
+        t('square', 659, 659, 0.1, 0.07, 0.09)
+        t('square', 784, 784, 0.1, 0.07, 0.18)
+        t('square', 1047, 1047, 0.22, 0.08, 0.27)
+        break
+      case 'boss':
+        t('sawtooth', 70, 55, 0.9, 0.16)
+        t('sawtooth', 105, 82, 0.9, 0.1)
+        this.noise(0.6, 0.08, 600)
+        break
+      case 'jump':
+        t('square', 300, 620, 0.1, 0.06)
+        break
+      case 'coin':
+        t('square', 988, 988, 0.05, 0.06)
+        t('square', 1319, 1319, 0.14, 0.06, 0.05)
         break
     }
   }
@@ -112,12 +150,12 @@ export class AudioSystem {
     this.musicTimer = null
   }
 
-  private tone(type: OscillatorType, f0: number, f1: number, dur: number, vol: number): void {
+  private tone(type: OscillatorType, f0: number, f1: number, dur: number, vol: number, delay = 0): void {
     const ctx = this.ctx
     const master = this.master
     if (!ctx || !master) return
     try {
-      const now = ctx.currentTime
+      const now = ctx.currentTime + delay
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
       osc.type = type

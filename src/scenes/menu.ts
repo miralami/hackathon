@@ -9,6 +9,7 @@ import { pointRect } from '../systems/collision'
 import type { Rect } from '../systems/collision'
 import { ui } from '../systems/ui'
 import { GameScene } from './game'
+import { PlatformScene } from './platform'
 
 const BTN_W = 240
 const BTN_H = 52
@@ -44,6 +45,7 @@ export class MenuScene implements Scene {
   update(dt: number): void {
     this.time += dt
     if (input.wasPressed('Enter', 'Space')) this.start()
+    if (input.wasPressed('KeyP')) scenes.fadeTo(new PlatformScene())
   }
 
   render(ctx: CanvasRenderingContext2D): void {
@@ -85,6 +87,14 @@ export class MenuScene implements Scene {
     const mute = this.muteRect()
     const hoverPlay = pointRect(input.pos.x, input.pos.y, play)
     const hoverMute = pointRect(input.pos.x, input.pos.y, mute)
+    const plat = this.platRect()
+    const hoverPlat = pointRect(input.pos.x, input.pos.y, plat)
+    ui.button(ctx, plat.x, plat.y, plat.w, plat.h, config.texts.platformer, hoverPlat, { size: 13 })
+    if (hoverPlat && input.mousePressed) {
+      audio.sfx('ui')
+      scenes.fadeTo(new PlatformScene())
+      return
+    }
 
     ui.button(ctx, play.x, play.y, play.w, play.h, config.texts.play, hoverPlay)
     ui.button(
@@ -118,7 +128,7 @@ export class MenuScene implements Scene {
 
   private start(): void {
     audio.sfx('ui')
-    scenes.replace(new GameScene())
+    scenes.fadeTo(new GameScene())
   }
 
   private playRect(): Rect {
@@ -126,9 +136,14 @@ export class MenuScene implements Scene {
     return { x: w / 2 - BTN_W / 2, y: h * 0.55, w: BTN_W, h: BTN_H }
   }
 
+  private platRect(): Rect {
+    const play = this.playRect()
+    return { x: config.view.w / 2 - 100, y: play.y + 66, w: 200, h: 40 }
+  }
+
   private muteRect(): Rect {
     const play = this.playRect()
-    return { x: config.view.w / 2 - 100, y: play.y + 72, w: 200, h: 40 }
+    return { x: config.view.w / 2 - 100, y: play.y + 116, w: 200, h: 40 }
   }
 
   private drawBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number): void {

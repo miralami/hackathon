@@ -109,12 +109,12 @@ export class GameOverScene implements Scene {
 
   private retry(): void {
     audio.sfx('ui')
-    scenes.replace(new GameScene())
+    scenes.fadeTo(new GameScene())
   }
 
   private toMenu(): void {
     audio.sfx('ui')
-    scenes.replace(new MenuScene())
+    scenes.fadeTo(new MenuScene())
   }
 
   private retryRect(): Rect {

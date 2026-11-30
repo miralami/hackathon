@@ -6,8 +6,10 @@ import { audio } from './systems/audio'
 import { juice } from './systems/juice'
 import { modifiers } from './systems/modifiers'
 import { particles } from './systems/particles'
+import { postfx } from './systems/postfx'
 import { tweens } from './systems/tween'
 import { ui } from './systems/ui'
+import { warpGrid } from './systems/warpgrid'
 import { MenuScene } from './scenes/menu'
 
 const canvas = document.querySelector<HTMLCanvasElement>('#game')
@@ -34,6 +36,7 @@ function resize(): void {
   scale = Math.min(w / view.w, h / view.h)
   offX = (w - view.w * scale) / 2
   offY = (h - view.h * scale) / 2
+  postfx.setViewport(offX, offY, scale, dpr)
 }
 
 /** Koordinat layar (clientX/Y) -> koordinat logis game. */
@@ -60,6 +63,7 @@ window.addEventListener('pointerdown', unlock)
 window.addEventListener('keydown', unlock)
 
 resize()
+warpGrid.init(view.w, view.h, 40)
 scenes.push(new MenuScene())
 
 loop.attach(ctx, {
@@ -69,6 +73,8 @@ loop.attach(ctx, {
     tweens.update(dt)
     particles.update(dt)
     juice.update(dt)
+    warpGrid.update(dt)
+    postfx.update(dt)
   },
 
   render(c, alpha) {
@@ -86,10 +92,17 @@ loop.attach(ctx, {
     scenes.render(c, alpha)
     c.restore()
 
+    postfx.apply(c, canvas!)
     juice.renderOverlay(c)
 
+    const fade = scenes.fadeAlpha
+    if (fade > 0) {
+      c.fillStyle = `rgba(0,0,0,${fade})`
+      c.fillRect(0, 0, view.w, view.h)
+    }
+
     if (import.meta.env.DEV) {
-      ui.text(c, `${loop.fps} fps`, view.w - 10, 6, {
+      ui.text(c, `${loop.fps} fps · ${loop.cost.toFixed(1)} ms`, view.w - 10, 6, {
         size: 11,
         color: config.palette.accent,
         alpha: 0.6,
@@ -116,5 +129,7 @@ if (import.meta.env.DEV) {
     audio,
     config,
     modifiers,
+    postfx,
+    warpGrid,
   }
 }

@@ -1,8 +1,14 @@
 /**
  * Scene stack. Pindah layar HANYA lewat SceneManager supaya enter/exit
  * selalu seimbang (dipakai untuk reset state, audio, dsb).
+ *
+ * - `overlay: true` pada scene = scene di bawahnya tetap DIGAMBAR (tapi tidak
+ *   di-update). Dipakai untuk pause, pilihan upgrade, dialog.
+ * - `fadeTo(scene)` = replace dengan transisi gelap (fade out lalu fade in).
  */
 export interface Scene {
+  /** True = scene di bawahnya tetap digambar di belakang scene ini. */
+  overlay?: boolean
   enter?(): void
   update(dt: number): void
   render(ctx: CanvasRenderingContext2D, alpha: number): void
@@ -11,6 +17,10 @@ export interface Scene {
 
 export class SceneManager {
   private stack: Scene[] = []
+  private pending: Scene | null = null
+  private fadeDur = 0.3
+  /** -1..1: negatif = fade in, positif = fade out. 0 = tidak ada fade. */
+  private fadeT = 0
 
   get current(): Scene | null {
     return this.stack[this.stack.length - 1] ?? null
@@ -18,6 +28,11 @@ export class SceneManager {
 
   get depth(): number {
     return this.stack.length
+  }
+
+  /** Alpha overlay hitam transisi (0..1), digambar oleh main.ts. */
+  get fadeAlpha(): number {
+    return Math.min(1, Math.abs(this.fadeT))
   }
 
   push(scene: Scene): void {
@@ -29,6 +44,14 @@ export class SceneManager {
     const old = this.stack.pop()
     old?.exit?.()
     this.push(scene)
+  }
+
+  /** Replace dengan transisi fade. Abaikan bila sedang transisi. */
+  fadeTo(scene: Scene, duration = 0.3): void {
+    if (this.pending) return
+    this.pending = scene
+    this.fadeDur = Math.max(0.01, duration)
+    this.fadeT = 0.0001
   }
 
   pop(): Scene | null {
@@ -44,11 +67,24 @@ export class SceneManager {
   }
 
   update(dt: number): void {
+    if (this.pending) {
+      this.fadeT += dt / this.fadeDur
+      if (this.fadeT >= 1) {
+        const next = this.pending
+        this.pending = null
+        this.reset(next)
+        this.fadeT = -1
+      }
+      return
+    }
+    if (this.fadeT < 0) this.fadeT = Math.min(0, this.fadeT + dt / this.fadeDur)
     this.current?.update(dt)
   }
 
   render(ctx: CanvasRenderingContext2D, alpha: number): void {
-    this.current?.render(ctx, alpha)
+    let start = this.stack.length - 1
+    while (start > 0 && this.stack[start]!.overlay) start--
+    for (let i = Math.max(0, start); i < this.stack.length; i++) this.stack[i]!.render(ctx, alpha)
   }
 }
 

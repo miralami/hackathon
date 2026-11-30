@@ -42,6 +42,13 @@ src/
     recorder.ts         # rekam input per frame, putar ulang sebagai ghost (time loop)
     link.ts             # dua entitas terikat (jarak tetap atau pegas)
     resources.ts        # counter global (nyawa, peluru, energi, waktu) + event saat habis
+    draw.ts             # bentuk neon prosedural + glow ter-cache (pengganti shadowBlur)
+    sprite.ts           # sprite pixel-art dari string ASCII
+    tilemap.ts          # level ASCII -> grid + spawn
+    platformer.ts       # kontroler platformer (coyote, jump buffer, gravitasi terbalik)
+    warpgrid.ts         # grid latar yang melengkung saat ledakan
+    postfx.ts           # bloom, glitch, vignette, scanlines (auto-degrade)
+    upgrades.ts         # deck upgrade berbasis data
   scenes/
     menu.ts             # judul, tombol Mulai, mute toggle
     game.ts             # scene contoh (lihat bagian 4)
@@ -75,7 +82,9 @@ AGENTS.md               # konteks untuk AI (lihat bagian 6)
 | Pembalikan (Roles reversed, Out of control, Delay the inevitable) | `modifiers.invertControls`, input remap, kontrol lewat objek "pawn" yang bisa diganti | Input dibaca lewat lapisan remap, bukan langsung dari tombol |
 | Siklus (Loop, Growth, Evolution, Chain reaction) | `recorder` (ghost), `modifiers.scaleWorld`, `events` | Rekam N detik lalu putar ulang sebagai entitas; reaksi beruntun lewat event bus |
 | Dualitas (Duality, Joined, Indirect, Keep it alive) | `modifiers.worldFlip`, `link`, kontrol tak langsung | Dua keadaan dunia yang bisa ditukar; dua entitas terikat jarak atau pegas |
-| Satu kata (Bubble, Mask, Roots) | `config.ts`, partikel, gambar procedural | Reskin dan metafora visual |
+| Satu kata (Bubble, Mask, Roots) | `config.ts`, `draw`, `sprite`, partikel, `postfx.glitch` | Reskin dan metafora visual |
+| Puzzle-platformer (Different Take, Gravity, One Screen) | `tilemap`, `platformer`, `sprite` | Level ASCII di config; gravitasi negatif untuk dunia terbalik |
+| Progres/pilihan (Growth, Evolution, Sacrifice) | `upgrades`, `scenes/upgrade` (overlay) | Kartu pilihan dengan efek deklaratif |
 | Emosi/narasi (Make me laugh, Lost and found) | `ui` dialog box, juice, teks di `config.ts` | Teks, atmosfer, timing |
 
 Aturan modul: tiap modul di bawah ~100 baris, tanpa dependensi satu sama lain kecuali lewat `events` atau `modifiers`. `modifiers` berupa objek flag sederhana yang dibaca scene; menyalakan satu flag tidak boleh merusak scene lain.

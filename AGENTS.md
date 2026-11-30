@@ -1,104 +1,111 @@
 # AGENTS.md — konteks untuk AI lain
 
-Fondasi game web untuk hackathon 48 jam. Tujuannya: setelah tema keluar, cukup pilih genre dan
-tambah satu mekanik inti, tanpa menyentuh infrastruktur.
+Fondasi game web untuk hackathon 48 jam. Setelah tema keluar: pilih jalur (arena atau
+platformer), ubah `config.ts`, tambah satu mekanik inti. Infrastruktur tidak perlu disentuh.
+**Baca cheat-sheet API di bawah dulu; biasanya tidak perlu membuka file engine.**
 
 ## Batasan keras
 
 - **Nol dependensi runtime.** Dev dependency hanya `vite` + `typescript`.
-- **Tanpa aset eksternal**: tidak ada file gambar/audio/font. Semua visual prosedural (Canvas 2D),
-  semua suara sintetis (Web Audio).
-- Tanpa engine pihak ketiga (Phaser, Three, dll). Matter.js hanya boleh kalau tema benar-benar
-  butuh fisika berat, dan jangan dipasang di awal.
-- `localStorage` dan `AudioContext` selalu dibungkus try/catch: game wajib jalan tanpa keduanya.
+- **Tanpa aset eksternal**: tidak ada file gambar/audio/font. Visual prosedural (`draw`, `sprite`
+  ASCII), suara sintetis (`audio`).
+- Tanpa engine pihak ketiga. Matter.js hanya bila tema butuh fisika berat.
+- `localStorage` dan `AudioContext` selalu dibungkus try/catch.
 
 ## Peta folder
 
 ```
 src/
-  main.ts          bootstrap: canvas, letterbox + DPR, loop, daftar scene, unlock audio
-  config.ts        SATU file tema: judul, teks, warna, stat, flag debug. Reskin = edit file ini.
-  core/
-    loop.ts        fixed timestep 60 Hz + hitStop + timeScale + fps
-    input.ts       keyboard + pointer (mouse/touch), state-based, koordinat logis
-    scene.ts       SceneManager: push/replace/pop/reset + hook enter/update/render/exit
-    events.ts      event bus bertipe (GameEvents) + emit/on/off/once
-    rng.ts         PRNG ber-seed (mulberry32), hashSeed, dailySeed
-    math.ts        clamp/lerp/damp/dist/norm/angle + easing
-    storage.ts     get/set aman, high score
+  main.ts            bootstrap: canvas letterbox+DPR, loop, postfx, fade, unlock audio
+  config.ts          SATU file tema: teks, warna, stat, musuh, gelombang, upgrade, level ASCII, fx
+  core/              loop, input, scene (overlay+fade), events, rng, math, storage
   systems/
-    collision.ts   circle/rect, resolveCircle, SpatialHash
-    particles.ts   pool partikel: burst/trail/ring
-    audio.ts       sfx sintetis + musik arpeggio, mute tersimpan
-    juice.ts       shake, flash, hit-stop, floating text
-    tween.ts       tween properti numerik + delay
-    ui.ts          text/panel/bar/button/measure/dialog
-    modifiers.ts   flag aturan + lapisan remap input (moveX/moveY)
-    resources.ts   counter global (nyawa/peluru/energi/waktu) + event saat habis
-    recorder.ts    rekam frame 60 Hz, sampleAt(t) untuk ghost
-    link.ts        constraint jarak tetap + pegas Hooke
+    draw.ts          bentuk neon: glow (ter-cache, murah), poly, star, ship, ring, line, neon
+    sprite.ts        sprite pixel-art dari string ASCII (+ animasi frame)
+    tilemap.ts       level ASCII -> grid + titik spawn, query tile, gambar tile
+    platformer.ts    kontroler platformer: gravitasi, coyote, jump buffer, gravitasi terbalik
+    warpgrid.ts      grid latar yang melengkung saat ledakan
+    postfx.ts        bloom, glitch, vignette, scanlines (auto-mati bila frame berat)
+    upgrades.ts      deck upgrade berbasis data + efek deklaratif
+    particles.ts     pool partikel: burst/trail/ring
+    juice.ts         shake, flash, hit-stop, punch (zoom), slowMo, floating text
+    audio.ts         sfx sintetis + pitch, musik arpeggio, mute tersimpan
+    collision, tween, ui, modifiers, resources, recorder, link   (lihat tabel)
   scenes/
-    menu.ts        judul, tombol mulai, mute
-    game/          scene contoh (dipecah supaya tiap file kecil)
-      index.ts     GameScene: state, orkestrasi update, urutan render, debug keys
-      context.ts   tipe GameCtx / Enemy / Bullet
-      player.ts    gerak + tembak (termasuk kontrol sentuh)
-      world.ts     musuh, peluru, tabrakan, twist, kematian
-      demo.ts      satelit terikat + ghost rekaman
-      hud.ts       grid, HUD, flag, dialog hint
-    gameover.ts    skor, rekor, ulang/menu
-  entities/
-    entity.ts      Body {x,y,vx,vy,r,alive} + integrate/sweepDead/drawCircle
+    menu.ts          judul, MULAI, DEMO PLATFORMER (atau P), suara
+    game/            DEMO arena survival (boleh dihapus/diganti saat tema keluar)
+      index.ts       GameScene: orkestrasi update + urutan render
+      context.ts     tipe GameCtx / Enemy / Bullet / Gem
+      player.ts      gerak, dash, tembak multi-shot, pisau orbit
+      enemies.ts     spawn berbobot + perilaku (chase/dash/shoot/split/boss) + peluru musuh
+      combat.ts      damage, kill, hit pemain, kematian
+      progress.ts    gem XP, naik level, combo, gelombang + bos, twist (E)
+      demo.ts        satelit terikat, ghost, tombol demo 1..5
+      render.ts      gambar dunia;  hud.ts  HUD + banner
+    upgrade.ts       overlay pilih kartu (generik, dipakai level-up)
+    platform.ts      DEMO puzzle-platformer (level/sprite ASCII, G = balik gravitasi)
+    gameover.ts      skor, rekor, ulang/menu
+  entities/entity.ts Body {x,y,vx,vy,r,alive} + integrate/sweepDead/drawCircle
 ```
+
+## Cheat-sheet API (import dari path di kiri)
+
+| Modul | API |
+|---|---|
+| `core/scene` | `scenes.push(s)`, `replace(s)`, `pop()`, `reset(s)`, `fadeTo(s, dur=0.3)`. Scene `{ overlay?, enter?, update(dt), render(ctx), exit? }`; `overlay: true` = scene bawah tetap digambar |
+| `core/input` | `input.isDown(...codes)`, `wasPressed(...)`, `wasReleased(...)`, `axisX()`, `axisY()`, `pos{x,y}`, `mouseDown`, `mousePressed`, `pointerType` |
+| `core/loop` | `loop.timeScale`, `loop.hitStop(s)`, `loop.fps`, `loop.cost` (ms kerja/frame) |
+| `core/events` | `events.on(type, fn) -> off`, `once`, `emit(type, payload)`. Tipe di `GameEvents` |
+| `core/math` | `clamp lerp damp approach dist dist2 norm angleTo rand randInt randSign TAU` + easing `easeOutCubic easeInCubic easeInOutQuad easeOutBack easeOutElastic` |
+| `core/rng` | `makeRng(seed)` -> `{next, range, int, pick, chance, shuffle, fork}`, `hashSeed(str)`, `dailySeed()` |
+| `core/storage` | `readNumber/writeNumber`, `readJSON/writeJSON`, `getHighScore()`, `submitHighScore(n)` |
+| `systems/draw` | `draw.glow(ctx,x,y,r,color,alpha)`, `circle`, `ring`, `poly(ctx,x,y,r,sides,rot,fill?,stroke?,w)`, `star`, `ship(ctx,x,y,r,angle,fill)`, `line`, `neon(ctx,x,y,r,sides,rot,color,core?)`, `withAlpha(hex,a)` |
+| `systems/sprite` | `makeSprite(rows, {X:'#hex'})`, `makeFrames(frames, pal)`, `frameAt(frames, t, fps)`, `drawSprite(ctx, s, x, y, {scale, flipX, flipY, rot, alpha})` |
+| `systems/tilemap` | `parseLevel(rows, size, solid='#', keep='')` -> `{tiles, spawns}`, `tileAt`, `setTile`, `isSolid`, `solidAt(x,y)`, `charAt(x,y)`, `rectSolid`, `drawTiles(ctx, map, color \| (ctx,ch,x,y,s)=>void)` |
+| `systems/platformer` | `makePlatformBody(cx,cy,w,h)`, `stepPlatformer(body, map, {x, jumpPressed, jumpHeld}, tuning, dt) -> jumped`, `DEFAULT_TUNING` (gravity negatif = terbalik), `centerOf(body)` |
+| `systems/particles` | `particles.burst({x,y,count,color,speed,angle,spread,life,size,drag,gravity,shape:'dot'\|'spark'})`, `trail(x,y,color,size)`, `ring(x,y,color,r)`, `render(ctx)`, `clear()` |
+| `systems/juice` | `juice.shake(n)`, `flash(color,dur,alpha)`, `hitStop(s)`, `punch(0.04)`, `slowMo(scale,sec)`, `text(x,y,str,color)` |
+| `systems/postfx` | `postfx.glitch(amount, dur)`; bloom/vignette/scanlines lewat `config.fx` |
+| `systems/warpgrid` | `warpGrid.impulse(x,y,force,radius)` (negatif = tarik), `render(ctx,color,alpha)`, `reset()` |
+| `systems/audio` | `audio.sfx(name, pitch=1)`: `shoot hit hurt explode pickup ui twist dash levelup boss jump coin`; `toggleMute()` |
+| `systems/upgrades` | `new UpgradeDeck(config.upgrades)`, `deck.draft(n)`, `deck.pick(def, stats)`, `applyEffects(stats, effects)` |
+| `systems/collision` | `circleCircle`, `circleRect`, `rectRect`, `pointRect`, `pointCircle`, `resolveCircle`, `SpatialHash` |
+| `systems/tween` | `tweens.to(obj, {prop: v}, dur, ease)`, `tweens.delay(s, fn)` |
+| `systems/ui` | `ui.text(ctx,str,x,y,{size,color,align,weight,alpha,shadow})`, `panel`, `bar(ctx,x,y,w,h,0..1,{fill})`, `button(..., hovered)`, `measure`, `dialog` |
+| `systems/modifiers` | flag `invertControls oneLife timeLimit worldFlip scaleWorld ghost link`, `toggleModifier(k)`, `moveX()/moveY()` (WAJIB untuk gerak), `worldColors(palette)` |
+| `systems/resources` | `define(name, value, max, countdown)`, `get/set/add/spend/tick`; habis -> event `resource:empty` |
+| `systems/recorder` | `start/capture/sampleAt(t)` untuk ghost time-loop |
+| `systems/link` | `solveLink(a,b,rest,strength)`, `applySpring(a,b,rest,k,damp,dt)`, `drawLink` |
+| `scenes/upgrade` | `scenes.push(new UpgradeScene(choices, onPick, title?))` (overlay kartu generik) |
 
 ## Kontrak inti
 
-- **Loop**: `update(dt)` selalu `dt = 1/60`. Logika tidak boleh ada di `render`.
-- **Scene**: implement `Scene` (`enter?`, `update`, `render`, `exit?`). Pindah layar hanya lewat
-  `scenes.replace()/push()/pop()/reset()`.
-- **Resolusi**: koordinat game selalu 960x540 (`config.view`). Canvas diskalakan dengan letterbox
-  dan `devicePixelRatio`; input sudah dikonversi ke koordinat logis.
-- **Input**: baca state (`isDown`, `wasPressed`, `pos`, `mouseDown`), jangan pasang listener di scene.
-  Gerak wajib lewat `moveX()/moveY()` dari `modifiers` supaya flag `invertControls` berfungsi.
-- **Entity**: array biasa per tipe + `sweepDead()` tiap frame. Tidak perlu ECS.
-- **Tema**: semua string/warna/stat di `config.ts`. Jangan hardcode teks tampilan di scene.
-- **Audio**: `audio.unlock()` dipanggil main.ts pada interaksi pertama; scene cukup `audio.sfx(name)`.
-- **Global update**: `particles`, `tweens`, `juice`, dan `resources.tick` sudah di-update oleh
-  `main.ts`/scene. Scene tidak perlu memanggilnya lagi (kecuali `particles.render(ctx)` di draw).
+- **Loop**: `update(dt)` selalu `dt = 1/60`. Logika tidak boleh di `render`.
+- **Resolusi**: koordinat game selalu 960x540 (`config.view`); input sudah koordinat logis.
+- **Input**: baca state, jangan pasang listener di scene. Gerak lewat `moveX()/moveY()`.
+- **Tema**: string/warna/stat/musuh/upgrade/level di `config.ts`. Warna musuh = kunci palette.
+- **Global update**: `particles`, `tweens`, `juice`, `warpGrid`, `postfx` di-update `main.ts`.
+  Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
+- **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
+- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash), E (twist), M (mute), 1..5 (demo
+  modifier), G/Esc (platformer), P (menu -> platformer), H (dev: hitbox).
 
-## Primitif untuk tema yang mengubah aturan (PLAN §3b)
+## Resep cepat
 
-| Modul | Fungsi | Contoh pakai |
-|---|---|---|
-| `events` | `events.on('resource:empty', ...)`, `emit` | reaksi berantai, skor, UI |
-| `modifiers` | flag `invertControls`, `oneLife`, `timeLimit`, `worldFlip`, `scaleWorld`, `ghost`, `link` | nyalakan satu flag, scene bereaksi |
-| `resources` | `define/get/set/add/spend/tick` | nyawa, peluru, energi, countdown |
-| `recorder` | `start/capture/sampleAt(t)` | ghost time-loop |
-| `link` | `solveLink` (jarak tetap), `applySpring` (pegas) | dua entitas terikat |
+**Musuh baru (arena)**: tambah entri di `config.enemies` (`behavior` salah satu
+`chase|dash|shoot|split|boss`). Perilaku baru = tambah `case` di `scenes/game/enemies.ts` dan
+nama di tipe `EnemyBehavior`.
 
-Aturan: modul-modul ini tidak saling import kecuali lewat `events`. Menyalakan satu flag tidak boleh
-merusak scene lain.
+**Upgrade baru**: tambah objek di `config.upgrades` dengan `effects: [{ stat, add?, mul?, min?, max? }]`.
+`stat` = field di `config.player`. Stat baru perlu dibaca di kode (mis. `g.stats.namaStat`).
 
-Di scene contoh, flag demo dinyalakan dengan tombol **1..5** saat bermain:
-`1` kontrol terbalik, `2` satu nyawa, `3` dunia berbalik, `4` ghost rekaman, `5` dua satelit terikat.
-Nilai awalnya ada di `config.debug`.
+**Level platformer baru**: ubah `config.platform.level` (`#` padat, `^` duri, `c` koin, `P` pemain,
+`X` keluar). Karakter lain otomatis jadi titik spawn di `map.spawns`.
 
-## Menambah hal baru
+**Sprite baru**: tulis grid string + palet huruf -> kunci palette di config, lalu `makeSprite`.
 
-**Musuh baru** (3 langkah):
-1. Tambah tipe di `scenes/game/context.ts` (`interface Enemy`) atau buat array baru.
-2. Tambah spawn + update di `scenes/game/world.ts`, gambar di `scenes/game/hud.ts`.
-3. Tambah stat-nya di `config.enemy` (jangan hardcode angka di scene).
-
-**Upgrade / kartu** (3 langkah):
-1. Tambah daftar `upgrades` di `config.ts` dengan tipe jelas (nama, deskripsi, efek).
-2. Saat naik level, tampilkan 2-3 pilihan pakai `ui.panel` + `ui.button`.
-3. Terapkan efek ke stat pemain (field di scene), bukan mengubah `config` runtime.
-
-**Scene baru** (3 langkah):
-1. Buat `src/scenes/namamu.ts` yang `implements Scene`.
-2. Import di `main.ts` (scene awal) atau di scene lain untuk transisi.
-3. Pindah dengan `scenes.replace(new Namamu())`.
+**Scene baru**: buat `src/scenes/nama.ts` yang `implements Scene`, pindah dengan `scenes.fadeTo(new Nama())`.
+Untuk pause/dialog di atas game: `overlay = true` lalu `scenes.push`.
 
 ## Perintah
 
@@ -111,13 +118,13 @@ npm run preview   # cek hasil build sebagai folder statis
 
 ## Debug
 
-- `import.meta.env.DEV` menyediakan `window.__dev = { loop, scenes, particles, juice, tweens, input, audio, config }`.
-  Hanya ada di dev, tidak ikut build produksi.
-- FPS tampil di kanan atas saat dev.
+- Dev saja: `window.__dev = { loop, scenes, particles, juice, tweens, input, audio, config, modifiers, postfx, warpGrid }`.
+- Pojok kanan atas (dev): FPS dan `ms` kerja per frame. H = hitbox (arena).
+- Uji beban: di konsol, `import('/src/scenes/game/enemies.ts')` lalu `spawnEnemy(__dev.scenes.current, 'chaser', x, y)` berulang.
 
 ## Aturan perubahan
 
 - Ubah per fungsi/file kecil; jangan tulis ulang seluruh file.
-- Jangan menambah library tanpa alasan kuat; kalau perlu, tulis alasannya di PR/commit.
-- Jaga file di bawah ~200 baris. Scene contoh dipecah ke `scenes/game/*` karena itu.
+- Jangan menambah library tanpa alasan kuat.
+- Jaga file logika di bawah ~200 baris (`config.ts` pengecualian karena isinya data).
 - Setelah perubahan: `npm run check` lalu `npm run build` harus bersih.

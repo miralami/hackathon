@@ -24,8 +24,23 @@ export class Juice {
   private flashPeak = 0
   private texts: FloatText[] = []
 
+  /** Zoom sesaat (0.05 = 5%), kembali sendiri. */
+  zoom = 0
+  private slowLeft = 0
+
   shake(amount: number): void {
     this.shakeAmount = Math.min(26, this.shakeAmount + amount)
+  }
+
+  /** Zoom-in kecil yang memantul kembali, untuk momen besar. */
+  punch(amount = 0.04): void {
+    this.zoom = Math.min(0.15, this.zoom + amount)
+  }
+
+  /** Gerak lambat: timeScale = scale selama `seconds` (waktu nyata). */
+  slowMo(scale = 0.3, seconds = 0.4): void {
+    loop.timeScale = Math.min(loop.timeScale, Math.max(0.05, scale))
+    this.slowLeft = Math.max(this.slowLeft, seconds)
   }
 
   flash(color: string, duration = 0.12, alpha = 0.35): void {
@@ -47,6 +62,15 @@ export class Juice {
   }
 
   update(dt: number): void {
+    if (this.slowLeft > 0) {
+      // dt di sini sudah diperlambat; bagi timeScale untuk waktu nyata.
+      this.slowLeft -= dt / Math.max(0.05, loop.timeScale)
+      if (this.slowLeft <= 0) loop.timeScale = 1
+    }
+    if (this.zoom > 0) {
+      this.zoom *= Math.exp(-7 * dt)
+      if (this.zoom < 0.001) this.zoom = 0
+    }
     if (this.shakeAmount > 0) {
       this.shakeAmount *= Math.exp(-8 * dt)
       if (this.shakeAmount < 0.1) this.shakeAmount = 0
@@ -69,6 +93,13 @@ export class Juice {
 
   /** Harus dipanggil di dalam ctx.save() / ctx.restore() pemanggil. */
   applyShake(ctx: CanvasRenderingContext2D): void {
+    if (this.zoom > 0) {
+      const { w, h } = config.view
+      const z = 1 + this.zoom
+      ctx.translate(w / 2, h / 2)
+      ctx.scale(z, z)
+      ctx.translate(-w / 2, -h / 2)
+    }
     if (this.shakeAmount < 0.1) return
     ctx.translate(rand(-1, 1) * this.shakeAmount, rand(-1, 1) * this.shakeAmount)
   }
@@ -105,6 +136,9 @@ export class Juice {
     this.flashLeft = 0
     this.flashPeak = 0
     this.texts.length = 0
+    this.zoom = 0
+    this.slowLeft = 0
+    loop.timeScale = 1
   }
 }
 

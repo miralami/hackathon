@@ -15,6 +15,8 @@ const MAX_STEPS = 5
 export class Loop {
   readonly step: number
   fps = 60
+  /** Rata-rata waktu kerja CPU per frame (ms), update + render. Tidak terpengaruh tab tersembunyi. */
+  cost = 0
   /** 0 = freeze, 1 = normal. */
   timeScale = 1
 
@@ -82,6 +84,7 @@ export class Loop {
       dt = 0
     }
 
+    const t0 = performance.now()
     this.acc += dt * this.timeScale
     let steps = 0
     while (this.acc >= this.step && steps < MAX_STEPS) {
@@ -92,6 +95,7 @@ export class Loop {
     if (steps === MAX_STEPS) this.acc = 0
 
     this.hooks!.render(this.ctx!, this.acc / this.step)
+    this.cost += (performance.now() - t0 - this.cost) * 0.05
   }
 }
 
