@@ -8,7 +8,7 @@ import { audio } from '../systems/audio'
 import { pointRect } from '../systems/collision'
 import type { Rect } from '../systems/collision'
 import { ui } from '../systems/ui'
-import { GameScene } from './game'
+import { BankSketchScene } from './bank/sketch'
 import { PlatformScene } from './platform'
 
 const BTN_W = 240
@@ -117,7 +117,7 @@ export class MenuScene implements Scene {
       return
     }
 
-    ui.text(ctx, config.texts.hint, w / 2, h - 26, {
+    ui.text(ctx, config.bank.hint, w / 2, h - 26, {
       size: 12,
       color: p.dim,
       align: 'center',
@@ -128,7 +128,7 @@ export class MenuScene implements Scene {
 
   private start(): void {
     audio.sfx('ui')
-    scenes.fadeTo(new GameScene())
+    scenes.fadeTo(new BankSketchScene())
   }
 
   private playRect(): Rect {
