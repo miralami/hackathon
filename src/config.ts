@@ -43,8 +43,8 @@ export interface EnemyDef {
 }
 
 export const config = {
-  title: 'NEON DRIFT',
-  subtitle: 'hackathon starter',
+  title: 'DEATH BANK',
+  subtitle: 'utangmu dibayar dengan kematian',
 
   /** Resolusi logis. Canvas diskalakan ke jendela dengan letterbox. */
   view: { w: 960, h: 540 },
@@ -207,6 +207,16 @@ export const config = {
       ],
       coin: [['.GG.', 'GFGG', 'GGGG', '.GG.']],
     },
+  },
+
+  /** Death Bank (sketsa v2): graze + jual nyawa. Angka kasar, belum disetel. */
+  bank: {
+    debt: 1000,
+    interest: 0.08,
+    player: { speed: 250, hitR: 4, grazeR: 26, dashSpeed: 720, dashTime: 0.12, dashCd: 0.9 },
+    graze: { chainWindow: 1.2, chainStep: 8, maxMult: 5 },
+    bullet: { radius: 5 },
+    hint: 'WASD gerak · SHIFT dash · serempet tagihan = jiwa · E jual nyawa',
   },
 
   /**

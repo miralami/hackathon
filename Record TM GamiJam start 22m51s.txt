@@ -1,0 +1,219 @@
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
+
+[Speaker 1]
+Sebelum membahas ketentuan lomba lebih jauh, mungkin masih ada teman-teman yang ingin mengetahui lebih lanjut tentang Gamitek Game Jam itu sendiri. Jadi, Gamitek Game Jam 2026 merupakan kompetisi pengembangan game secara daring selama 48 jam dengan skala nasional yang diselenggarakan oleh Gamitek Club FTUNJ. Melalui kompetisi ini, teman-teman ditantang untuk berkolaborasi dan mengwujudkan ide permainan yang inovatif serta menyenangkan.
+
+Artinya, kompetisi ini bukan hanya tentang siapa yang paling cepat ngebuat gamenya, tapi juga bagaimana teman-teman menuangkan kreativitas dan menghasilkan sebuah karya dalam waktu yang telah ditentukan. Selanjutnya, kita akan membahas jadwal penting dalam rangkaian Gamitek Game Jam 2026. Ada tiga tanggal yang perlu teman-teman perhatikan.
+
+Pertama, ada submission deadline yaitu pada minggu 6 Desember 2026. Yang kedua, juri yang akan berlangsung sampai dengan 10 Desember 2026. Dan yang terakhir, closing dan awarding yang akan dilaksanakan pada Jumat 11 Desember 2026.
+
+Jadi, pastikan teman-teman mencatat tanggal-tanggal tersebut di screen aja mungkin ya, terutama batas akhir pengumpulan karyanya. Jangan sampai kalian udah ngebuat game maksimal gitu, tapi justru terlambat mengakuin submission.
+
+[Speaker 4]
+Boleh next?
+
+[Speaker 1]
+Nah, sekarang kita masuk ke bagian yang mungkin cukup menarik perhatian dari teman-teman, yaitu hadiah bagi para pemenang kompetisi. Untuk juri pertama akan mendapatkan hadiah sebesar 750 ribu rupiah besertai sertifikat juara. Kemudian juri kedua akan mendapatkan 500 ribu rupiah besertai sertifikat juara.
+
+Dan juri ketiga akan mendapatkan 250 ribu rupiah besertai sertifikat juara. Tentunya hadiah ini diharapkan dapat menjadi salah satu motivasi bagi teman-teman untuk membuat hasil terbaik dalam kompetisi kali ini. Boleh di next?
+
+Selanjutnya kita akan membahas aturan dalam pembuatan game dan ketentuan build yang wajib diperhatikan oleh seluruh peserta. Ada 4 poin utama yang perlu teman-teman pahami. Yang pertama itu, tema resmi.
+
+Jadi setiap game yang dibuat wajib berlandaskan dari tema resmi ini yang nantinya akan diumumkan dalam sesi Dem Reveal. Jadi pastikan konsep permainan yang teman-teman kembangkan tetap relevan dengan tema yang telah ditentukan oleh kami. Yang kedua, originalitas 48 jam.
+
+Sesuai dengan ketentuan kompetisi, peserta dilarang mengumpulkan karya lama ataupun proyek dari game gem lainnya. Dengan demikian, karya yang dikumpulkan harus benar-benar dikembangkan dalam periode kompetisi yang telah ditentukan. Yang ketiga, bebas game engine.
+
+Untuk pengembangan game, teman-teman diberikan kebebasan dalam memilih game engine. Beberapa platform yang didukung, antara lain ada Godot, Unity, Unreal Engine, Construct, Game Maker, maupun pengembangan berbasis web native. Jadi teman-teman dapat menggunakan platform yang paling dikuasai untuk pengembangan game masing-masing.
+
+Yang keempat ada format build. Untuk format pengembangan, serta dianjurkan menggunakan versi WebGL yang dapat dimainkan melalui browser atau executable Windows dalam format zip dan siap dimainkan. Pastikan hasil build dapat menjalankan dengan mudah dan mudah.
+
+Boleh di screenshot juga loh teman-teman. Baik, berikutnya terdapat ketentuan yang juga sangat penting buat diperhatikan. Yaitu batasan penggunaan generatif AI dan konten dalam game.
+
+Pada bagian ini terdapat dua kategori, yaitu hal-hal yang diperbolehkan dan hal-hal yang dilarang. Kita mulai dari hal yang diperbolehkan dulu ya. Yang pertama, penggunaan AI untuk bantuan teknis tetapi hanya terbatas pada coding dan debugging.
+
+Kedua, peserta diperbolehkan menggunakan aset publik dari pustaka non-AI dengan catatan. Harus mencantumkan atribusi atau kredit secara jelas. Kemudian untuk hal-hal yang dilarang, pertama penggunaan generatif AI untuk menghasilkan aset seperti visual, model 3D, musik, sound effect, atau SFS tanpa penaskah.
+
+Kedua, peserta dilarang memasukkan konten yang mengandung unsur sara, kebencian pornografi, ataupun kegerasan ekstrim. Jadi teman-teman diharapkan benar-benar memperhatikan ketentuan ini ya selama proses pengembangan game berlangsung agar karya yang dihasilkan tetap sesuai aturan kompetisi. Boleh di next.
+
+Selanjutnya kita akan membahas bagaimana karya teman-teman nantinya akan dinilai oleh dewan juri. Terdapat empat kriteria penilaian dengan bobot yang berbeda-beda. Yang pertama, gameplay and fun.
+
+Dengan bobot 30%, penilaian ini mencapai keseruan permainan, kelancaran kontrol, serta stabilitas mekanik agar game dapat dimainkan dengan baik dan bebas dari bug. Kedua, kesesuaian tema dengan bobot 25%. Pada aspek ini, penilaian berfokus pada relevansi gagasan permainan terhadap tema yang telah ditumpukan serta keunikan peserta dalam mengerjakan tema tersebut.
+
+Ketiga, kreativitas dan inovasi dengan bobot 25%. Aspek ini menilai kehasilan ide, rencana permainan, serta daya cipta dalam menghasilkan sebuah perwarupa atau prototype game. Dan yang terakhir, visual, audio, dan polish dengan bobot 20%.
+
+Penilaian ini mencukup estetik antarmuka, musik, efek suara, serta kerapihan keseluruhan game. Dari keempat kriteria tersebut, dapat kita lihat bahwa aspek gameplay memiliki bobot yang penilaian paling besar, tapi itu bukan berarti aspek lainnya bisa kalian abaikan. Seluruh kriteria tetap memiliki peran penting dalam menentukan kualitas karya yang teman-teman hasilkan.
+
+Baik, demikian penjelasan mengenai gambaran umum kompetisi jadwal kegiatan, biaturan pembuatan game, batasan penggunaan generatif AI, hingga kriteria penilaian Gametech Game Jam 2026. Kami harap seluruh peserta dapat memahami dan memperhatikan setiap ketentuan yang telah disampaikan. Nah, teman-teman, setelah kita membahas berbagai ketentuan mekanisme kompetisi, sekarang kita sampai pada salah satu sesi yang paling ditunggu-tunggu nih.
+
+Yaitu Game Reveal. Seperti yang sudah dijelaskan sebelumnya, setiap game yang dikembangkan, wajib berlaneskan tema resmi yang telah ditentukan oleh panitia. Nah, tema inilah yang nantinya akan menjadi dasar bagi teman-teman buat menuangkan ide kreatifitas serta inovasi ke dalam permainan yang dibuat.
+
+Nah, kira-kira nih, udah ada yang bisa nebak belum tema dari Gametech Game Jam 2026 tahun ini? Apa yoo? Baik, baik.
+
+Tanpa berlama-lama lagi, mari kita lihat bersama tema resmi dari Gametech Game Jam 2026. And the name is... Lost to Win.
+
+Ya, teman-teman, tema Gametech Game Jam 2026 tahun ini adalah Lost to Win. Menarik banget gak? Menarik banget gak?
+
+Tema ini menjadi tantangan bagi teman-teman untuk mengembangkan sebuah permainan berdasarkan interpretasi masing-masing aja ya terhadap tema yang telah diumumkan. Jadi mulai sekarang, teman-teman udah bisa nih nyusun konsepnya, mekanisme, dan ide-ide kreatif yang dapat dikembangkan berdasarkan tema tersebut. Baik, kami tunggu karya terbaik yang paling kreatif dari teman-teman semua.
+
+Oke, teman-teman, setelah kita mengetahui nih tema resminya ya, Lost to Win dari Gametech Game Jam 2026, sekarang kita masuk ke sesi berikutnya, yaitu sesi tanya-jawab atau Q&A. Nah, pada sesi ini teman-teman diberikan kesempatan untuk bertanya apabila masih terdapat informasi yang belum dipahami mengenai pelaksanaan kompetisi. Mungkin masih ada yang ingin bertanya mengenai ketentuan pembuatan game, penggunaan aset, batasan generatif AI, format submission, sistem penilaian, ataupun hal-hal teknis lainnya nih.
+
+Jadi silahkan nih manfaatan kesempatan ini untuk menyampaikan pertanyaan kalian agar tidak ada informasi yang terlewat sebelum kompetisi dimulai. Untuk pengajukan pertanyaan, teman-teman dapat menggunakan fitur raise hand pada Zoom atau menuliskan pertanyaan melalui kolom chat. Nantinya moderator akan bantu mengatur jalannya sesi tanya-jawab.
+
+Baik, apakah sudah ada teman-teman yang ingin bertanya? Oke, dari Ezi2245, boleh dijelaskan lebih detail terkait tema, Kak? Oke, buat tema boleh dijawab?
+
+[Speaker 2]
+Oke guys, aku mau izin bantu jawab ya. Oke, untuk temanya sendiri, untuk lebih detailnya, sebenarnya kalian bisa bebas mengimplementasikan temanya ya. Mungkin bisa dibalik dulu biar kelihatan nih temanya.
+
+Sidenya tolong. Itu kan Lost to Win ya? Lost to Win artinya apa?
+
+Artinya, pasti banyak orang, pasti beda-beda teman-teman. Pasti beda-beda. Ada yang implementasinya mungkin game kayak Dark Souls tadi atau yang aku lihat.
+
+Mungkin ada juga game yang bakal ada yang punya ide kayak kalau misalnya mati malah makin OP atau mungkin beda ya. Itu implementasinya dari teman-teman sendiri aja. Jadi, sebenarnya aku gak bisa detail lebih banyak-banyak.
+
+Cuman kalau misalnya kalian bingung atau gimana, kalian langsung aja implementasikan yang pertama kali yang kalian pikirin aja, teman-teman. Gitu. Lanjut.
+
+Apa harus direkam? Apa harus direkam, Kak, selama sesi pengarjaan? Gak usah, gak perlu ya.
+
+Kalian kerjain aja selama kurang lebih waktu 48 jam ini. Yang penting tadi ikutin guidebooknya ya. Guidebook-guidebook, peraturan di guidebook.
+
+Terus juga, konten-kontennya gak boleh yang gak buat masukan. Apakah page SEO termasuk penilaian? Gak ya.
+
+Page SEO gak termasuk penilaian. Tapi UI dari kayak main menu dan sebagainya itu masuk ya. Pokoknya penilaian dimulai pada saat masuk pertama di game kalian.
+
+Menutup larangan sehara sejauh apa ya? Kalau bisa BSL ini juga bisa, Kak. Asal jangan menyinggung ya.
+
+Menyinggung seharanya itu sendiri. Kayak rasis atau bagaimana itu gak boleh ya. Tapi kalau misalnya mau bikin game BSLG itu boleh.
+
+Pertanyaan. Kalau pake referensi meme untuk kepolitik itu boleh?
+
+[Speaker 4]
+Aduh.
+
+[Speaker 2]
+Boleh lah. Boleh. Boleh.
+
+Boleh. Tapi jangan offset ya. Jangan offset ya.
+
+Jangan offset. Jangan offset aja ya, teman-teman. Batas absennya kan setiap minggu jam 2 malam.
+
+Betul. Setelah melewati data, apakah masih bisa untuk mengedit alaman, itch.io dan membuat trailer dan sebagainya? Sepertinya kalau misalnya udah selesai itu udah gak boleh diedit lagi ya page-nya.
+
+Cuman kalau misalnya habis hari minggu jam 12 malam di itch.io-nya masih masih pending, boleh. Silahkan. Untuk diedit.
+
+Cuman sikit aku tuh gak boleh di game-nya ya. Game-nya itu udah gak boleh diganti-ganti lagi. Jadi harusnya sih bisa ya.
+
+Terus tadi perantaraan kan membahas jangan mengandung kekerasan ekstrim. Nah, kekerasan itu bisa berlaku ke malik hidup atau ke batu-batu juga. Contoh, destroying evil robot.
+
+Setelah di sense, apa ya, normal sense aja sih, normal sense aja. Kalau misalnya ekstrim kan misalnya kayak sampai gore banget ya. Sampai gak layak untuk dilihat lah.
+
+Atau umum pasti bakal jijik ngeliatnya gitu. Jadi jangan sampai kayak gitu. Tapi kalau misalnya destroying evil robot kan, hitungannya ya gak keras-keras banget sih.
+
+Kayak yaudah, boleh-boleh. Itu boleh. 48 jam terhitung dari jam berapa, Kak?
+
+Dari saat ini. Cuman yang pasti nanti minggu jam 12 malam udah gak boleh subit lagi semuanya. Kak, buat audio atau sound effects itu boleh diambil dari internet?
+
+Boleh. Asal kreditnya free, CC0, dan dimasukin sumbernya. Mengenai basenan AI, apakah konsep dari game boleh di-brandstorm sama AI?
+
+Dan apakah penggunaan AI masih diperbolehkan jika desain aset dibuat sendiri terlebih dahulu, namun lebih mudah perbuatan aset dibantu menggunakan AI untuk internet site, animasi, dan desain aset yang sudah dibuat sebelumnya. Untuk konsep brainstorm itu boleh pakai AI. Cuman kalau hasil akhirnya atau output akhirnya kalian pakai AI, misalnya AI-nya disuruh rapihin ini, ini, ini, itu gak boleh ya.
+
+Pokoknya harus pure dari gambar kalian, biar adil aja semuanya ya. Jadi visualnya kalau bisa gak ada AI enhance sama sekali. Cuman boleh enhance kalau misalnya mau pakai AI untuk resolusi, misalnya resolusinya mau ditunjukin, itu boleh pakai AI.
+
+Kalau misalnya musiknya cover melodi dari sebuah lagu, terus nanti dikasih kredit judul lagunya di game, boleh gak? Boleh. Flightnya bakal dibagiin gak?
+
+Ya, bakal. Untuk pengelayan dari gamenya langsung dimainkan kah? Atau cuman dari video game doang?
+
+Pasti dimainin. Termasuk generatif gak siapa nih? Gue gak ngerti.
+
+Datang minggu jam 12 malam? Ya, betul. Wajib CC0.
+
+Kalau misalnya udah admit, terus mau minor change di ICO, boleh gak? Boleh. Kalau misalnya wajib CC0, gak ya?
+
+Misalnya selama kreditnya itu, misalnya kan ada kredit betul-betul previous, selama gak dipak, gak boleh, misalnya kayak udah ada ini nih, ini udah dicantumin gratis oleh pembuatnya, nanti boleh dipakai. Jadi copyright aman? Selama tadi ya, cantumin.
+
+Terkait dengan yang cipta, apakah akan jadi pilih pihak wanitia atau pribadi? Pribadi ya, udah ditelasin di guidebook. Berarti berubah ya, pengumpulan jadi jam 12 malam ya?
+
+Oh iya, betul. Berubah, berubah. Bukan berubah sih, lebih tepatnya nanti pasti kami akan extend.
+
+Gak mungkin jam minggu 2030. Pasti akan kami extend ke jam 12 malam. Apakah aset dibuat sendiri, dengan aset eksternal mengaruh ke nilai?
+
+Ngaruh. Bisa jadi ya, tergantung. Nanti kan jurinya, bukan kita ya, bukan wanitia ya, nanti jurinya bakal dari dosen-dosen PT IKA alias pro di WNC.
+
+Jadi itu nanti tergantung pendapat mereka. Satu tiga doang, betul. Misal kalau udah submit terus mau minor change, di ICO-nya boleh.
+
+Minor change-nya website ya, bukan minor change di gamenya. Karena gamenya pasti gak mungkin bisa diajak lagi. Lagu slang, asal cantumin kredit.
+
+Ini pertanyaannya kok kayak maco ya? Please guys, keep on the topic. Gamenya harus 2D atau 3D?
+
+Bebas. Ada tertentuan buat DS3? Gak ada.
+
+Oh ada, ada, ada. Sorry, sorry. DS3 ada.
+
+Nanti bakal dikasih pas lagi... Nanti aku cek, aku kirim ke announcement. Selain top 3, dapat sertifikasi partisipasi?
+
+Ada di guidebook ya. Itu udah ada. Dapet kok, dapet.
+
+Oke, berarti itu ya penanyaannya. Ada lagi gak? Oke, aku tutup 8.45 deh. Panitia gak diberikan aspek penilaian ke juri kah? Kalau asetnya sendiri, salamannya tergantung, itu bisa tergantung, itu gimana ya? Gini, mungkin biar lebih jelas, nanti aku bakal lebih jelasin lagi.
+
+Cuman, kalau misalnya panitia, eh kalau misalnya juri, ngeliat game-nya, asetnya terlihat kayak, gimana-gimana kayak, mungkin gak cocok nih, misalnya kamu gambar background, terus gambar aset yang dari ini terlihat kayak gak cocok, itu panitia kan, eh panitia kan, juri kan berhak ya untuk nilai, kayak gitu. Jadi, gimana ya, kita kasih ke juri itu aspek penilaian yang udah kami tentuin, yang udah ada di guidebook. Jadi, pengertian dari masing-masing itu pasti sama.
+
+Voice acting bisa jadi tambahan nilai? Bisa jadi. Kalau misalnya asetnya udah include di game engine-nya?
+
+Boleh. Gimana tuh asetnya include di game engine? Boleh dipake?
+
+Boleh asetnya mungkin. Kalau aset itu boleh, pake boleh. Untuk story game masuk penilaian?
+
+Pokoknya, penilaian bakal berdasarkan yang ada di guidebook, gak bakal jauh-jauh. Waktu gameplay yang akan dimainkan oleh juri? Seharusnya gak ada ya.
+
+Gak ada, gak ada. Pokoknya, kalau kesaran sih, secepat mungkin, gameplay-nya jangan kelamaan lah, kayak 5 menit tutorial, gameplay-nya baru keluar, itu jangan. Gameplay-nya secepat mungkin aja sih.
+
+Untuk perasaan AI, termasuk TTS juga? Itu salah satunya, karena ada audio juga kan ya? Tadi perasaan generatif AI itu gak boleh.
+
+Tapi Dave merasa gak pake itu bakal langsung didiss atau juri konfirmasi kepercayaan dulu, Bang? Untuk detailnya nanti aku bakal lebih jelasin lagi mungkin ya, mengenai AI ini. Untuk sekarang aku masih belum tahu jawabannya, cuman, kami akan coba, bakal ada investigasi kalau dari Panitia sendiri, kalau Panitia sendiri ngeliat ini pake AI, atau mungkin dari temen-temen sendiri, pengen ngelaporin ada game yang dibuat dengan generatif AI, boleh aja laporin ke Panitia ya, temen-temen, agar kami tindak lagi.
+
+Jika ingin memasukkan unsur disurbing, seperti suicide, boleh kayaknya. Gak tahu ya, mungkin jangan jauh-jauh banget deh, ikuti norma aja ya, kayak norma-norma yang seharusnya bisa diterima oleh masyarakat, apa aja yang menilai kan nanti dosen ya. Mungkin, kalau misalnya terlalu parah, mungkin gak demen juga kali ya.
+
+Terus, terkait dengan notulensi time kali ini, apakah akan dikirim? Kayaknya nanti bakal dikirim PowerPoint-nya aja. Nanti ada rekamannya juga kok, rekamannya bakal dikirim.
+
+Apakah boleh masukin unsur gore kayak darah dan sebagainya? Boleh. Pokoknya jangan sampai offside, pokoknya jangan sampai keluar norma, nah itu aja.
+
+Sebenernya itu gak ada ya, kayak ada, pasti kalian punya garisnya sendiri untuk norma, tapi saya harap kita semua punya norma yang sama ya. Aman yang penting ada bukti project asset-nya. Gimana tuh?
+
+Saya bakal sedar terjawab semuanya teman-teman. Patch SEO masuk penilaian? Nggak ya.
+
+Nggak masuk ya. Penilaian dimulai pas lagi awal-awal game-nya dimulai, itu baru dinilai. Jadi, patch SEO kalian cantik banget tuh gak ngaruh.
+
+Cuman, kalau misalnya kalian pengen bagusin patch SEO-nya, juga boleh. Kalau kalian pengen buat portfolio atau mungkin buat dipamerin ke teman-teman kalian, kan lebih enak ya kalau pake SEO yang patch-nya bagus. Waktu gameplay?
+
+Gak ada ya. Cuman aku saranin sekali lagi, buat game jangan jauh-jauh. Jangan kayak 5 menit tutorial, abis itu baru gameplay.
+
+Saya, kalau bisa sih gameplay-nya jangan lamaan lah. Jadi gameplay-nya jangan lamaan. Harus ada tutorial?
+
+Gak harus. Cuman, bagus kalau ada. Ide dan buatan kita?
+
+Oh, kalau ide-ide design-nya boleh. Cuman, kalau misalnya art-nya tuh gak boleh. Oke, udah 8.45 ya teman-teman. Kisah di Q&A kita tutup. Aku kembalikan ke MC.
+
+[Speaker 3]
+Baik, terima kasih Bang Abbas buat cobanya. Juga, buat teman-teman pertanyaannya, banyak banget ya pertanyaannya.
+
+[Speaker 1]
+Semoga juruban yang telah diberikan oleh Bang Abbas kali ini buat membantu teman-teman memahami keletuhan kompetisi yang lebih jelas. Baik, tidak terasa, kita sudah sampai di penghujung rangkaian acara Technical Meeting Gametech Game Jam 2026. Sebelum acara bener-bener kita akhiri, ada beberapa hal yang saya ingatkan kembali kepada seluruh peserta.
+
+Pastikan teman-teman memperhatikannya seluruh ketentuan lomba yang telah dijelaskan, mempersiapkan kebutuhan pengembangan game, serta tidak melewatkan jadwal dan batas waktu pengumpulan karya atau submission yang telah ditetapkan oleh panitia. Untuk informasi lebih lanjut, teman-teman juga dapat mengacu kembali pada guidebook Gametech Game Jam 2026. Selanjutnya, kita akan melakukan sesi dokumentasi bersama.
+
+Untuk sesi dokumentasi kali ini, teman-teman tidak diwajibkan untuk menyalakan kamera, namun bagi yang berkenan menyalakan kamera, kami persilahkan ya. Bagi teman-teman yang memilih untuk menonaktifkan kameranya, ya tidak apa-apa. Tidak perlu khawatir, karena dokumentasi akan tetap dilakukan bersama peserta dan panitia yang telah hadir.
+
+Baik, untuk PDD, silahkan.
+
+[Speaker 4]
+Baik, karena ada terkendala, saya ambil lagi.
+
+[Speaker 1]
+Oke, teman-teman, kita hitung bersama ya buat sesi dokumentasi. Oke, 3, 2, 1. Oke, sekali lagi.
+
+3, 2, 1. Baik, terima kasih teman-teman. Akhir kata, saya selaku pembawa acara mengucapkan terima kasih kepada Ibu Dosen Pemimping, Ketua Pelaksana, seluruh panitia, serta teman-teman peserta yang telah meluangkan waktu untuk hadir dan mengikuti Technical Meeting Gametech Game Jam 2026 pada malam hari ini.
+
+Kami berharap seluruh peserta dapat mengikuti kompetisi dengan penuh semangat, menjuti sportifitas, serta menghasilkan karya yang terbaik sesuai kreatifitas kalian. Selamat berproses, selamat berkarya, dan semoga sukses untuk seluruh peserta Gametech Game Jam 2026. Saya, Hanifa, pamit undur diri.
+
+Mohon maaf apabila terdapat kesalahan dalam perkataan maupun penyampaian selama membantu acara. Wassalamualaikum warahmatullahi wabarakatuh. Selamat malam dan sampai bertemu di rangkaian
+
+(Transcribed by TurboScribe. Go Unlimited to remove this message.)
