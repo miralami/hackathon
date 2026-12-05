@@ -1,5 +1,6 @@
 import { config } from '../../config'
-import { setTile, tileAt } from '../../systems/tilemap'
+import type { PlatformBody } from '../../systems/platformer'
+import { rectSolid, setTile, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 
 /**
@@ -74,8 +75,11 @@ function ownerOf(tiles: Array<[number, number]>, sockets: readonly Socket[]): So
   return best
 }
 
-/** Isi soket dan buka jembatan/segel miliknya. Mengembalikan tile yang berubah. */
-export function openSocket(map: TileMap, socket: Socket, all: readonly Socket[] = [socket]): TileChange[] {
+/**
+ * Isi soket dan buka jembatan/segel miliknya. Mengembalikan tile yang berubah.
+ * body (opsional): kurir yang tertimpa jembatan yang memadat didorong ke atas sampai bebas.
+ */
+export function openSocket(map: TileMap, socket: Socket, all: readonly Socket[] = [socket], body?: PlatformBody): TileChange[] {
   const T = config.delivery.tiles
   const swap: Record<string, string> = { [T.bridge]: T.bridgeOpen, [T.seal]: T.sealOpen }
   socket.filled = true
@@ -95,6 +99,7 @@ export function openSocket(map: TileMap, socket: Socket, all: readonly Socket[] 
       }
     }
   }
+  for (let i = 0; body && i < 90 && rectSolid(map, body.x, body.y, body.w, body.h); i++) body.y -= 1
   return changes
 }
 

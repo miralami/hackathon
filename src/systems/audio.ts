@@ -13,6 +13,15 @@ export type SfxName =
   | 'boss'
   | 'jump'
   | 'coin'
+  | 'crack'
+  | 'accept'
+  | 'reject'
+  | 'shatter'
+  | 'glitch'
+  | 'shard'
+  | 'socket'
+  | 'seal'
+  | 'warning'
 
 const MUTE_KEY = 'muted'
 const MUSIC_NOTES = [220, 261.63, 329.63, 392, 329.63, 261.63]
@@ -109,6 +118,48 @@ export class AudioSystem {
       case 'coin':
         t('square', 988, 988, 0.05, 0.06)
         t('square', 1319, 1319, 0.14, 0.06, 0.05)
+        break
+      // Fragile Delivery: kaca retak, kepingan, soket, segel.
+      case 'crack':
+        this.noise(0.07, 0.14, 5200 * k)
+        t('triangle', 1800, 700, 0.06, 0.07)
+        break
+      case 'shard':
+        this.noise(0.1, 0.12, 6000)
+        t('sine', 1568, 2093, 0.1, 0.08)
+        t('sine', 2637, 2637, 0.18, 0.05, 0.06)
+        break
+      case 'socket':
+        t('square', 330, 330, 0.06, 0.06)
+        t('sine', 660, 990, 0.16, 0.08, 0.05)
+        break
+      case 'seal':
+        t('sawtooth', 110, 440, 0.4, 0.08)
+        t('sine', 880, 1320, 0.25, 0.05, 0.12)
+        this.noise(0.25, 0.05, 1800)
+        break
+      case 'accept':
+        t('sine', 523, 523, 0.14, 0.08)
+        t('sine', 784, 784, 0.14, 0.08, 0.12)
+        t('sine', 1047, 1047, 0.35, 0.09, 0.24)
+        break
+      case 'reject':
+        t('square', 220, 220, 0.12, 0.07)
+        t('square', 165, 165, 0.22, 0.07, 0.13)
+        break
+      case 'shatter':
+        this.noise(0.6, 0.24, 7000)
+        t('triangle', 2400, 300, 0.5, 0.08)
+        t('sine', 90, 40, 0.6, 0.14)
+        break
+      case 'glitch':
+        t('square', 1200, 180, 0.08, 0.05)
+        t('square', 400, 1600, 0.06, 0.04, 0.07)
+        break
+      case 'warning':
+        t('square', 880, 880, 0.1, 0.06)
+        t('square', 660, 660, 0.1, 0.06, 0.16)
+        t('square', 880, 880, 0.1, 0.06, 0.32)
         break
     }
   }

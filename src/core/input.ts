@@ -102,7 +102,8 @@ export class Input {
   private onKeyDown = (e: KeyboardEvent): void => {
     if (e.metaKey || e.ctrlKey || e.altKey) return
     this.interacted = true
-    if (e.code === 'Space' || e.code === 'Tab') e.preventDefault()
+    // Cegah halaman ikut scroll (iframe itch.io).
+    if (e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault()
     if (e.repeat) return
     this.keys.add(e.code)
     this.pressed.add(e.code)

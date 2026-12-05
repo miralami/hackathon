@@ -5,7 +5,6 @@ import type { DeliveryView } from './types'
 /**
  * Pemilik: Audio + layar + rilis (#5). Overlay per phase, digambar paling atas.
  * Input (Enter/R/Esc) ditangani index.ts; file ini hanya menggambar.
- * TODO #5: poles intro, clear, fail (alasan spesifik), ending.
  */
 export function drawScreen(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   switch (v.phase) {
@@ -16,7 +15,7 @@ export function drawScreen(ctx: CanvasRenderingContext2D, v: DeliveryView): void
     case 'fail':
       return drawBanner(ctx, v, config.delivery.texts.fail, config.palette.danger, config.delivery.texts.retry, v.failReason)
     case 'ending':
-      return drawBanner(ctx, v, config.delivery.texts.ending, config.palette.good, config.delivery.texts.toMenu)
+      return drawBanner(ctx, v, config.delivery.texts.ending, config.palette.good, config.delivery.texts.toMenu, config.delivery.texts.endingLine)
     default:
       return
   }

@@ -127,7 +127,12 @@ const THIN_MARGIN = [
 
 export const config = {
   title: 'FRAGILE DELIVERY',
-  subtitle: 'Break it to make it through.',
+  subtitle: 'To save the relic, you must break it.',
+  /** Lore singkat di layar judul (Inggris). */
+  lore: [
+    'The relic anchors the world. Seals open only to its own shards.',
+    'The altar reads a relic by its cracks: it accepts 50-79, never whole, never ruined.',
+  ],
 
   /** Resolusi logis. Canvas diskalakan ke jendela dengan letterbox. */
   view: { w: 960, h: 540 },
@@ -185,7 +190,7 @@ export const config = {
     debugLink: 'LINK',
     tutorial: 'TUTORIAL',
     /** Baris petunjuk di bawah menu judul. */
-    menuHint: 'Press Enter to play  ·  M to mute',
+    menuHint: 'Click to focus  ·  Enter to play  ·  M to mute',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
     coins: 'KOIN',
     levelClear: 'LEVEL SELESAI',
@@ -295,7 +300,7 @@ export const config = {
   },
 
   /**
-   * Fragile Delivery (scenes/delivery). Antar artefak RETAK (damage 50-79) ke receiver.
+   * Fragile Delivery (scenes/delivery). Relik di tas; antar dalam keadaan RETAK (damage 50-79) ke altar.
    * Pemilik sub-bagian: levels = Level (#2), colors = Low-spec/Art (#3/#4),
    * texts = siapa pun yang menambah teks (bahasa Inggris), sisanya Lead (#1).
    */
@@ -394,19 +399,20 @@ export const config = {
     texts: {
       damage: 'DAMAGE',
       scanning: 'Scanning...',
-      tooIntact: 'Too intact. No resonance detected.',
-      accepted: 'Resonance stable. Delivery accepted.',
-      tooDamaged: 'Structural integrity too low. Press R to retry.',
-      shattered: 'The artifact shattered.',
+      tooIntact: 'Too intact. The altar cannot read an unbroken relic.',
+      accepted: 'The altar reads the cracks. Relic accepted.',
+      tooDamaged: 'Too many careless cracks. The altar refuses it. Press R.',
+      shattered: 'The relic shattered. The world collapsed.',
       levelLabel: 'LEVEL',
-      clear: 'DELIVERY ACCEPTED',
+      clear: 'RELIC ACCEPTED',
       fail: 'SHATTERED',
-      ending: 'ALL DELIVERIES COMPLETE',
-      next: 'Press Enter for the next delivery',
+      ending: 'THE WORLD HOLDS',
+      endingLine: 'The relic rests on the altar, cracked but whole. The world stays a little broken.',
+      next: 'Press Enter for the next altar',
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',
       skip: 'Press Enter to skip',
-      hint: 'A/D move · SPACE jump · E pick up/drop · R restart · ESC menu',
+      hint: 'A/D move · SPACE jump · E place shard · R restart · ESC menu',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
       socketHint: 'Press E to place a shard',
@@ -416,16 +422,6 @@ export const config = {
       wasted: 'WASTED',
       goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).',
     },
-  },
-
-  /** Death Bank (sketsa v2): graze + jual nyawa. Angka kasar, belum disetel. */
-  bank: {
-    debt: 1000,
-    interest: 0.08,
-    player: { speed: 250, hitR: 4, grazeR: 26, dashSpeed: 720, dashTime: 0.12, dashCd: 0.9 },
-    graze: { chainWindow: 1.2, chainStep: 8, maxMult: 5 },
-    bullet: { radius: 5 },
-    hint: 'WASD gerak · SHIFT dash · serempet tagihan = jiwa · E jual nyawa',
   },
 
   /**

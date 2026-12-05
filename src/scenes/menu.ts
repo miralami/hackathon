@@ -80,6 +80,10 @@ export class MenuScene implements Scene {
       baseline: 'middle',
     })
 
+    config.lore.forEach((line, i) => {
+      ui.text(ctx, line, w / 2, h * 0.3 + 84 + i * 20, { size: 13, color: p.fg, align: 'center', baseline: 'middle', alpha: 0.7 })
+    })
+
     const play = this.playRect()
     const mute = this.muteRect()
     const hoverPlay = pointRect(input.pos.x, input.pos.y, play)
@@ -112,7 +116,7 @@ export class MenuScene implements Scene {
 
   private playRect(): Rect {
     const { w, h } = config.view
-    return { x: w / 2 - BTN_W / 2, y: h * 0.55, w: BTN_W, h: BTN_H }
+    return { x: w / 2 - BTN_W / 2, y: h * 0.6, w: BTN_W, h: BTN_H }
   }
 
   private muteRect(): Rect {

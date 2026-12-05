@@ -8,7 +8,6 @@ import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
 import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
-import { rectSolid } from '../../systems/tilemap'
 import { MenuScene } from '../menu'
 import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
 import type { Relic } from './artifact'
@@ -51,13 +50,8 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.load(levelIndex)
   }
 
-  get shards(): number {
-    return this.relic.shards
-  }
-
-  get wasted(): number {
-    return this.relic.wasted
-  }
+  get shards(): number { return this.relic.shards }
+  get wasted(): number { return this.relic.wasted }
 
   enter(): void {
     juice.reset()
@@ -154,12 +148,10 @@ export class DeliveryScene implements Scene, DeliveryView {
     }, DEFAULT_TUNING, dt)
 
     const hit = stepRelic(this.relic, b, this.level.map, prev, dt)
-    if (hit) {
-      events.emit('artifact:impact', { speed: hit.speed, add: hit.add, damage: this.relic.damage, x: hit.x, y: hit.y })
-      if (hit.kind === 'slam') {
-        events.emit('shard:gain', { shards: this.relic.shards, damage: this.relic.damage, x: hit.x, y: hit.y })
-      }
-    }
+    // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.
+    const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
+    if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
+    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add })
 
     const c = centerOf(b)
     this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)
@@ -184,10 +176,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   /** Pasang satu kepingan di soket: buka jembatan/segel miliknya. */
   private placeShard(s: Socket): void {
     this.relic.shards--
-    openSocket(this.level.map, s, this.sockets)
-    // Jembatan yang memadat di dalam tubuh kurir: dorong ke atas sampai bebas.
-    const b = this.courier
-    for (let i = 0; i < 90 && rectSolid(this.level.map, b.x, b.y, b.w, b.h); i++) b.y -= 1
+    openSocket(this.level.map, s, this.sockets, this.courier)
     events.emit('shard:place', { socket: s.id, x: s.x, y: s.y })
     events.emit('seal:open', { socket: s.id })
   }
