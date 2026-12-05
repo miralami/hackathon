@@ -1,0 +1,167 @@
+# Rencana menyeluruh: Fragile Delivery sampai submit
+
+Dibuat Sabtu, 5 Des 2026, pukul 22.00. Sumber: `JAM_NOTES.md`, GDD, `PROMPT_MVP.md`, `PROMPT_TEAM.md`,
+dan hasil MVP (PR #3).
+
+## 0. Posisi sekarang
+
+| Hal | Status |
+|---|---|
+| MVP satu ruangan | Selesai di PR #3 (branch `mvp/fragile-delivery`), **belum di-merge** |
+| Diuji | Menang, Too intact, Too damaged, Shattered, R/Enter ulang, 3 tier resolusi (lewat simulasi input) |
+| Belum diuji | **Belum dimainkan manusia** dengan keyboard; feel dan tuning belum dicoba |
+| Sisa waktu | Sekitar 20 jam sampai Minggu 18.00 (target submit internal), termasuk tidur |
+
+## 1. Celah yang ditemukan (harus diputuskan dulu)
+
+1. **Deadline belum pasti.** TM menyebut 20.30, lalu "diperpanjang ke 24.00". Jadwal di bawah memakai
+   **20.30 sebagai batas aman**. Cek pengumuman resmi atau guidebook.
+2. **Aturan aset AI vs prompt Art (#4).** *(Ditunda ke peran #4, lihat bagian 2.)* Panitia melarang AI untuk aset visual final. Prompt #4 menyuruh
+   Claude membuat SVG mentahan lalu tim mengedit. Itu area abu-abu. Prompt #4 juga bertentangan dengan
+   AGENTS.md ("tanpa file gambar"). Pilih salah satu:
+   - **A (disarankan):** visual tetap prosedural di kode, tapi tim yang menentukan bentuk, warna, dan
+     proporsinya. Paling aman dan tidak perlu pipeline gambar.
+   - **B:** tim menggambar sendiri dari nol di Inkscape (bukan dari mentahan AI), simpan file kerja sebagai bukti.
+   - Hindari: mentahan dari AI yang hanya diedit sedikit.
+3. **Bentrok file antar-prompt.** Prompt tim mengklaim file berbeda, tapi kenyataannya beberapa saling tumpang tindih:
+   - #3 diminta "pisahkan render dari `index.ts`", padahal `index.ts` milik Lead (#1).
+   - #2 butuh "transisi antar level", dan #5 butuh layar intro/clear/fail/ending. Keduanya harus disambung di `index.ts`.
+   - `drawDamageMeter` sekarang ada di `artifact.ts` (file Lead), padahal HUD milik #3.
+   - #3 dan #5 bergantung pada event dari Lead (`artifact:impact`, dll.).
+   - **Solusi:** Lead membuat **PR kontrak** dulu (bagian 3, Fase A) sebelum yang lain mulai.
+4. **Desain level bergantung pada tuning Lead.** "Lompat lebih lemah saat membawa" mengubah tinggi yang bisa
+   dicapai. Angka lompat saat membawa harus ditetapkan di `config.ts` **sebelum** #2 mendesain level.
+5. **Starter dibuat sebelum jam.** Aturan melarang "proyek lama". Engine buatan sendiri yang disiapkan sebelum
+   tema biasanya setara dengan memakai engine, tapi cek guidebook. Bila ragu, sebut terus terang di halaman itch.
+6. **Sisa Death Bank masih terlihat.** Judul menu "DEATH BANK", tombol DEMO PLATFORMER, tombol P, hint bank,
+   dan `<title>` di `index.html`. Harus dibersihkan sebelum submit.
+7. **Belum ada yang ditugasi untuk:** halaman itch.io, uji di beberapa browser, label "Level 1/3", Esc kembali
+   ke menu atau pause, retakan pada artefak bila art tidak jadi, dan playtest oleh orang luar.
+8. **Masalah kecil di itch:** tombol panah tidak di-`preventDefault`, sehingga halaman bisa ikut ter-scroll di iframe itch.
+   Game juga butuh klik dulu agar keyboard fokus, jadi beri tahu di layar judul ("klik untuk mulai").
+
+## 2. Keputusan (5 Des, 22.30)
+
+| Celah | Keputusan |
+|---|---|
+| 1. Deadline | Belum pasti, jadi **pakai 20.30**. Freeze Minggu 16.00, submit 18.00. Tetap cek pengumuman resmi |
+| 2. Aset/art | **Ditunda, diserahkan ke pemegang peran Art (#4).** Dia yang memutuskan jalur A/B sebelum Minggu 09.00. Sementara itu semua visual tetap prosedural (yang sudah ada), jadi tidak ada yang terhambat |
+| 3. Bentrok file | PR kontrak Lead dulu (Fase A langkah 3); pemilik file tertulis di `PROMPT_TEAM.md` |
+| 4. Tuning lompat | Dikunci di PR kontrak, sebelum #2 mendesain level |
+| 5. Starter pra-jam | Lead mengecek guidebook; bila ragu, ditulis terus terang di halaman itch |
+| 6. Sisa Death Bank | Tugas #5 |
+| 7. Tugas tanpa pemilik | itch.io dan Esc: #5. Label "Level 1/3" dan retakan artefak: #3. Playtest orang luar: semua, dikoordinasi Lead |
+| 8. Masalah iframe itch | Tugas #5 (`preventDefault` panah, "click to start" di judul) |
+| Tim | **5 orang**, 5 peran sesuai `PROMPT_TEAM.md` |
+| Bahasa | **Inggris semua**, termasuk hint kontrol dan layar |
+
+Masih terbuka:
+- [ ] Siapa Lead (pemilik merge dan build)? Isi nama: ______
+- [ ] Jalur art (diputuskan #4 paling lambat Minggu 09.00).
+
+## 3. Urutan kerja
+
+### Fase A: Sabtu 22.00-23.30 (berurutan, 1-2 orang)
+
+1. [ ] **Mainkan MVP 10 menit** (manusia, keyboard). Pertanyaan: seru atau tidak? Damage terasa terkendali?
+   Bila tidak seru, tuning dulu (`config.delivery.impacts`, tinggi platform) sebelum menambah konten
+   (aturan "First Playable Milestone" di GDD).
+2. [ ] Review dan **merge PR #3** ke `main`.
+3. [ ] **PR kontrak oleh Lead** (kecil, sekitar 45 menit), supaya Fase B bisa paralel tanpa bentrok:
+   - Event di `core/events.ts`: `artifact:impact {speed, add, damage, x, y}`, `artifact:state {from, to}`,
+     `receiver:result {result: 'intact'|'accepted'|'damaged'|'shattered'}`, `level:start {index, name}`,
+     `level:clear`, `level:fail {reason}`.
+   - `config.delivery.levels: [{ name, hint, rows }]` menggantikan `level` tunggal. Isinya 3 level; level 2-3
+     boleh salinan level 1 dulu.
+   - Kerangka file kosong yang langsung dipanggil `index.ts`: `render.ts` (dunia), `hud.ts` (HUD,
+     pindahkan `drawDamageMeter` ke sini), `screens.ts` (overlay intro/clear/fail/ending), `surfaces.ts`
+     (`surfaceAt` mengembalikan pengali damage, default 1).
+   - Angka tuning final yang memengaruhi level: lompat saat membawa, batas kecepatan, pewarisan vx.
+   - Fungsi `getArtifactState(damage)` (PRISTINE..SHATTERED) di `artifact.ts`.
+4. [ ] Semua anggota `git pull`, lalu buat branch masing-masing.
+
+### Fase B: Sabtu 23.30 sampai Minggu 13.00 (paralel; tidur di tengahnya)
+
+Pemilik file setelah PR kontrak (satu file = satu pemilik):
+
+| Peran | File miliknya | Tugas |
+|---|---|---|
+| 1. Lead | `artifact.ts`, `receiver.ts`, `index.ts`, `core/events.ts` | Fisika (normal tumbukan, dinding, batas kecepatan, reset bila keluar layar), freeze sesaat saat pecah, alur level (next/retry/ending), memancarkan semua event, **merge dan build** |
+| 2. Level | `level.ts`, `surfaces.ts`, `config.delivery.levels` | `=` plate, `~` foam, `^` hazard; Training Bay, Cushion Route, Precision Drop; hint per level; **uji setiap level bisa selesai dan tanpa softlock** |
+| 3. Low-spec + HUD | `render.ts`, `corruption.ts`, `hud.ts` | Efek per state (noise, warna terbatas, channel offset, jitter kecil), label state, **"Level 1/3"**, retakan prosedural pada artefak, partikel serpihan dan shake dari `artifact:impact` |
+| 4. Art | Jalur A: konstanta bentuk/warna di `config.delivery.colors` + fungsi gambar di `render.ts` atas koordinasi dengan #3. Jalur B: `art/`, `art.ts` | Kurir, artefak 5 state, receiver (idle/scan/accept/reject), tile plate/foam/hazard, latar gudang |
+| 5. Audio + layar + rilis | `systems/audio.ts`, `screens.ts`, `menu.ts`, `index.html` | SFX `crack accept reject shatter glitch`; judul "FRAGILE DELIVERY" + hook; intro level 2 detik; clear/fail dengan alasan; ending; **hapus sisa Death Bank**; Esc ke menu; **halaman itch.io** |
+
+Titik sinkron (Lead merge, semua `git pull`, game dicek masih jalan):
+- [ ] Minggu 01.30: event + level array + surfaces masuk.
+- [ ] Minggu 09.00: 3 level kasar, efek low-spec, layar dasar.
+- [ ] Minggu 11.30: art + audio terpasang.
+- [ ] **Minggu 13.00: feature complete.** Setelah ini tidak ada fitur baru.
+
+### Fase C: Minggu 13.00-16.00, playtest + perbaikan
+
+- [ ] Playtest oleh 2-3 orang yang **belum tahu konsepnya**. Developer diam saja dan mencatat. Pakai
+  pertanyaan playtest di GDD bagian 12.
+- [ ] Tuning: target 2-3 benturan per level, 45-90 detik per level, sesi total 5-8 menit, retry di bawah 2 detik.
+- [ ] Bug list di satu tempat (issue GitHub atau satu file). Lead memprioritaskan, perbaiki yang kritis dulu.
+- [ ] Cek checklist "Definition of Done" (bagian 4).
+
+### Fase D: Minggu 16.00-18.00, freeze dan rilis
+
+- [ ] **16.00 freeze.** Hanya perbaikan kritis.
+- [ ] `npm run check`, `npm run build`, `npm run preview`; mainkan build dari awal sampai ending.
+- [ ] Zip isi `dist/` (bukan foldernya), upload ke itch sebagai HTML, aktifkan "played in the browser",
+  viewport 960x540, tombol fullscreen.
+- [ ] Uji di halaman itch: Chrome, Edge, Firefox; klik untuk fokus; suara menyala setelah klik; M untuk mute;
+  tidak ada scroll saat menekan Space/panah.
+- [ ] **18.00 submit** ke form panitia (link itch). Simpan bukti submit (screenshot).
+- [ ] Setelah submit: game tidak boleh diubah; deskripsi itch masih boleh diedit sedikit.
+
+## 4. Definition of Done (gabungan GDD + kriteria juri)
+
+Gameplay (30%):
+- [ ] Gerak, lompat, ambil, bawa, dan lepas terasa responsif; tidak ada bug yang diketahui.
+- [ ] Damage konsisten per benturan; tidak terasa acak.
+- [ ] Tidak ada softlock: artefak keluar layar direset, R selalu bisa dipakai.
+- [ ] 3 level bisa diselesaikan; level 1 bisa selesai dalam 1-3 percobaan oleh orang baru.
+
+Tema "Lose to Win" (25%) + kreativitas (25%):
+- [ ] Dalam 30 detik pertama, pemain paham bahwa paket harus **dirusak** (hook di judul + hint level 1).
+- [ ] Rentang 50-79 terlihat jelas di meter; receiver memberi alasan spesifik.
+- [ ] Dunia ikut rusak per state (minimal 3 tingkat), tapi platform, artefak, receiver, dan HUD tetap terbaca.
+
+Visual/audio/polish (20%):
+- [ ] Menu bersih: judul Fragile Delivery, tanpa sisa Death Bank/demo.
+- [ ] Gaya visual konsisten (satu palet); label state PRISTINE..CRITICAL.
+- [ ] SFX: ambil/lepas, crack sesuai besar benturan, accept, reject, shatter, glitch saat state berubah.
+- [ ] Layar intro level, clear, fail (dengan alasan), ending.
+- [ ] Mute tersedia (M + tombol di menu).
+
+Kepatuhan aturan:
+- [ ] Tidak ada aset visual/audio dari AI generatif (lihat keputusan jalur art).
+- [ ] Kredit untuk aset publik bila ada (sebaiknya tidak ada).
+- [ ] Halaman itch menulis: dibuat selama jam, visual dan audio prosedural/buatan tim.
+
+## 5. Bila tim kurang dari 5 orang
+
+| Orang | Gabungan peran |
+|---|---|
+| 4 | Gabungkan #4 Art ke #3 (pakai jalur A) |
+| 3 | Lead + Level; Low-spec + HUD + Art; Audio + layar + rilis |
+| 2 | Lead + Level + rilis; Low-spec + HUD + Art + Audio + layar |
+
+Potong pertama bila waktu mepet (urutan): ending, intro level, efek channel offset/jitter, level 3
+(ganti dengan 2 level yang matang), art jalur B. **Jangan potong:** 3 tier pixelation, label state,
+alasan reject, judul bersih, playtest, dan upload awal ke itch.
+
+## 6. Risiko dan antisipasi
+
+| Risiko | Antisipasi |
+|---|---|
+| Merge bentrok di `index.ts`/`config.ts` | PR kontrak dulu; tiap orang hanya menambah sub-bagian config miliknya |
+| Fitur tidak selesai sebelum 13.00 | Potong sesuai daftar di bagian 5; jangan menambah fitur sesudah 13.00 |
+| Build itch gagal di menit terakhir | **Upload build uji ke itch paling lambat Minggu 09.00** (boleh draft/rahasia) |
+| Deadline ternyata 20.30 | Target submit tetap 18.00 |
+| Juri bingung harus merusak paket | Hook di judul, hint level 1, impact plate oranye yang mencolok |
+| Visual terlalu rusak sampai level tidak terbaca | #3 menguji setiap level di tier 320x180 |
+| Tuduhan aset AI | Jalur A atau B; simpan file kerja; tulis pernyataan di halaman itch |
