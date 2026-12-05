@@ -2,6 +2,7 @@ import type { PlatformBody } from '../../systems/platformer'
 import type { Artifact } from './artifact'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
+import type { Socket } from './seals'
 
 /** Pemilik: Lead (#1). Kontrak data antara index.ts dan render/hud/screens. */
 
@@ -36,4 +37,14 @@ export interface DeliveryView {
   readonly time: number
   /** Alasan gagal (teks), kosong bila tidak gagal. */
   readonly failReason: string
+  /** Pivot: kepingan relik di tas (belum dipasang). */
+  readonly shards: number
+  /** Soket level (filled = sudah dipasang kepingan). */
+  readonly sockets: readonly Socket[]
+  /** Damage tidak sengaja (bukan dari kepingan). */
+  readonly wasted: number
+  /** True bila relik tidak cukup lagi untuk soket tersisa (lihat 'relic:warning'). */
+  readonly warning: boolean
+  /** Soket kosong dalam jangkauan E, atau null. */
+  readonly nearSocket: Socket | null
 }

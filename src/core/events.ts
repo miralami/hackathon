@@ -21,6 +21,11 @@ export interface GameEvents {
   'level:start': { index: number; name: string }
   'level:clear': { index: number }
   'level:fail': { index: number; reason: string }
+  /** Pivot: kepingan relik. shards = jumlah di tas setelah event. */
+  'shard:gain': { shards: number; damage: number; x: number; y: number }
+  'shard:place': { socket: number; x: number; y: number }
+  'seal:open': { socket: number }
+  'relic:warning': { reason: string }
 }
 
 type Handler<T> = (payload: T) => void

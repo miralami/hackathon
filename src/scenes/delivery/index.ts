@@ -6,7 +6,7 @@ import type { Scene } from '../../core/scene'
 import { juice } from '../../systems/juice'
 import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
-import { DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
+import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
 import { MenuScene } from '../menu'
 import { canPickUp, getArtifactState, holdAt, makeArtifact, outOfView, placeAt, release, restingSpawn, stepArtifact } from './artifact'
@@ -19,6 +19,8 @@ import { makeReceiver, resultText, showResult, stepReceiver } from './receiver'
 import type { ReceiverResult, ReceiverState } from './receiver'
 import { WorldRenderer } from './render'
 import { drawScreen } from './screens'
+import { findSockets, openSocket, socketNear } from './seals'
+import type { Socket } from './seals'
 import { bindSounds } from './sounds'
 import type { ArtifactState, DeliveryView, Phase } from './types'
 
@@ -38,6 +40,11 @@ export class DeliveryScene implements Scene, DeliveryView {
   phaseT = 0
   time = 0
   failReason = ''
+  shards = 0
+  sockets: Socket[] = []
+  wasted = 0
+  warning = false
+  nearSocket: Socket | null = null
   private world = new WorldRenderer()
   private carryTuning: PlatformTuning = {
     ...DEFAULT_TUNING,
@@ -78,6 +85,11 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.facing = 1
     this.time = 0
     this.failReason = ''
+    this.shards = 0
+    this.sockets = findSockets(this.level.map)
+    this.wasted = 0
+    this.warning = false
+    this.nearSocket = null
     particles.clear()
   }
 
@@ -140,7 +152,10 @@ export class DeliveryScene implements Scene, DeliveryView {
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp'),
     }, a.held ? this.carryTuning : DEFAULT_TUNING, dt)
 
-    if (input.wasPressed('KeyE')) {
+    const cc = centerOf(this.courier)
+    this.nearSocket = socketNear(this.sockets, cc.x, cc.y, config.delivery.socketRange)
+    if (input.wasPressed('KeyE') && this.nearSocket && this.shards > 0) this.placeShard(this.nearSocket)
+    else if (input.wasPressed('KeyE')) {
       if (a.held) {
         release(a, this.courier, this.level.map)
         events.emit('artifact:pickup', { held: false })
@@ -168,6 +183,14 @@ export class DeliveryScene implements Scene, DeliveryView {
     const z = this.receiver.zone
     if (prevScan === 0 && this.receiver.scanT > 0) events.emit('receiver:scan', { x: z.x + z.w / 2, y: z.y })
     if (result) this.finish(result)
+  }
+
+  /** Pasang satu kepingan di soket: buka jembatan/segel miliknya. */
+  private placeShard(s: Socket): void {
+    this.shards--
+    openSocket(this.level.map, s, this.sockets)
+    events.emit('shard:place', { socket: s.id, x: s.x, y: s.y })
+    events.emit('seal:open', { socket: s.id })
   }
 
   private syncState(): void {

@@ -296,8 +296,8 @@ export const config = {
    */
   delivery: {
     tile: 30,
-    /** Karakter tile padat. '=' impact plate, '~' foam, '^' hazard (pengali di surfaces.ts). */
-    solid: '#=~^',
+    /** Karakter tile padat. '=' batu altar, '~' foam, '^' hazard, '|' segel, '&' jembatan terbuka. */
+    solid: '#=~^|&',
     /**
      * Level 32x18. '#' padat, P kurir, A artefak, R zona receiver,
      * '=' impact plate, '~' foam, '^' hazard. Desain dan hitungan damage di atas `config`.
@@ -337,6 +337,20 @@ export const config = {
       { speed: 250, add: 15 },
     ],
     impactCooldown: 0.35,
+    /**
+     * PIVOT: relik di tas. Kepingan = mendarat di batu altar '=' dengan kecepatan >= slamSpeed.
+     * Satu kepingan menambah damage tetap shardCost. Lompat di lantai datar mendarat ~640 px/s,
+     * jadi slamSpeed di atasnya: lompat turun ke cekungan '=' sedalam 1 tile (~724) = banting,
+     * berjalan turun (~340) = tidak.
+     */
+    shardCost: 20,
+    slamSpeed: 700,
+    /** Tile pivot. Kunci = tile tertutup, *Open = setelah soket terisi. */
+    tiles: { socket: 'o', socketFilled: 'O', bridge: '%', bridgeOpen: '&', seal: '|', sealOpen: ':' },
+    /** Radius (tile) soket membuka jembatan/segel terdekat miliknya. */
+    socketRadius: 4,
+    /** Jarak (px) kurir ke soket untuk menekan E. */
+    socketRange: 46,
     accept: { min: 50, max: 79 },
     /** Batas state artefak (damage minimum). */
     states: { chipped: 25, cracked: 50, critical: 80, shattered: 100 },
@@ -384,6 +398,10 @@ export const config = {
       toMenu: 'Press Enter to return to the menu',
       skip: 'Press Enter to skip',
       hint: 'A/D move · SPACE jump · E pick up/drop · R restart · ESC menu',
+      shards: 'SHARDS',
+      noRelic: 'Not enough relic left. Press R.',
+      socketHint: 'Press E to place a shard',
+      socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
     },
   },
 
