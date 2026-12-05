@@ -7,7 +7,8 @@ daun bertumpuk, lumut, rune bercahaya, dan glow berpita.
 
 Kanvas 480x270 (6 kolom x 4 baris). Jalankan: File > Scripts > forest_sheet_ref
 Mode batch (opsional):
-  aseprite -b --script-param out=sheet.png --script-param preview=sheet_x4.png --script forest_sheet_ref.lua
+  aseprite -b --script-param out=sheet.png --script-param preview=sheet_x3.png --script forest_sheet_ref.lua
+Latar default transparan (untuk slicing); tambah --script-param bg=1 untuk latar gelap.
 ]]
 
 local floor, ceil, sqrt, sin, cos, abs, max, min, pi = math.floor, math.ceil, math.sqrt, math.sin, math.cos, math.abs, math.max, math.min, math.pi
@@ -249,7 +250,16 @@ local function glow(cx, cy, r, col, a, ry)
         local al = floor(t * a * 12 + 0.5) / 12
         local c = cget(x, y)
         if c and al > 0 then
-          cset(x, y, { c[1] + (col[1] - c[1]) * al, c[2] + (col[2] - c[2]) * al, c[3] + (col[3] - c[3]) * al })
+          local n = { c[1] + (col[1] - c[1]) * al, c[2] + (col[2] - c[2]) * al, c[3] + (col[3] - c[3]) * al }
+          -- simpan alpha glow di atas latar agar ekspor transparan tetap bercahaya
+          if c == BG then n.ga, n.gc = al, col
+          elseif c.ga then
+            local a2 = c.ga + (1 - c.ga) * al
+            local k1, k2 = c.ga * (1 - al) / a2, al / a2
+            n.ga = a2
+            n.gc = { c.gc[1] * k1 + col[1] * k2, c.gc[2] * k1 + col[2] * k2, c.gc[3] * k1 + col[3] * k2 }
+          end
+          cset(x, y, n)
         end
       end
     end
@@ -1132,12 +1142,22 @@ vineBorder(344, 476, 248)
 
 -- ================================================================= OUTPUT
 local pc = app.pixelColor
+local params = app.params or {}
+-- default latar transparan (siap di-slice); --script-param bg=1 untuk latar gelap
+local opaque = params.bg == "1"
 local function toImage(scale)
   local img = Image(W * scale, H * scale, ColorMode.RGB)
   for y = 0, H - 1 do
     for x = 0, W - 1 do
       local c = canvas[y * W + x + 1]
-      local v = pc.rgba(floor(c[1] + 0.5), floor(c[2] + 0.5), floor(c[3] + 0.5), 255)
+      local v
+      if opaque or (c ~= BG and not c.ga) then
+        v = pc.rgba(floor(c[1] + 0.5), floor(c[2] + 0.5), floor(c[3] + 0.5), 255)
+      elseif c.ga then
+        v = pc.rgba(floor(c.gc[1] + 0.5), floor(c.gc[2] + 0.5), floor(c.gc[3] + 0.5), floor(c.ga * 255 + 0.5))
+      else
+        v = pc.rgba(0, 0, 0, 0)
+      end
       for b = 0, scale - 1 do for a = 0, scale - 1 do img:drawPixel(x * scale + a, y * scale + b, v) end end
     end
   end
@@ -1147,7 +1167,6 @@ end
 local spr = Sprite(W, H, ColorMode.RGB)
 spr.cels[1].image = toImage(1)
 spr.layers[1].name = "forest_sheet"
-local params = app.params or {}
 if params.out and params.out ~= "" then spr:saveCopyAs(params.out) end
 if params.preview and params.preview ~= "" then
   local big = Sprite(W * 3, H * 3, ColorMode.RGB)
