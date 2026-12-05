@@ -7,7 +7,6 @@ import type { Point, TileMap } from '../../systems/tilemap'
 export interface DeliveryLevel {
   map: TileMap
   courier: Point
-  artifact: Point
   receiver: Rect
 }
 
@@ -18,11 +17,11 @@ export function levelCount(): number {
 export function loadLevel(index: number): DeliveryLevel {
   const D = config.delivery
   const def = D.levels[Math.max(0, Math.min(index, D.levels.length - 1))]!
-  // Tile padat ('#=~^') tetap tersimpan di peta, jadi bisa digambar dan dibaca surfaceAt.
-  const map = parseLevel(def.rows, D.tile, D.solid)
+  // Tile padat tetap tersimpan di peta; soket/jembatan disimpan lewat `keep` (dibaca seals.ts).
+  const T = D.tiles
+  const map = parseLevel(def.rows, D.tile, D.solid, T.socket + T.bridge)
   const courier = map.spawns.P?.[0] ?? { x: 75, y: 465 }
-  const artifact = map.spawns.A?.[0] ?? { x: courier.x + 60, y: courier.y }
-  return { map, courier, artifact, receiver: zoneOf(map.spawns.R ?? [], D.tile) }
+  return { map, courier, receiver: zoneOf(map.spawns.R ?? [], D.tile) }
 }
 
 /** Kotak pembungkus semua tile 'R' (titik spawn = pusat tile). */

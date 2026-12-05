@@ -5,7 +5,8 @@ import type { TileMap } from '../../systems/tilemap'
 /**
  * Pemilik: Level (#2). Efek permukaan pada damage benturan.
  * damage akhir = round(damage dasar * mul) + (damage dasar > 0 ? bonus : 0)
- * Angka di config.delivery.surfaces: '=' plate (+5), '~' foam (x0.5), '^' hazard (x1.5).
+ * Angka di config.delivery.surfaces: '~' foam (x0.5), '^' hazard (x1.5). Pivot: '=' batu altar
+ * tidak memakai tabel ini (banting = shardCost, lihat artifact.ts); hazard menambah damage tetap.
  */
 export interface Surface {
   mul: number

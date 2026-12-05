@@ -43,80 +43,85 @@ export interface EnemyDef {
 }
 
 /**
- * Level 1 Training Bay: balok 2 tile + plate oranye di lantai kirinya.
- * Jatuh dari balok: ke plate 25+5 = 30, ke lantai = 25. Dua jatuhan = 50-60.
+ * Anggaran level (PIVOT, RENCANA.md): soket wajib x shardCost + jatuhan wajib >= 50, ruang salah
+ * 15-25 sebelum 79. Angka: shardCost 20; jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
+ * lompat turun 3 tile = 12; menyentuh '^' = 10; menabrak dinding di udara = 3.
+ *
+ * Level 1 Altar Stone: cekungan '=' di ujung kiri (buntu, tidak dilewati rute). 3 soket:
+ * jembatan '%' di atas lubang (jatuh = kembali ke spawn), lalu dua segel '|'. Altar di kanan.
+ * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 79 - 60 = 19.
  */
-const TRAINING_BAY = [
+const ALTAR_STONE = [
   '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#......................RRRRR...#',
-  '#........#####.........RRRRR...#',
-  '#.P.A....#####.........RRRRR...#',
-  '######===#######################',
-  '################################',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................#....#.....#',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|.RRRR#',
+  '#...................|....|.RRRR#',
+  '#....P...o........o.|..o.|.RRRR#',
+  '#..#######%%%%%%%###############',
+  '#==#######.......###############',
 ] as const
 
 /**
- * Level 2 Cushion Route: tiga undakan 3 tile (sambil membawa hanya bisa naik 2 tile, jadi artefak
- * hanya bisa turun). Jatuh A->B foam = 20, B->C plate = 45, C->lantai foam = 20,
- * anak tangga -> lantai baja = 20. Solusi: 20+45, 45+20, 20+20+20. Terlalu rakus: 20+45+20 = 85.
+ * Level 2 Careful Steps: buat 3 kepingan dulu di rak atas, lalu turun lewat undakan 3 tile.
+ * Berjalan turun 3 tile aman; melompat turun 3 tile = 12 (boros). Lubang di bawah jembatan = spawn.
+ * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 (satu lompatan ceroboh masih aman, dua gagal).
  */
-const CUSHION_ROUTE = [
+const CAREFUL_STEPS = [
   '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#.P.A..........................#',
-  '########.......................#',
-  '########.......................#',
-  '########.......................#',
-  '########~~~####................#',
-  '###############................#',
-  '###############................#',
-  '###############===####......RRR#',
-  '######################......RRR#',
-  '######################...##.RRR#',
-  '######################~~~##====#',
-  '################################',
+  '#......................#...#...#',
+  '#......................#...#...#',
+  '#......................#...#...#',
+  '#......................#...#...#',
+  '#......................#...#...#',
+  '#....P...o.............#...#...#',
+  '#..#######%%%%%%###....|...#...#',
+  '#==#######......###....|...#...#',
+  '##########............o|...#...#',
+  '##########.........####|...|...#',
+  '##########.........####|...|...#',
+  '##########.........####|..o|...#',
+  '##########.........########|RRR#',
+  '##########.........########|RRR#',
+  '##########.........########|RRR#',
+  '##########.........#########~~~#',
+  '##########.........#############',
 ] as const
 
 /**
- * Level 3 Precision Drop: dinding ruang receiver 3 tile, jadi artefak tidak bisa dibawa masuk dari lantai.
- * Masuk lewat overhang: jatuhkan (40+5 baja = 45) atau lompat turun sambil membawa.
- * Retak awal: gundukan 15, anak tangga s1 25, tebing ke lantai 40, hazard 60 (sekali kuat).
- * Solusi: 15+45, 25+45, hazard 60 lalu bawa turun dari overhang. Gagal di ruang: anak tangga (+20) atau bawa keluar.
+ * Level 3 Thin Margin: satu-satunya cekungan '=' di awal, jadi 3 kepingan dibawa sejak awal (60).
+ * Rute melompati pilar 2 tile di atas lantai '^' (10 per sentuhan). Urutan soket mengikuti rute:
+ * s1 membuka segel awal, s2 (di pilar) jembatan, s3 segel altar.
+ * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 = satu sentuhan hazard (+3 dinding) masih aman.
  */
-const PRECISION_DROP = [
+const THIN_MARGIN = [
   '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#...................########...#',
-  '#..............................#',
-  '#P.A.##...........##...........#',
-  '##########..............#..RRRR#',
-  '##########......##......#..RRRR#',
-  '##########......##......##.RRRR#',
-  '############^^^^#########======#',
+  '#......#...................#...#',
+  '#......#...................#...#',
+  '#......#...................#...#',
+  '#......#...................#...#',
+  '#......#...................#...#',
+  '#......#...................#...#',
+  '#......|...................|...#',
+  '#......|...................|...#',
+  '#......|...................|RRR#',
+  '#......|...................|RRR#',
+  '#...P.o|......o...........o|RRR#',
+  '#..####|.##..##%%%%%%###########',
+  '#==####|.##..##......###########',
+  '#######|.##..##......###########',
+  '#######^^##^^##^^^^^^###########',
+  '################################',
   '################################',
 ] as const
 
@@ -299,13 +304,13 @@ export const config = {
     /** Karakter tile padat. '=' batu altar, '~' foam, '^' hazard, '|' segel, '&' jembatan terbuka. */
     solid: '#=~^|&',
     /**
-     * Level 32x18. '#' padat, P kurir, A artefak, R zona receiver,
-     * '=' impact plate, '~' foam, '^' hazard. Desain dan hitungan damage di atas `config`.
+     * Level 32x18. '#' padat, P kurir, R zona altar, '=' batu altar (kepingan), '~' foam, '^' hazard,
+     * 'o' soket, '%' jembatan glitch, '|' segel. Desain dan hitungan anggaran di atas `config`.
      */
     levels: [
-      { name: 'Training Bay', hint: 'The receiver only accepts a cracked artifact. Drop it from the ledge.', rows: TRAINING_BAY },
-      { name: 'Cushion Route', hint: 'Foam halves a crack. Orange steel adds to it. Plan your drops.', rows: CUSHION_ROUTE },
-      { name: 'Precision Drop', hint: 'The receiver room has a steel floor. Count your cracks before the drop.', rows: PRECISION_DROP },
+      { name: 'Altar Stone', hint: 'Jump hard onto the orange altar stone to break off a shard. Press E at a socket.', rows: ALTAR_STONE },
+      { name: 'Careful Steps', hint: 'Make your shards first. Walk off ledges: jumping down cracks the relic.', rows: CAREFUL_STEPS },
+      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', rows: THIN_MARGIN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -327,9 +332,9 @@ export const config = {
       /** Menabrak dinding saat di udara dengan |vx| >= wallSpeed. */
       wallSpeed: 250,
       wallAdd: 3,
-      /** Menyentuh '^': damage tetap + terpental. */
+      /** Menyentuh '^': damage tetap + terpental (lebih tinggi dari lompatan: ~3.7 tile, selalu bisa keluar). */
       hazardAdd: 10,
-      hazardBounce: 420,
+      hazardBounce: 650,
       hazardCooldown: 0.8,
     },
     impactCooldown: 0.35,

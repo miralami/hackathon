@@ -21,6 +21,8 @@ export interface Relic {
   cooldown: number
   /** Sisa cooldown hazard (detik). */
   hazardT: number
+  /** Sedang dilempar hazard: lompatan tidak dipotong walau tombol lompat dilepas. */
+  launched: boolean
 }
 
 export type ImpactKind = 'land' | 'wall' | 'hazard' | 'slam'
@@ -42,7 +44,7 @@ export interface Before {
 }
 
 export function makeRelic(): Relic {
-  return { damage: 0, wasted: 0, shards: 0, cooldown: 0, hazardT: 0 }
+  return { damage: 0, wasted: 0, shards: 0, cooldown: 0, hazardT: 0, launched: false }
 }
 
 export function getArtifactState(damage: number): ArtifactState {
@@ -58,6 +60,12 @@ export function getArtifactState(damage: number): ArtifactState {
 export function impactDamage(speed: number): number {
   for (const step of config.delivery.relic.impacts) if (speed >= step.speed) return step.add
   return 0
+}
+
+/** True selama lemparan hazard masih naik (dipakai sebagai jumpHeld supaya tidak dipotong). */
+export function launching(r: Relic, b: PlatformBody): boolean {
+  if (b.vy >= 0) r.launched = false
+  return r.launched
 }
 
 export function before(b: PlatformBody): Before {
@@ -88,10 +96,15 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
   r.hazardT = Math.max(0, r.hazardT - dt)
   const cx = b.x + b.w / 2
 
-  if (r.hazardT <= 0 && touchesHazard(map, b)) {
-    r.hazardT = R.hazardCooldown
+  // Hazard selalu melempar kurir ke atas (lebih tinggi dari lompatan, jadi selalu bisa keluar);
+  // damage hanya bila cooldown hazard habis.
+  if (touchesHazard(map, b)) {
     b.vy = -R.hazardBounce
-    return hurt(r, { kind: 'hazard', speed: 0, add: R.hazardAdd, x: cx, y: b.y + b.h })
+    b.onGround = false
+    r.launched = true
+    const add = r.hazardT > 0 ? 0 : R.hazardAdd
+    if (add > 0) r.hazardT = R.hazardCooldown
+    return hurt(r, { kind: 'hazard', speed: R.hazardBounce, add, x: cx, y: b.y + b.h })
   }
 
   if (b.onGround && !prev.onGround && prev.vy > 0) {
@@ -100,9 +113,10 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
     const foot = footTile(map, b)
     if (foot === '=') {
       if (speed < D.slamSpeed) return { kind: 'land', speed, add: 0, x: cx, y }
-      r.damage = Math.min(100, r.damage + D.shardCost)
+      const add = Math.min(D.shardCost, 100 - r.damage)
+      r.damage += add
       r.shards++
-      return { kind: 'slam', speed, add: D.shardCost, x: cx, y }
+      return { kind: 'slam', speed, add, x: cx, y }
     }
     const add = r.cooldown > 0 ? 0 : applySurface(impactDamage(speed), surfaceAt(map, cx, y + 1))
     return hurt(r, { kind: 'land', speed, add, x: cx, y })
@@ -116,8 +130,9 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
 }
 
 function hurt(r: Relic, hit: Impact): Impact {
+  hit.add = Math.min(hit.add, 100 - r.damage)
   if (hit.add <= 0) return hit
-  r.damage = Math.min(100, r.damage + hit.add)
+  r.damage += hit.add
   r.wasted += hit.add
   r.cooldown = config.delivery.impactCooldown
   return hit

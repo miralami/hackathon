@@ -10,7 +10,7 @@ import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../.
 import type { PlatformBody } from '../../systems/platformer'
 import { rectSolid } from '../../systems/tilemap'
 import { MenuScene } from '../menu'
-import { before, getArtifactState, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
+import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { drawHud } from './hud'
@@ -150,7 +150,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     stepPlatformer(b, this.level.map, {
       x: dir,
       jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
-      jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp'),
+      jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp') || launching(this.relic, b),
     }, DEFAULT_TUNING, dt)
 
     const hit = stepRelic(this.relic, b, this.level.map, prev, dt)
