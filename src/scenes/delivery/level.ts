@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { draw } from '../../systems/draw'
 import type { Rect } from '../../systems/collision'
 import { drawTiles, isSolid, parseLevel } from '../../systems/tilemap'
 import type { Point, TileMap } from '../../systems/tilemap'
@@ -43,7 +44,7 @@ function zoneOf(points: Point[], size: number): Rect {
 
 /**
  * Grid latar + tile. Permukaan dibedakan dengan warna DAN pola (tetap terbaca di 320x180
- * dan bagi buta warna): plate = pita oranye + baut, foam = gelombang mint, hazard = garis miring merah.
+ * dan bagi buta warna): batu altar = pita oranye + rune + cahaya, foam = gelombang mint, hazard = garis miring merah.
  */
 export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, time = 0): void {
   const c = config.delivery.colors
@@ -55,7 +56,7 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, t
   const map = level.map
   drawTiles(ctx, map, (g, ch, x, y, s) => {
     const open = !isSolid(map, x / s, y / s - 1)
-    if (ch === '=') drawPlate(g, x, y, s, open)
+    if (ch === '=') drawPlate(g, x, y, s, open, time)
     else if (ch === '~') drawFoam(g, x, y, s, open)
     else if (ch === '^') drawHazard(g, x, y, s)
     else if (drawSealTile(g, ch, x, y, s, time)) return
@@ -70,14 +71,21 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, t
   })
 }
 
-function drawPlate(g: CanvasRenderingContext2D, x: number, y: number, s: number, open: boolean): void {
+/** Batu altar: oranye, rune berlian di tengah, cahaya berdenyut pelan di permukaan terbuka. */
+function drawPlate(g: CanvasRenderingContext2D, x: number, y: number, s: number, open: boolean, t: number): void {
   const c = config.delivery.colors
+  if (open) draw.glow(g, x + s / 2, y, 30, c.plate, 0.35 + 0.15 * Math.sin(t * 2.5))
   g.fillStyle = c.plateDark
   g.fillRect(x, y, s, s)
   g.fillStyle = c.plate
   if (open) g.fillRect(x, y, s, 8)
-  g.fillRect(x + 4, y + 14, 5, 5)
-  g.fillRect(x + s - 9, y + 14, 5, 5)
+  g.beginPath()
+  g.moveTo(x + s / 2, y + 11)
+  g.lineTo(x + s / 2 + 6, y + 19)
+  g.lineTo(x + s / 2, y + 27)
+  g.lineTo(x + s / 2 - 6, y + 19)
+  g.closePath()
+  g.fill()
 }
 
 function drawFoam(g: CanvasRenderingContext2D, x: number, y: number, s: number, open: boolean): void {

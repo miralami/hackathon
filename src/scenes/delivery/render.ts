@@ -36,7 +36,7 @@ function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
   g.fillStyle = config.palette.bg
   g.fillRect(0, 0, config.view.w, config.view.h)
   drawLevel(g, v.level, v.time)
-  drawReceiver(g, v.receiver)
+  drawReceiver(g, v.receiver, v.time)
   drawCourier(g, v.courier, v.facing)
   if (v.artifactState !== 'SHATTERED') drawRelic(g, v.courier, v.facing, v.relic.damage, v.time)
 }

@@ -22,6 +22,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
 
   if (v.phase === 'play') {
     drawSocketPrompt(ctx, v)
+    if (v.levelIndex === 0 && v.shards === 0 && v.sockets.every((s) => !s.filled)) drawSlamHint(ctx, v)
     if (v.warning) ui.text(ctx, texts.noRelic, w / 2, 112, { size: 18, weight: 'bold', color: p.danger, align: 'center', shadow: p.danger })
   }
 
@@ -122,4 +123,31 @@ function drawSocketPrompt(ctx: CanvasRenderingContext2D, v: DeliveryView): void 
   ui.text(ctx, has ? texts.socketHint : texts.socketEmpty, s.x, y - 22, {
     size: 12, color: has ? colors.shard : config.palette.fg, align: 'center',
   })
+}
+
+/** L1 sampai kepingan pertama: panah + teks di atas cekungan batu altar. */
+function drawSlamHint(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
+  const m = v.level.map
+  let sx = 0
+  let n = 0
+  let top = Infinity
+  for (let i = 0; i < m.tiles.length; i++) {
+    if (m.tiles[i] !== '=') continue
+    const r = Math.floor(i / m.cols)
+    sx += (i % m.cols) + 0.5
+    n++
+    top = Math.min(top, r)
+  }
+  if (!n) return
+  const x = (sx / n) * m.size
+  const y = (top - 2.2) * m.size + Math.sin(v.time * 4) * 4
+  const col = config.delivery.colors.plate
+  ui.text(ctx, config.delivery.texts.slamHint, x, y - 22, { size: 14, weight: 'bold', color: col, align: 'center', shadow: col })
+  ctx.fillStyle = col
+  ctx.beginPath()
+  ctx.moveTo(x - 9, y - 6)
+  ctx.lineTo(x + 9, y - 6)
+  ctx.lineTo(x, y + 6)
+  ctx.closePath()
+  ctx.fill()
 }

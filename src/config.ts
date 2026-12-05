@@ -47,46 +47,47 @@ export interface EnemyDef {
  * 15-25 sebelum 79. Angka: shardCost 20; jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
  * lompat turun 3 tile = 12; menyentuh '^' = 10; menabrak dinding di udara = 3.
  *
- * Level 1 Altar Stone: cekungan '=' di ujung kiri (buntu, tidak dilewati rute). 3 soket:
- * jembatan '%' di atas lubang (jatuh = kembali ke spawn), lalu dua segel '|'. Altar di kanan.
+ * Level 1 Altar Stone: cekungan '=' 3 tile tepat di jalur, di antara spawn dan soket pertama
+ * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 membuka jembatan '%' di atas lubang
+ * (jatuh = kembali ke spawn), naik dua undakan 2 tile, soket 2-3 membuka dua segel '|' ke altar.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 79 - 60 = 19.
  */
 const ALTAR_STONE = [
   '################################',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................#....#.....#',
-  '#...................|....|.....#',
-  '#...................|....|.....#',
-  '#...................|....|.RRRR#',
-  '#...................|....|.RRRR#',
-  '#....P...o........o.|..o.|.RRRR#',
-  '#..#######%%%%%%%###############',
-  '#==#######.......###############',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#......................#...#...#',
+  '#......................|...|...#',
+  '#......................|...|...#',
+  '#......................|...|RRR#',
+  '#......................|...|RRR#',
+  '#.....................o|..o|RRR#',
+  '#...................############',
+  '#...................############',
+  '#.................##############',
+  '#.P.....o.........##############',
+  '####...##%%%%%%%################',
+  '####===##.......################',
 ] as const
 
 /**
- * Level 2 Careful Steps: buat 3 kepingan dulu di rak atas, lalu turun lewat undakan 3 tile.
+ * Level 2 Careful Steps: buat 3 kepingan dulu di cekungan rak atas (di jalur), lalu turun lewat undakan 3 tile.
  * Berjalan turun 3 tile aman; melompat turun 3 tile = 12 (boros). Lubang di bawah jembatan = spawn.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 (satu lompatan ceroboh masih aman, dua gagal).
  */
 const CAREFUL_STEPS = [
   '################################',
+  '################################',
   '#......................#...#...#',
   '#......................#...#...#',
   '#......................#...#...#',
   '#......................#...#...#',
-  '#......................#...#...#',
-  '#....P...o.............#...#...#',
-  '#..#######%%%%%%###....|...#...#',
-  '#==#######......###....|...#...#',
+  '#.P......o.............#...#...#',
+  '####...###%%%%%%###....|...#...#',
+  '####===###......###....|...#...#',
   '##########............o|...#...#',
   '##########.........####|...|...#',
   '##########.........####|...|...#',
@@ -99,26 +100,26 @@ const CAREFUL_STEPS = [
 ] as const
 
 /**
- * Level 3 Thin Margin: satu-satunya cekungan '=' di awal, jadi 3 kepingan dibawa sejak awal (60).
+ * Level 3 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
  * Rute melompati pilar 2 tile di atas lantai '^' (10 per sentuhan). Urutan soket mengikuti rute:
  * s1 membuka segel awal, s2 (di pilar) jembatan, s3 segel altar.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 = satu sentuhan hazard (+3 dinding) masih aman.
  */
 const THIN_MARGIN = [
   '################################',
-  '#......#...................#...#',
-  '#......#...................#...#',
-  '#......#...................#...#',
-  '#......#...................#...#',
-  '#......#...................#...#',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
   '#......#...................#...#',
   '#......|...................|...#',
   '#......|...................|...#',
   '#......|...................|RRR#',
   '#......|...................|RRR#',
-  '#...P.o|......o...........o|RRR#',
-  '#..####|.##..##%%%%%%###########',
-  '#==####|.##..##......###########',
+  '#P....o|......o...........o|RRR#',
+  '##...##|.##..##%%%%%%###########',
+  '##===##|.##..##......###########',
   '#######|.##..##......###########',
   '#######^^##^^##^^^^^^###########',
   '################################',
@@ -378,6 +379,8 @@ export const config = {
       glass: '#8fd3ff',
       receiver: '#7d8597',
       receiverDark: '#1c2130',
+      /** Cahaya altar saat diam. */
+      altarIdle: '#c9a7ff',
       floor: '#16204a',
       floorTop: '#5b6b8c',
       backdrop: '#111833',
@@ -421,6 +424,7 @@ export const config = {
       shardGain: '+1 SHARD',
       wasted: 'WASTED',
       goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).',
+      slamHint: 'JUMP IN HARD',
     },
   },
 

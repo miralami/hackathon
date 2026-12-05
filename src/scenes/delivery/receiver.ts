@@ -69,25 +69,41 @@ export function resultColor(result: ReceiverResult): string {
   return result === 'accepted' ? config.palette.accent : config.palette.danger
 }
 
-/** Mesin receiver: kotak besar abu-abu, lampu status, sapuan scan. */
-export function drawReceiver(ctx: CanvasRenderingContext2D, r: ReceiverState): void {
+/**
+ * Altar: dua pilar batu, ambang atas berukir, cincin cahaya tempat relik dibaca. Warna cahaya
+ * mengikuti keadaan (diam redup, scan biru, terima hijau, tolak merah); scan = sorot turun.
+ * Bentuk tebal supaya terbaca di 320x180. Kurir berdiri di bawah ambang.
+ */
+export function drawReceiver(ctx: CanvasRenderingContext2D, r: ReceiverState, t = 0): void {
   const c = config.delivery.colors
-  const zone = r.zone
-  const pad = 6
+  const z = r.zone
   const scan = r.scanT / config.delivery.scanTime
-  const light = r.scanT > 0 ? c.glass : r.result && r.resultT > 0 ? resultColor(r.result) : config.palette.dim
-  ctx.fillStyle = c.receiver
-  ctx.fillRect(zone.x - pad, zone.y - 28, zone.w + pad * 2, zone.h + 28)
+  const light = r.scanT > 0 ? c.glass : r.result && r.resultT > 0 ? resultColor(r.result) : c.altarIdle
+  const cx = z.x + z.w / 2
+  const top = z.y - 24
+  // Dinding belakang + undakan di kaki altar.
   ctx.fillStyle = c.receiverDark
-  ctx.fillRect(zone.x, zone.y, zone.w, zone.h)
-  draw.glow(ctx, zone.x + zone.w / 2, zone.y - 15, 34, light, 0.6)
+  ctx.fillRect(z.x, top, z.w, z.h + 24)
+  ctx.fillStyle = c.receiver
+  ctx.fillRect(z.x - 8, top, 10, z.h + 24)
+  ctx.fillRect(z.x + z.w - 2, top, 10, z.h + 24)
+  ctx.fillRect(z.x - 12, top - 10, z.w + 24, 12)
+  // Rune di ambang.
   ctx.fillStyle = light
-  ctx.fillRect(zone.x + zone.w / 2 - 14, zone.y - 20, 28, 10)
+  for (let i = 0; i < 5; i++) ctx.fillRect(z.x + 6 + i * ((z.w - 16) / 4), top - 6, 4, 4)
+  // Cincin cahaya tempat relik dibaca.
+  const ry = z.y + 10
+  draw.glow(ctx, cx, ry, 34, light, 0.45 + 0.1 * Math.sin(t * 2))
+  ctx.strokeStyle = light
+  ctx.lineWidth = 4
+  ctx.beginPath()
+  ctx.arc(cx, ry, 11, 0, Math.PI * 2)
+  ctx.stroke()
   if (scan > 0) {
-    const y = zone.y + zone.h * (1 - scan)
-    ctx.fillStyle = 'rgba(143, 211, 255, 0.18)'
-    ctx.fillRect(zone.x, y, zone.w, zone.y + zone.h - y)
+    const h = (z.y + z.h - ry) * scan
+    ctx.fillStyle = 'rgba(143, 211, 255, 0.22)'
+    ctx.fillRect(cx - 14, ry, 28, h)
     ctx.fillStyle = c.glass
-    ctx.fillRect(zone.x, y, zone.w, 2)
+    ctx.fillRect(cx - 14, ry + h - 2, 28, 3)
   }
 }
