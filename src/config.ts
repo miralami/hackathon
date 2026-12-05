@@ -209,6 +209,79 @@ export const config = {
     },
   },
 
+  /** Fragile Delivery MVP (scenes/delivery). Antar artefak RETAK (damage 50-79) ke receiver. */
+  delivery: {
+    tile: 30,
+    /** # padat, P kurir, A artefak, R zona receiver. 32x18. */
+    level: [
+      '################################',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#...........######.............#',
+      '#.......................RRRRR..#',
+      '#.....#####.............RRRRR..#',
+      '#.P.A.#####.............RRRRR..#',
+      '################################',
+      '################################',
+    ],
+    courier: { w: 18, h: 22 },
+    artifact: {
+      size: 16,
+      gravity: 1700,
+      maxFall: 900,
+      /** Pantulan: vy *= -bounce bila kecepatan jatuh > minBounce. */
+      bounce: 0.25,
+      minBounce: 120,
+      friction: 900,
+      pickupRange: 44,
+    },
+    /** Damage per benturan dari kecepatan jatuh (px/s), cek dari atas ke bawah. */
+    impacts: [
+      { speed: 500, add: 40 },
+      { speed: 350, add: 25 },
+      { speed: 250, add: 15 },
+    ],
+    impactCooldown: 0.35,
+    accept: { min: 50, max: 79 },
+    scanTime: 1,
+    /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
+    lowSpec: [
+      { min: 80, w: 320, h: 180 },
+      { min: 50, w: 480, h: 270 },
+      { min: 0, w: 960, h: 540 },
+    ],
+    colors: {
+      courier: '#3ef0c8',
+      glass: '#8fd3ff',
+      receiver: '#7d8597',
+      receiverDark: '#1c2130',
+      floor: '#16204a',
+      floorTop: '#5b6b8c',
+      backdrop: '#111833',
+    },
+    texts: {
+      damage: 'DAMAGE',
+      scanning: 'Scanning...',
+      tooIntact: 'Too intact',
+      accepted: 'Delivery accepted',
+      tooDamaged: 'Too damaged',
+      shattered: 'Shattered',
+      win: 'DELIVERY ACCEPTED',
+      fail: 'SHATTERED',
+      retry: 'Enter untuk ulang',
+      hint: 'A/D gerak · SPACE lompat · E ambil/letakkan · R ulang',
+    },
+  },
+
   /** Death Bank (sketsa v2): graze + jual nyawa. Angka kasar, belum disetel. */
   bank: {
     debt: 1000,

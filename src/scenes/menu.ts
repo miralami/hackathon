@@ -8,7 +8,7 @@ import { audio } from '../systems/audio'
 import { pointRect } from '../systems/collision'
 import type { Rect } from '../systems/collision'
 import { ui } from '../systems/ui'
-import { BankSketchScene } from './bank/sketch'
+import { DeliveryScene } from './delivery'
 import { PlatformScene } from './platform'
 
 const BTN_W = 240
@@ -128,7 +128,7 @@ export class MenuScene implements Scene {
 
   private start(): void {
     audio.sfx('ui')
-    scenes.fadeTo(new BankSketchScene())
+    scenes.fadeTo(new DeliveryScene())
   }
 
   private playRect(): Rect {
