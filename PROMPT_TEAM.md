@@ -188,6 +188,10 @@ Desain ulang 3 level (nama boleh baru, hint satu kalimat Inggris):
 - L3: anggaran ketat; urutan soket penting.
 Aturan: soket wajib x shardCost + jatuhan wajib >= 50, sisa ruang salah 15-25 sebelum 79. Tidak ada
 softlock (kepingan tidak bisa salah tempat, R selalu bisa). Setiap level 45-90 detik dan terbaca di 320x180.
+Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih.
+Cek dengan spacingIssues() di src/scenes/delivery/spacing.ts (dev memberi peringatan konsol).
+Struktur akhir 5 level: L1-3 tutorial tanpa kepingan/soket, L4-5 kepingan + soket. Di bawah setiap
+jembatan '%' wajib hazard '^', bukan lantai padat.
 Tulis hitungan anggaran tiap level di komentar di atas config.
 ```
 

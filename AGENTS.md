@@ -105,6 +105,10 @@ kepingan dari batu altar `=`, soket `o` membuka jembatan `%` dan segel `|`, alta
   `core/events.ts`).
 - Angka, level, warna, dan teks (bahasa Inggris) di `config.delivery`.
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
+- 5 level di `config.delivery.levels`: L1-3 tutorial tanpa kepingan/soket, L4-5 kepingan + soket.
+  Di bawah setiap jembatan `%` wajib hazard `^`.
+- **Level delivery baru/ubah**: Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih. Validator `spacing.ts` (`spacingIssues(rows)`) memberi
+  peringatan konsol saat dev; perbaiki sampai kosong.
 
 ## Resep cepat
 

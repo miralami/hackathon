@@ -126,9 +126,10 @@ const ORANGE_STONE = [
 ] as const
 
 /**
- * Level 4 Altar Stone (kepingan pertama): cekungan '=' 3 tile tepat di jalur, di antara spawn dan
- * soket pertama (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 membuka jembatan '%' di atas
- * lantai '^' (jatuh = +10, terlempar keluar), naik dua undakan 2 tile, soket 2-3 membuka segel '|'.
+ * Level 4 Altar Stone (kepingan pertama): cekungan '=' 3 tile (kolom 3-5) tepat di depan spawn
+ * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 (kolom 7) membuka jembatan '%' kolom 9-15;
+ * di bawahnya lubang dengan '^' dua baris lebih rendah (jatuh = +10, terlempar keluar). Soket 2-3
+ * (kolom 18 dan 23) membuka segel '|' kolom 20 dan 25. Semua aset berjarak >= 1 tile (spacing.ts).
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 79 - 60 = 19.
  */
 const ALTAR_STONE = [
@@ -138,24 +139,25 @@ const ALTAR_STONE = [
   '################################',
   '################################',
   '################################',
-  '#......................#...#...#',
-  '#......................|...|...#',
-  '#......................|...|...#',
-  '#......................|...|RRR#',
-  '#......................|...|RRR#',
-  '#.....................o|..o|RRR#',
-  '#...................############',
-  '#...................############',
-  '#.................##############',
-  '#.P.....o.........##############',
-  '####...##%%%%%%%################',
-  '####===##^^^^^^^################',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|.....#',
+  '#...................|....|..RRR#',
+  '#...................|....|..RRR#',
+  '#P.....o..........o.|..o.|..RRR#',
+  '###...###%%%%%%%################',
+  '###===###.......################',
+  '#########^^^^^^^################',
 ] as const
 
 /**
  * Level 5 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
- * Rute melompati pilar 2 tile di atas lantai '^' (10 per sentuhan); jembatan juga di atas '^'.
- * Urutan soket mengikuti rute: s1 segel awal, s2 (di pilar) jembatan, s3 segel altar.
+ * Rute melompati pilar 2 tile (kolom 9-10 dan 13-14) di atas lantai '^' (10 per sentuhan); jembatan
+ * '%' kolom 15-20 juga di atas '^'. Urutan soket mengikuti rute: s1 (kolom 5) segel kolom 7,
+ * s2 (di pilar kedua, kolom 13) jembatan, s3 (kolom 23) segel kolom 25. Aset berjarak >= 1 tile.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 = satu sentuhan hazard (+3 dinding) masih aman.
  */
 const THIN_MARGIN = [
@@ -165,15 +167,15 @@ const THIN_MARGIN = [
   '################################',
   '################################',
   '################################',
-  '#......#...................#...#',
-  '#......|...................|...#',
-  '#......|...................|...#',
-  '#......|...................|RRR#',
-  '#......|...................|RRR#',
-  '#P....o|......o...........o|RRR#',
-  '##...##|.##..##%%%%%%###########',
-  '##===##|.##..##......###########',
-  '#######|.##..##......###########',
+  '#......|.................|.....#',
+  '#......|.................|.....#',
+  '#......|.................|.....#',
+  '#......|.................|..RRR#',
+  '#......|.................|..RRR#',
+  '#P...o.|.....o.........o.|..RRR#',
+  '##...##..##..##%%%%%%###########',
+  '##===##..##..##......###########',
+  '#######..##..##......###########',
   '#######^^##^^##^^^^^^###########',
   '################################',
   '################################',
