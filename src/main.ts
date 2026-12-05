@@ -75,6 +75,9 @@ loop.attach(ctx, {
     juice.update(dt)
     warpGrid.update(dt)
     postfx.update(dt)
+    // Tekanan tombol dibaca tepat satu step update. Bila dibersihkan per frame gambar, layar
+    // >60 Hz (frame tanpa update) membuang tekanan sebelum sempat dibaca.
+    input.endFrame()
   },
 
   render(c, alpha) {
@@ -110,8 +113,6 @@ loop.attach(ctx, {
         baseline: 'top',
       })
     }
-
-    input.endFrame()
   },
 })
 
