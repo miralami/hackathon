@@ -44,8 +44,8 @@ function stateColor(dmg: number): string {
 }
 
 /**
- * Angka damage + bar 0-100: bagian kepingan (sengaja) lalu bagian terbuang (tidak sengaja,
- * merah bergaris). Zona terima ditandai kotak. (x,y) = kiri-atas bar.
+ * Angka damage + bar 0-100: bagian kepingan (sengaja) dari kiri, bagian terbuang (tidak sengaja,
+ * merah bergaris) dari kanan, penanda putih di posisi total. Zona terima ditandai kotak. (x,y) = kiri-atas bar.
  */
 export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
   const p = config.palette
@@ -58,13 +58,24 @@ export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wast
   const planned = Math.max(0, dmg - wasted)
   ctx.fillStyle = stateColor(dmg)
   ctx.fillRect(x, y, (w * planned) / 100, h)
-  const wx = x + (w * planned) / 100
+  // Terbuang tumbuh dari kanan (100) ke kiri; bertemu bagian kepingan = pecah.
   const ww = (w * Math.min(wasted, 100 - planned)) / 100
+  const wx = x + w - ww
   if (ww > 0) {
     ctx.fillStyle = colors.wasted
     ctx.fillRect(wx, y, ww, h)
     ctx.fillStyle = 'rgba(5, 6, 10, 0.45)'
     for (let sx = wx + 2; sx < wx + ww; sx += 6) ctx.fillRect(sx, y, 2, h)
+    // Total tidak lagi sama dengan panjang isi kiri: penanda putih di posisi total, dibaca terhadap kotak 50-79.
+    const tx = x + (w * Math.min(dmg, 100)) / 100
+    ctx.fillStyle = p.fg
+    ctx.fillRect(tx - 1, y - 5, 2, h + 10)
+    ctx.beginPath()
+    ctx.moveTo(tx - 5, y - 10)
+    ctx.lineTo(tx + 5, y - 10)
+    ctx.lineTo(tx, y - 4)
+    ctx.closePath()
+    ctx.fill()
   }
   const zx = x + (w * accept.min) / 100
   const zw = (w * (accept.max + 1 - accept.min)) / 100
