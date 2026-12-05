@@ -53,21 +53,55 @@ export function stepArtifact(a: Artifact, map: TileMap, dt: number): Impact | nu
   b.vy = Math.min(t.maxFall, b.vy + t.gravity * dt)
   b.vx = clamp(b.vx, -t.maxVx, t.maxVx)
   if (b.onGround) b.vx = approach(b.vx, 0, t.friction * dt)
-  const fallSpeed = b.vy
+  const vx0 = b.vx
+  const vy0 = b.vy
   moveAndCollide(b, map, dt)
-  if (!b.onGround || fallSpeed <= t.minBounce) return null
 
-  // Menyentuh lantai/platform: pantul kecil + damage dari kecepatan jatuh.
-  b.vy = -fallSpeed * t.bounce
-  const x = b.x + b.w / 2
-  const y = b.y + b.h
-  const base = a.cooldown > 0 ? 0 : impactDamage(fallSpeed)
-  const add = applySurface(base, surfaceAt(map, x, y + 1))
+  // Kecepatan sepanjang normal tiap sisi yang ditabrak: lantai, langit-langit, dinding.
+  const floor = b.onGround && vy0 > 0 ? vy0 : 0
+  const ceiling = !b.onGround && vy0 < 0 && b.vy === 0 ? -vy0 : 0
+  const wall = b.hitWall !== 0 ? Math.abs(vx0) : 0
+  if (floor > t.minBounce || ceiling > t.minBounce) b.vy = -vy0 * t.bounce
+  if (wall > t.minBounce) b.vx = -vx0 * t.bounce
+  const speed = Math.max(floor, ceiling, wall)
+  if (speed <= t.minBounce) return null
+
+  // Titik kontak (untuk surfaceAt dan efek) di sisi benturan terkuat.
+  let x = b.x + b.w / 2
+  let y = b.y + b.h / 2
+  let sx = 0
+  let sy = 0
+  if (speed === wall) {
+    x = b.hitWall > 0 ? b.x + b.w : b.x
+    sx = b.hitWall
+  } else {
+    y = speed === floor ? b.y + b.h : b.y
+    sy = speed === floor ? 1 : -1
+  }
+  const base = a.cooldown > 0 ? 0 : impactDamage(speed)
+  const add = applySurface(base, surfaceAt(map, x + sx, y + sy))
   if (add > 0) {
     a.damage = clamp(a.damage + add, 0, 100)
     a.cooldown = config.delivery.impactCooldown
   }
-  return { speed: fallSpeed, add, x, y }
+  return { speed, add, x, y }
+}
+
+/** Apakah kotak sudah keluar layar (jatuh ke lubang, dsb.). */
+export function outOfView(b: PlatformBody, margin = 40): boolean {
+  const { w, h } = config.view
+  const cx = b.x + b.w / 2
+  const cy = b.y + b.h / 2
+  return cx < -margin || cx > w + margin || cy < -margin || cy > h + margin
+}
+
+/** Pindahkan kotak ke titik (pusat) dan hentikan geraknya. */
+export function placeAt(b: PlatformBody, cx: number, cy: number): void {
+  b.x = cx - b.w / 2
+  b.y = cy - b.h / 2
+  b.vx = 0
+  b.vy = 0
+  b.onGround = false
 }
 
 /** Posisi artefak saat dipegang: menempel di depan kurir. */
