@@ -21,8 +21,26 @@ commit, push ke branch-mu, buka PR ke main.
 
 ---
 
-## 0. Lead: kontrak (sebelum yang lain mulai, sekitar 45 menit)
+## 0. Lead: kontrak (SUDAH DIKERJAKAN, branch `lead/contract`)
 File: `src/core/events.ts`, `src/config.ts` (bagian `delivery`), semua file di `src/scenes/delivery/`
+
+Hasilnya (peta pemilik file):
+
+| File | Pemilik | Isi |
+|---|---|---|
+| `index.ts` | Lead | Scene: phase intro/play/shatter/clear/fail/ending, input, memancarkan event |
+| `types.ts` | Lead | `DeliveryView` (snapshot read-only untuk render/hud/screens), `Phase`, `ArtifactState` |
+| `artifact.ts` | Lead | Fisika, damage, `getArtifactState`, pegang/lepas |
+| `receiver.ts` | Lead | Scan, hasil, teks hasil, `drawReceiver` |
+| `level.ts` | Level | `loadLevel(index)`, `drawLevel` (tile) |
+| `surfaces.ts` | Level | `surfaceAt` -> `{mul, bonus}` |
+| `render.ts` | Low-spec | Offscreen per tier, `drawCourier`, `drawArtifact` |
+| `hud.ts` | Low-spec | `drawHud`, `drawDamageMeter` |
+| `effects.ts` | Low-spec | `bindEffects()`: partikel/shake/glitch dari event |
+| `screens.ts` | Audio+layar | `drawScreen`: overlay intro/clear/fail/ending |
+| `sounds.ts` | Audio+layar | `bindSounds()`: semua SFX dari event |
+
+Prompt asli (untuk referensi):
 ```
 Siapkan kontrak supaya 5 orang bisa kerja paralel tanpa bentrok. Jangan tambah fitur gameplay.
 1. Event di core/events.ts (tipe GameEvents):
@@ -47,17 +65,17 @@ Perilaku game tidak boleh berubah selain angka di poin 5. Uji ulang menang/ditol
 ```
 
 ## 1. Lead: fisika + receiver + alur level
-File: `artifact.ts`, `receiver.ts`, `index.ts`, `src/core/events.ts`
+File: `artifact.ts`, `receiver.ts`, `index.ts`, `types.ts`, `src/core/events.ts`
 ```
 Rapikan fisika artefak: damage dari kecepatan sepanjang normal tumbukan (juga dinding),
 batas kecepatan, reset ke spawn bila keluar layar, lompat lebih lemah saat membawa, artefak
 mewarisi sebagian vx kurir saat dilepas. Pecah di 100: freeze singkat lalu gagal.
-Pindahkan logika scan ke receiver.ts. Alur level: clear -> level berikutnya, fail -> retry,
-setelah level 3 -> ending (lewat screens.ts milik #5).
+(Sudah ada dari kontrak: receiver.ts, alur level clear/fail/ending, freeze saat pecah, lompat
+lebih lemah saat membawa, pewarisan vx, batas vx.)
 ```
 
 ## 2. Level
-File: `level.ts`, `surfaces.ts`, `config.delivery.levels`
+File: `level.ts`, `surfaces.ts`, `config.delivery.levels` (+ konstanta level di atas `config`)
 ```
 Isi surfaceAt: '=' impact plate (damage +bonus kecil), '~' foam (damage x0.5),
 '^' hazard (x1.5, bukan instant kill). Buat 3 level sesuai GDD bagian 7 (Training Bay,
@@ -68,12 +86,13 @@ dan tetap terbaca di resolusi 320x180.
 ```
 
 ## 3. Low-spec + HUD
-File: `render.ts`, `corruption.ts`, `hud.ts`
+File: `render.ts`, `corruption.ts` (baru), `hud.ts`, `effects.ts`, `config.delivery.colors`
 ```
 Tambah efek per state: CHIPPED noise tepi, CRACKED warna dibatasi + retakan layar ringan,
 CRITICAL channel offset + jitter kecil. Semua kosmetik, HUD tetap tajam, tanpa flicker cepat.
 HUD: label state (PRISTINE..CRITICAL), "Level 1/3". Retakan prosedural pada artefak per state.
-Partikel serpihan dan shake per impact (dengarkan 'artifact:impact').
+Partikel serpihan dan shake per impact di effects.ts (dengarkan 'artifact:impact'; add = 0
+berarti benturan ringan).
 ```
 
 ## 4. Art (DITUNDA)
@@ -89,10 +108,11 @@ kurir (idle, jalan 2 frame, membawa), artefak 5 state retak, receiver (idle, sca
 tile lantai/plate/foam/hazard, latar gudang.
 
 ## 5. Audio + layar + rilis
-File: `src/systems/audio.ts` (tambah suara saja), `screens.ts`, `src/scenes/menu.ts`, `index.html`
+File: `src/systems/audio.ts` (tambah suara saja), `screens.ts`, `sounds.ts`, `src/scenes/menu.ts`, `index.html`
 ```
 Tambah SFX sintetis: 'crack' (pitch turun sesuai besar impact), 'accept', 'reject',
-'shatter', 'glitch' (saat state berubah). Pasang lewat event dari Lead.
+'shatter', 'glitch' (saat state berubah). Pasang di sounds.ts lewat event (lihat GameEvents di
+core/events.ts).
 Layar (bahasa Inggris): judul "FRAGILE DELIVERY" + hook "The receiver only accepts a cracked
 artifact." + "Click to start", intro level 2 detik (nama + hint), Level Clear, Fail dengan alasan
 spesifik, Ending setelah level 3. Esc = kembali ke menu.

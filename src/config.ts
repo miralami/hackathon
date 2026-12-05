@@ -42,6 +42,28 @@ export interface EnemyDef {
   splitCount?: number
 }
 
+/** Level 1 Fragile Delivery (dipakai sementara untuk level 2-3). */
+const TRAINING_BAY = [
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#...........######.............#',
+  '#.......................RRRRR..#',
+  '#.....#####.............RRRRR..#',
+  '#.P.A.#####.............RRRRR..#',
+  '################################',
+  '################################',
+] as const
+
 export const config = {
   title: 'DEATH BANK',
   subtitle: 'utangmu dibayar dengan kematian',
@@ -209,42 +231,40 @@ export const config = {
     },
   },
 
-  /** Fragile Delivery MVP (scenes/delivery). Antar artefak RETAK (damage 50-79) ke receiver. */
+  /**
+   * Fragile Delivery (scenes/delivery). Antar artefak RETAK (damage 50-79) ke receiver.
+   * Pemilik sub-bagian: levels = Level (#2), colors = Low-spec/Art (#3/#4),
+   * texts = siapa pun yang menambah teks (bahasa Inggris), sisanya Lead (#1).
+   */
   delivery: {
     tile: 30,
-    /** # padat, P kurir, A artefak, R zona receiver. 32x18. */
-    level: [
-      '################################',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#..............................#',
-      '#...........######.............#',
-      '#.......................RRRRR..#',
-      '#.....#####.............RRRRR..#',
-      '#.P.A.#####.............RRRRR..#',
-      '################################',
-      '################################',
+    /** Karakter tile padat. '=' impact plate, '~' foam, '^' hazard (pengali di surfaces.ts). */
+    solid: '#=~^',
+    /**
+     * Level 32x18. '#' padat, P kurir, A artefak, R zona receiver.
+     * Level 2-3 masih salinan level 1: diganti oleh peran Level (#2).
+     */
+    levels: [
+      { name: 'Training Bay', hint: 'The receiver only accepts a cracked artifact. Drop it from a ledge.', rows: TRAINING_BAY },
+      { name: 'Cushion Route', hint: 'Crack it early, then carry it gently.', rows: TRAINING_BAY },
+      { name: 'Precision Drop', hint: 'One strong drop, or two careful ones.', rows: TRAINING_BAY },
     ],
     courier: { w: 18, h: 22 },
+    /** Saat membawa artefak. Lompat 0.85 = tinggi maks sekitar 78 px (2.6 tile); tanpa bawa sekitar 108 px. */
+    carry: { jumpMul: 0.85, inheritVx: 0.5 },
     artifact: {
       size: 16,
       gravity: 1700,
       maxFall: 900,
-      /** Pantulan: vy *= -bounce bila kecepatan jatuh > minBounce. */
+      /** Batas |vx| supaya artefak tidak melesat. */
+      maxVx: 500,
+      /** Pantulan: v *= -bounce bila kecepatan impact > minBounce. */
       bounce: 0.25,
       minBounce: 120,
       friction: 900,
       pickupRange: 44,
     },
-    /** Damage per benturan dari kecepatan jatuh (px/s), cek dari atas ke bawah. */
+    /** Damage per benturan dari kecepatan impact (px/s), cek dari atas ke bawah. */
     impacts: [
       { speed: 500, add: 40 },
       { speed: 350, add: 25 },
@@ -252,7 +272,15 @@ export const config = {
     ],
     impactCooldown: 0.35,
     accept: { min: 50, max: 79 },
+    /** Batas state artefak (damage minimum). */
+    states: { chipped: 25, cracked: 50, critical: 80, shattered: 100 },
     scanTime: 1,
+    /** Lama pesan receiver tampil (detik). */
+    messageTime: 2.5,
+    /** Lama layar intro level (detik, bisa dilewati). */
+    introTime: 2,
+    /** Freeze sesaat saat artefak pecah sebelum layar gagal (detik). */
+    shatterFreeze: 0.6,
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     lowSpec: [
       { min: 80, w: 320, h: 180 },
@@ -271,14 +299,19 @@ export const config = {
     texts: {
       damage: 'DAMAGE',
       scanning: 'Scanning...',
-      tooIntact: 'Too intact',
-      accepted: 'Delivery accepted',
-      tooDamaged: 'Too damaged',
-      shattered: 'Shattered',
-      win: 'DELIVERY ACCEPTED',
+      tooIntact: 'Too intact. No resonance detected.',
+      accepted: 'Resonance stable. Delivery accepted.',
+      tooDamaged: 'Structural integrity too low.',
+      shattered: 'The artifact shattered.',
+      levelLabel: 'LEVEL',
+      clear: 'DELIVERY ACCEPTED',
       fail: 'SHATTERED',
-      retry: 'Enter untuk ulang',
-      hint: 'A/D gerak · SPACE lompat · E ambil/letakkan · R ulang',
+      ending: 'ALL DELIVERIES COMPLETE',
+      next: 'Press Enter for the next delivery',
+      retry: 'Press Enter or R to retry',
+      toMenu: 'Press Enter to return to the menu',
+      skip: 'Press Enter to skip',
+      hint: 'A/D move · SPACE jump · E pick up/drop · R restart · ESC menu',
     },
   },
 

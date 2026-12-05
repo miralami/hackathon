@@ -90,6 +90,20 @@ src/
 - **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash), E (twist), M (mute), 1..5 (demo
   modifier), G/Esc (platformer), P (menu -> platformer), H (dev: hitbox).
 
+## Game jam: Fragile Delivery (`src/scenes/delivery/`)
+
+Game yang dikumpulkan. Menu MULAI -> `DeliveryScene`. Rencana dan pemilik file: `RENCANA.md`,
+`PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
+
+- `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan
+  event. Scene-nya sendiri adalah `DeliveryView` (lihat `types.ts`) yang dibaca, tidak ditulis, oleh
+  `render.ts`, `hud.ts`, dan `screens.ts`.
+- Suara hanya di `sounds.ts`, efek layar hanya di `effects.ts`; keduanya mendengarkan event
+  `artifact:impact|state|pickup`, `receiver:scan|result`, `level:start|clear|fail` (tipe di
+  `core/events.ts`).
+- Angka, level, warna, dan teks (bahasa Inggris) di `config.delivery`.
+- Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
+
 ## Resep cepat
 
 **Musuh baru (arena)**: tambah entri di `config.enemies` (`behavior` salah satu

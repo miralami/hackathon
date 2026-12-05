@@ -12,6 +12,15 @@ export interface GameEvents {
   'twist:start': { duration: number }
   'twist:end': { cooldown: number }
   'modifier:toggle': { key: string; value: boolean | number }
+  /** Fragile Delivery. add = damage yang baru ditambahkan (0 = benturan ringan). */
+  'artifact:impact': { speed: number; add: number; damage: number; x: number; y: number }
+  'artifact:state': { from: string; to: string }
+  'artifact:pickup': { held: boolean }
+  'receiver:scan': { x: number; y: number }
+  'receiver:result': { result: 'intact' | 'accepted' | 'damaged' | 'shattered' }
+  'level:start': { index: number; name: string }
+  'level:clear': { index: number }
+  'level:fail': { index: number; reason: string }
 }
 
 type Handler<T> = (payload: T) => void
