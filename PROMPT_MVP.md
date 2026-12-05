@@ -14,7 +14,7 @@ membuktikan core loop terasa seru. Jangan tambah apa pun di luar daftar "Harus a
 - AGENTS.md (aturan engine; ikuti batasan kerasnya).
 - src/scenes/platform.ts + src/systems/platformer.ts + src/systems/tilemap.ts: platformer yang
   sudah jalan. Pakai ulang.
-- GDD (opsional, untuk detail): python -m markitdown "Fragile_Delivery_Low_Spec_GDD.docx" -o "<scratchpad>/gdd.md"
+- GDD (opsional, untuk detail): Fragile_Delivery_Low_Spec_GDD.md
 
 ## Konsep
 Kurir membawa artefak kaca ke mesin receiver. Receiver hanya menerima artefak RETAK:
