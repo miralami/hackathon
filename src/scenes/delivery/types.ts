@@ -1,5 +1,5 @@
 import type { PlatformBody } from '../../systems/platformer'
-import type { Artifact } from './artifact'
+import type { Relic } from './artifact'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
 import type { Socket } from './seals'
@@ -27,7 +27,8 @@ export interface DeliveryView {
   readonly levelHint: string
   readonly courier: PlatformBody
   readonly facing: number
-  readonly artifact: Artifact
+  /** Relik di tas kurir: damage, wasted, kepingan. */
+  readonly relic: Relic
   readonly artifactState: ArtifactState
   readonly receiver: ReceiverState
   readonly phase: Phase

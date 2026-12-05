@@ -1,34 +1,48 @@
 import { config } from '../../config'
-import { approach, clamp } from '../../core/math'
-import { centerOf, makePlatformBody, moveAndCollide } from '../../systems/platformer'
+import { DEFAULT_TUNING } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
-import { rectSolid, solidAt } from '../../systems/tilemap'
+import { charAt, solidAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import { applySurface, surfaceAt } from './surfaces'
 import type { ArtifactState } from './types'
 
-/** Pemilik: Lead (#1). Artefak kaca: gravitasi, pantul kecil, damage dari benturan. */
-export interface Artifact {
-  body: PlatformBody
+/**
+ * Pemilik: Lead (#1). Relik selalu di tas kurir (pivot). Damage berasal dari gerak kurir:
+ * mendarat keras, menabrak dinding di udara, menyentuh hazard. Mendarat di batu altar '='
+ * dengan kecepatan >= slamSpeed = banting: +shardCost damage dan +1 kepingan.
+ */
+export interface Relic {
   damage: number
-  held: boolean
-  /** Sisa cooldown damage (detik). */
+  /** Damage tidak sengaja (semua selain banting). */
+  wasted: number
+  /** Kepingan di tas. */
+  shards: number
+  /** Sisa cooldown damage tidak sengaja (detik). */
   cooldown: number
-  /** y titik kontak benturan terakhir yang memberi damage (cooldown hanya meredam pantulan di sana). */
-  hitY: number
+  /** Sisa cooldown hazard (detik). */
+  hazardT: number
 }
+
+export type ImpactKind = 'land' | 'wall' | 'hazard' | 'slam'
 
 /** Satu benturan. add = damage yang ditambahkan (0 = benturan ringan / masih cooldown). */
 export interface Impact {
+  kind: ImpactKind
   speed: number
   add: number
   x: number
   y: number
 }
 
-export function makeArtifact(cx: number, cy: number): Artifact {
-  const s = config.delivery.artifact.size
-  return { body: makePlatformBody(cx, cy, s, s), damage: 0, held: false, cooldown: 0, hitY: 0 }
+/** Keadaan kurir sebelum langkah fisika (untuk mengukur kecepatan mendarat/menabrak). */
+export interface Before {
+  vx: number
+  vy: number
+  onGround: boolean
+}
+
+export function makeRelic(): Relic {
+  return { damage: 0, wasted: 0, shards: 0, cooldown: 0, hazardT: 0 }
 }
 
 export function getArtifactState(damage: number): ArtifactState {
@@ -40,62 +54,84 @@ export function getArtifactState(damage: number): ArtifactState {
   return 'PRISTINE'
 }
 
-/** Damage dasar untuk kecepatan impact tertentu (0 bila di bawah ambang terendah). */
+/** Damage dasar untuk kecepatan mendarat tertentu (0 bila di bawah ambang terendah). */
 export function impactDamage(speed: number): number {
-  for (const step of config.delivery.impacts) if (speed >= step.speed) return step.add
+  for (const step of config.delivery.relic.impacts) if (speed >= step.speed) return step.add
   return 0
 }
 
-/** Satu langkah fisika saat artefak tidak dipegang. Mengembalikan benturan bila ada. */
-export function stepArtifact(a: Artifact, map: TileMap, dt: number): Impact | null {
-  const t = config.delivery.artifact
-  const b = a.body
-  a.cooldown = Math.max(0, a.cooldown - dt)
+export function before(b: PlatformBody): Before {
+  return { vx: b.vx, vy: b.vy, onGround: b.onGround }
+}
 
-  b.vy = Math.min(t.maxFall, b.vy + t.gravity * dt)
-  b.vx = clamp(b.vx, -t.maxVx, t.maxVx)
-  if (b.onGround) b.vx = approach(b.vx, 0, t.friction * dt)
-  const vx0 = b.vx
-  const vy0 = b.vy
-  moveAndCollide(b, map, dt)
+/** Tile pijakan: tengah kaki dulu, lalu ujung kiri/kanan (berdiri di tepi). */
+function footTile(map: TileMap, b: PlatformBody): string {
+  const y = b.y + b.h + 1
+  for (const x of [b.x + b.w / 2, b.x + 2, b.x + b.w - 2]) if (solidAt(map, x, y)) return charAt(map, x, y)
+  return '.'
+}
 
-  // Kecepatan sepanjang normal tiap sisi yang ditabrak: lantai, langit-langit, dinding.
-  const floor = b.onGround && vy0 > 0 ? vy0 : 0
-  const ceiling = !b.onGround && vy0 < 0 && b.vy === 0 ? -vy0 : 0
-  const wall = b.hitWall !== 0 ? Math.abs(vx0) : 0
-  if (floor > t.minBounce || ceiling > t.minBounce) b.vy = -vy0 * t.bounce
-  if (wall > t.minBounce) b.vx = -vx0 * t.bounce
-  // Titik tengah di atas udara (menggantung di tepi ledge): dorong ke sisi kosong supaya jatuh.
-  if (b.onGround && !solidAt(map, b.x + b.w / 2, b.y + b.h + 1)) {
-    const side = solidAt(map, b.x, b.y + b.h + 1) ? 1 : -1
-    b.vx = side * Math.max(Math.abs(b.vx), t.tipSpeed)
-  }
-  const speed = Math.max(floor, ceiling, wall)
-  if (speed <= t.minBounce) return null
+function touchesHazard(map: TileMap, b: PlatformBody): boolean {
+  const pts = [
+    [b.x + 2, b.y + b.h + 1], [b.x + b.w - 2, b.y + b.h + 1],
+    [b.x - 1, b.y + b.h - 4], [b.x + b.w + 1, b.y + b.h - 4],
+    [b.x + b.w / 2, b.y - 1],
+  ]
+  return pts.some(([x, y]) => charAt(map, x!, y!) === '^')
+}
 
-  // Titik kontak (untuk surfaceAt dan efek) di sisi benturan terkuat.
-  let x = b.x + b.w / 2
-  let y = b.y + b.h / 2
-  let sx = 0
-  let sy = 0
-  if (speed === wall) {
-    x = b.hitWall > 0 ? b.x + b.w : b.x
-    sx = b.hitWall
-  } else {
-    y = speed === floor ? b.y + b.h : b.y
-    sy = speed === floor ? 1 : -1
+/** Ukur benturan kurir setelah stepPlatformer dan terapkan ke relik. */
+export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before, dt: number): Impact | null {
+  const D = config.delivery
+  const R = D.relic
+  r.cooldown = Math.max(0, r.cooldown - dt)
+  r.hazardT = Math.max(0, r.hazardT - dt)
+  const cx = b.x + b.w / 2
+
+  if (r.hazardT <= 0 && touchesHazard(map, b)) {
+    r.hazardT = R.hazardCooldown
+    b.vy = -R.hazardBounce
+    return hurt(r, { kind: 'hazard', speed: 0, add: R.hazardAdd, x: cx, y: b.y + b.h })
   }
-  // Cooldown hanya meredam pantulan di permukaan yang sama. Jatuh lagi ke permukaan yang lebih
-  // rendah (misalnya terpeleset dari tepi undakan) adalah benturan baru dan tetap dihitung.
-  const echo = a.cooldown > 0 && y <= a.hitY + 2
-  const base = echo ? 0 : impactDamage(speed)
-  const add = applySurface(base, surfaceAt(map, x + sx, y + sy))
-  if (add > 0) {
-    a.damage = clamp(a.damage + add, 0, 100)
-    a.cooldown = config.delivery.impactCooldown
-    a.hitY = y
+
+  if (b.onGround && !prev.onGround && prev.vy > 0) {
+    const speed = Math.min(DEFAULT_TUNING.maxFall, prev.vy + DEFAULT_TUNING.gravity * dt)
+    const y = b.y + b.h
+    const foot = footTile(map, b)
+    if (foot === '=') {
+      if (speed < D.slamSpeed) return { kind: 'land', speed, add: 0, x: cx, y }
+      r.damage = Math.min(100, r.damage + D.shardCost)
+      r.shards++
+      return { kind: 'slam', speed, add: D.shardCost, x: cx, y }
+    }
+    const add = r.cooldown > 0 ? 0 : applySurface(impactDamage(speed), surfaceAt(map, cx, y + 1))
+    return hurt(r, { kind: 'land', speed, add, x: cx, y })
   }
-  return { speed, add, x, y }
+
+  if (b.hitWall !== 0 && !b.onGround && Math.abs(prev.vx) >= R.wallSpeed) {
+    const add = r.cooldown > 0 ? 0 : R.wallAdd
+    return hurt(r, { kind: 'wall', speed: Math.abs(prev.vx), add, x: b.hitWall > 0 ? b.x + b.w : b.x, y: b.y + b.h / 2 })
+  }
+  return null
+}
+
+function hurt(r: Relic, hit: Impact): Impact {
+  if (hit.add <= 0) return hit
+  r.damage = Math.min(100, r.damage + hit.add)
+  r.wasted += hit.add
+  r.cooldown = config.delivery.impactCooldown
+  return hit
+}
+
+/** Kepingan yang masih harus dibuat untuk soket kosong yang tersisa. */
+export function shardsNeeded(r: Relic, emptySockets: number): number {
+  return Math.max(0, emptySockets - r.shards)
+}
+
+/** True bila relik tidak cukup lagi: damage + kepingan yang masih harus dibuat > accept.max. */
+export function relicShort(r: Relic, emptySockets: number): boolean {
+  const D = config.delivery
+  return r.damage + shardsNeeded(r, emptySockets) * D.shardCost > D.accept.max
 }
 
 /**
@@ -121,39 +157,4 @@ export function placeAt(b: PlatformBody, cx: number, cy: number): void {
   b.vx = 0
   b.vy = 0
   b.onGround = false
-}
-
-/**
- * Posisi artefak saat dipegang: menempel di depan kurir. Bila menembus tembok/platform,
- * geser mundur ke arah kurir (di dalam kotak kurir pasti kosong, jadi selalu ketemu).
- */
-export function holdAt(a: Artifact, courier: PlatformBody, facing: number, map: TileMap): void {
-  const c = centerOf(courier)
-  const b = a.body
-  const home = c.x - b.w / 2
-  b.x = home + facing * (courier.w / 2 + b.w / 2 + 2)
-  b.y = c.y - b.h / 2
-  while (rectSolid(map, b.x, b.y, b.w, b.h) && Math.abs(b.x - home) > 1) b.x -= facing
-  b.vx = 0
-  b.vy = 0
-}
-
-/** Lepas artefak (mewarisi sebagian vx kurir). Bila posisi depan masuk tembok, taruh di tengah kurir. */
-export function release(a: Artifact, courier: PlatformBody, map: TileMap): void {
-  const b = a.body
-  if (rectSolid(map, b.x, b.y, b.w, b.h)) {
-    const c = centerOf(courier)
-    b.x = c.x - b.w / 2
-    b.y = c.y - b.h / 2
-  }
-  b.vx = courier.vx * config.delivery.carry.inheritVx
-  a.held = false
-  b.onGround = false
-  a.cooldown = 0
-}
-
-export function canPickUp(a: Artifact, courier: PlatformBody): boolean {
-  const ac = centerOf(a.body)
-  const cc = centerOf(courier)
-  return Math.hypot(ac.x - cc.x, ac.y - cc.y) <= config.delivery.artifact.pickupRange
 }

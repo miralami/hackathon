@@ -11,7 +11,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const p = config.palette
   const { texts, colors } = config.delivery
   const { w, h } = config.view
-  drawDamageMeter(ctx, v.artifact.damage, 24, 48)
+  drawDamageMeter(ctx, v.relic.damage, 24, 48)
 
   const r = v.receiver
   if (r.scanT > 0) ui.text(ctx, texts.scanning, 24, 98, { size: 16, color: colors.glass })

@@ -314,28 +314,24 @@ export const config = {
       hazard: { char: '^', mul: 1.5, bonus: 0 },
     },
     courier: { w: 18, h: 22 },
-    /** Saat membawa artefak. Lompat 0.85 = tinggi maks sekitar 78 px (2.6 tile); tanpa bawa sekitar 108 px. */
-    carry: { jumpMul: 0.85, inheritVx: 0.5 },
-    artifact: {
-      size: 16,
-      gravity: 1700,
-      maxFall: 900,
-      /** Batas |vx| supaya artefak tidak melesat. */
-      maxVx: 500,
-      /** Pantulan: v *= -bounce bila kecepatan impact > minBounce. */
-      bounce: 0.25,
-      minBounce: 120,
-      friction: 900,
-      /** Kecepatan geser (px/s) saat titik tengah artefak berada di atas udara di tepi ledge. */
-      tipSpeed: 90,
-      pickupRange: 44,
+    /**
+     * Relik di tas: damage dari gerak kurir (lompat datar mendarat ~640 px/s; jatuh dari diam:
+     * 5 tile ~755, 6 tile ~830, 7+ tile 900). Jatuh <= 5 tile atau lompat turun <= 2 tile aman.
+     */
+    relic: {
+      /** Damage mendarat dari kecepatan (px/s), cek dari atas ke bawah; dikali surfaceAt (foam x0.5). */
+      impacts: [
+        { speed: 890, add: 25 },
+        { speed: 800, add: 12 },
+      ],
+      /** Menabrak dinding saat di udara dengan |vx| >= wallSpeed. */
+      wallSpeed: 250,
+      wallAdd: 3,
+      /** Menyentuh '^': damage tetap + terpental. */
+      hazardAdd: 10,
+      hazardBounce: 420,
+      hazardCooldown: 0.8,
     },
-    /** Damage per benturan dari kecepatan impact (px/s), cek dari atas ke bawah. */
-    impacts: [
-      { speed: 500, add: 40 },
-      { speed: 350, add: 25 },
-      { speed: 250, add: 15 },
-    ],
     impactCooldown: 0.35,
     /**
      * PIVOT: relik di tas. Kepingan = mendarat di batu altar '=' dengan kecepatan >= slamSpeed.

@@ -7,10 +7,11 @@ import { juice } from '../../systems/juice'
 import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
 import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
-import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
+import type { PlatformBody } from '../../systems/platformer'
+import { rectSolid } from '../../systems/tilemap'
 import { MenuScene } from '../menu'
-import { canPickUp, getArtifactState, holdAt, makeArtifact, outOfView, placeAt, release, restingSpawn, stepArtifact } from './artifact'
-import type { Artifact } from './artifact'
+import { before, getArtifactState, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
+import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { drawHud } from './hud'
 import { levelCount, loadLevel } from './level'
@@ -33,27 +34,29 @@ export class DeliveryScene implements Scene, DeliveryView {
   levelHint = ''
   courier!: PlatformBody
   facing = 1
-  artifact!: Artifact
+  relic: Relic = makeRelic()
   artifactState: ArtifactState = 'PRISTINE'
   receiver!: ReceiverState
   phase: Phase = 'intro'
   phaseT = 0
   time = 0
   failReason = ''
-  shards = 0
   sockets: Socket[] = []
-  wasted = 0
   warning = false
   nearSocket: Socket | null = null
   private world = new WorldRenderer()
-  private carryTuning: PlatformTuning = {
-    ...DEFAULT_TUNING,
-    jumpSpeed: DEFAULT_TUNING.jumpSpeed * config.delivery.carry.jumpMul,
-  }
   private unbind: Array<() => void> = []
 
   constructor(levelIndex = 0) {
     this.load(levelIndex)
+  }
+
+  get shards(): number {
+    return this.relic.shards
+  }
+
+  get wasted(): number {
+    return this.relic.wasted
   }
 
   enter(): void {
@@ -77,19 +80,16 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.levelHint = def.hint
     this.level = loadLevel(index)
     const cs = restingSpawn(this.level.courier, D.courier.h)
-    const as = restingSpawn(this.level.artifact, D.artifact.size)
     this.courier = makePlatformBody(cs.x, cs.y, D.courier.w, D.courier.h)
-    this.artifact = makeArtifact(as.x, as.y)
+    this.relic = makeRelic()
     this.artifactState = 'PRISTINE'
     this.receiver = makeReceiver(this.level.receiver)
+    this.sockets = findSockets(this.level.map)
+    this.warning = false
+    this.nearSocket = null
     this.facing = 1
     this.time = 0
     this.failReason = ''
-    this.shards = 0
-    this.sockets = findSockets(this.level.map)
-    this.wasted = 0
-    this.warning = false
-    this.nearSocket = null
     particles.clear()
   }
 
@@ -143,43 +143,39 @@ export class DeliveryScene implements Scene, DeliveryView {
       this.start(this.levelIndex, false)
       return
     }
-    const a = this.artifact
+    const b = this.courier
     const dir = moveX()
     if (dir) this.facing = Math.sign(dir)
-    stepPlatformer(this.courier, this.level.map, {
+    const prev = before(b)
+    stepPlatformer(b, this.level.map, {
       x: dir,
       jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp'),
-    }, a.held ? this.carryTuning : DEFAULT_TUNING, dt)
+    }, DEFAULT_TUNING, dt)
 
-    const cc = centerOf(this.courier)
-    this.nearSocket = socketNear(this.sockets, cc.x, cc.y, config.delivery.socketRange)
-    if (input.wasPressed('KeyE') && this.nearSocket && this.shards > 0) this.placeShard(this.nearSocket)
-    else if (input.wasPressed('KeyE')) {
-      if (a.held) {
-        release(a, this.courier, this.level.map)
-        events.emit('artifact:pickup', { held: false })
-      } else if (canPickUp(a, this.courier)) {
-        a.held = true
-        events.emit('artifact:pickup', { held: true })
+    const hit = stepRelic(this.relic, b, this.level.map, prev, dt)
+    if (hit) {
+      events.emit('artifact:impact', { speed: hit.speed, add: hit.add, damage: this.relic.damage, x: hit.x, y: hit.y })
+      if (hit.kind === 'slam') {
+        events.emit('shard:gain', { shards: this.relic.shards, damage: this.relic.damage, x: hit.x, y: hit.y })
       }
     }
 
-    // Keluar layar = kembali ke spawn (damage tetap), supaya tidak ada softlock.
-    const cs = restingSpawn(this.level.courier, this.courier.h)
-    const as = restingSpawn(this.level.artifact, a.body.h)
-    if (outOfView(this.courier)) placeAt(this.courier, cs.x, cs.y)
-    if (a.held) holdAt(a, this.courier, this.facing, this.level.map)
-    else {
-      const hit = stepArtifact(a, this.level.map, dt)
-      if (hit) events.emit('artifact:impact', { ...hit, damage: a.damage })
-      if (outOfView(a.body)) placeAt(a.body, as.x, as.y)
+    const c = centerOf(b)
+    this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)
+    if (input.wasPressed('KeyE') && this.nearSocket && this.relic.shards > 0) this.placeShard(this.nearSocket)
+
+    // Keluar layar = kembali ke spawn (damage, kepingan, dan soket tetap), supaya tidak ada softlock.
+    if (outOfView(b)) {
+      const cs = restingSpawn(this.level.courier, b.h)
+      placeAt(b, cs.x, cs.y)
     }
     this.syncState()
     if (this.artifactState === 'SHATTERED') return this.finish('shattered')
+    this.checkWarning()
 
     const prevScan = this.receiver.scanT
-    const result = stepReceiver(this.receiver, a, dt)
+    const result = stepReceiver(this.receiver, b, this.relic.damage, dt)
     const z = this.receiver.zone
     if (prevScan === 0 && this.receiver.scanT > 0) events.emit('receiver:scan', { x: z.x + z.w / 2, y: z.y })
     if (result) this.finish(result)
@@ -187,14 +183,24 @@ export class DeliveryScene implements Scene, DeliveryView {
 
   /** Pasang satu kepingan di soket: buka jembatan/segel miliknya. */
   private placeShard(s: Socket): void {
-    this.shards--
+    this.relic.shards--
     openSocket(this.level.map, s, this.sockets)
+    // Jembatan yang memadat di dalam tubuh kurir: dorong ke atas sampai bebas.
+    const b = this.courier
+    for (let i = 0; i < 90 && rectSolid(this.level.map, b.x, b.y, b.w, b.h); i++) b.y -= 1
     events.emit('shard:place', { socket: s.id, x: s.x, y: s.y })
     events.emit('seal:open', { socket: s.id })
   }
 
+  private checkWarning(): void {
+    const empty = this.sockets.filter((s) => !s.filled).length
+    const short = relicShort(this.relic, empty)
+    if (short && !this.warning) events.emit('relic:warning', { reason: config.delivery.texts.noRelic })
+    this.warning = short
+  }
+
   private syncState(): void {
-    const s = getArtifactState(this.artifact.damage)
+    const s = getArtifactState(this.relic.damage)
     if (s === this.artifactState) return
     events.emit('artifact:state', { from: this.artifactState, to: s })
     this.artifactState = s

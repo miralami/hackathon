@@ -2,17 +2,17 @@ import { config } from '../../config'
 import type { Rect } from '../../systems/collision'
 import { draw } from '../../systems/draw'
 import { centerOf } from '../../systems/platformer'
-import type { Artifact } from './artifact'
+import type { PlatformBody } from '../../systems/platformer'
 
-/** Pemilik: Lead (#1). Mesin receiver: scan artefak di zona, hasil, dan gambarnya. */
+/** Pemilik: Lead (#1). Altar (receiver): scan relik di tas kurir yang berdiri diam di zona. */
 
 export type ReceiverResult = 'intact' | 'accepted' | 'damaged' | 'shattered'
 
 export interface ReceiverState {
   zone: Rect
-  /** Detik artefak sudah diam di zona (0 = tidak sedang scan). */
+  /** Detik kurir sudah diam di zona (0 = tidak sedang scan). */
   scanT: number
-  /** True setelah satu scan selesai; reset saat artefak diangkat/keluar zona. */
+  /** True setelah satu scan selesai; reset saat kurir bergerak/keluar zona. */
   scanned: boolean
   result: ReceiverResult | null
   /** Sisa detik pesan hasil ditampilkan. */
@@ -36,13 +36,14 @@ export function judge(damage: number): ReceiverResult {
   return 'accepted'
 }
 
-/** Artefak di zona dan tidak dipegang selama scanTime -> satu hasil scan (selain itu null). */
-export function stepReceiver(r: ReceiverState, a: Artifact, dt: number): ReceiverResult | null {
+/** Kurir diam (di tanah, |vx| kecil) di zona selama scanTime -> satu hasil scan (selain itu null). */
+export function stepReceiver(r: ReceiverState, courier: PlatformBody, damage: number, dt: number): ReceiverResult | null {
   r.resultT = Math.max(0, r.resultT - dt)
-  const c = centerOf(a.body)
-  if (a.held || !inZone(r.zone, c.x, c.y)) {
+  const c = centerOf(courier)
+  const still = courier.onGround && Math.abs(courier.vx) < 20
+  if (!inZone(r.zone, c.x, c.y)) r.scanned = false
+  if (!still || !inZone(r.zone, c.x, c.y)) {
     r.scanT = 0
-    r.scanned = false
     return null
   }
   if (r.scanned) return null
@@ -50,7 +51,7 @@ export function stepReceiver(r: ReceiverState, a: Artifact, dt: number): Receive
   if (r.scanT < config.delivery.scanTime) return null
   r.scanned = true
   r.scanT = 0
-  return showResult(r, judge(a.damage))
+  return showResult(r, judge(damage))
 }
 
 export function showResult(r: ReceiverState, result: ReceiverResult): ReceiverResult {
