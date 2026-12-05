@@ -97,6 +97,12 @@ kepingan dari batu altar `=`, soket `o` membuka jembatan `%` dan segel `|`, alta
 (lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
 `PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
 
+**Pivot 2 (rencana, belum dikerjakan; lihat `RENCANA.md` bagian PIVOT 2):** retak memberi kemampuan
+(damage 20 double jump, 40 dash, 60 wall cling), damage sia-sia menagih lewat Drifter (Echo), scar yang
+dibawa ke level berikutnya, dan tiga ending dari total waste. Musuh (Patroller, Drifter, Sentinel) dan tile
+baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abilities.ts`, `run.ts`,
+`enemies.ts`, `movers.ts`, bukan `index.ts` (sudah melewati batas 200 baris).
+
 - `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan
   event. Scene-nya sendiri adalah `DeliveryView` (lihat `types.ts`) yang dibaca, tidak ditulis, oleh
   `render.ts`, `hud.ts`, dan `screens.ts`.
@@ -145,6 +151,22 @@ npm run preview   # cek hasil build sebagai folder statis
 - Dev saja: `window.__dev = { loop, scenes, particles, juice, tweens, input, audio, config, modifiers, postfx, warpGrid }`.
 - Pojok kanan atas (dev): FPS dan `ms` kerja per frame. H = hitbox (arena).
 - Uji beban: di konsol, `import('/src/scenes/game/enemies.ts')` lalu `spawnEnemy(__dev.scenes.current, 'chaser', x, y)` berulang.
+
+## Audio: relik, bukan neon
+
+Sampel di `public/sfx/*.ogg` (CC0 + olahan REAPER). Sumber, kunci nada, dan perlakuan tiap SFX
+ada di `public/sfx/CREDITS.md`; proyek sumber di `audio-src/fragile-delivery-sfx.rpp`, pembuat
+layer di `tools/audio/`.
+
+- Satu kunci untuk semua nada: **D minor / D Dorian**. Aksen < 2 dtk, momen besar < 3 dtk,
+  total `public/sfx` < 2 MB. Stereo hanya accept/shatter/clear/seal (+ musik ambient).
+- `src/systems/audio.ts` memuat sampel setelah `unlock()`; bila gagal dimuat, jatuh ke sintesis
+  relik (sine/triangle harmonik bell 1/2,76/5,4 + echo feedback). **Jangan** pakai
+  square/sawtooth untuk SFX delivery. Sisa SFX demo arena (`shoot explode twist dash boss`) boleh
+  tetap arcade.
+- Suara delivery hanya dipasang di `scenes/delivery/sounds.ts` lewat event, bukan panggilan
+  langsung dari `index.ts`.
+- Musik menu: loop `ambient.ogg` (drone kuil). Cadangan: drone Web Audio, bukan arpeggio.
 
 ## Aturan perubahan
 

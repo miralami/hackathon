@@ -1,0 +1,1756 @@
+<REAPER_PROJECT 0.1 "7.0/win64" 1700000000
+  RIPPLE 0
+  GROUPOVERRIDE 0 0 0
+  AUTOXFADE 129
+  ENVATTACH 1
+  POOLEDENVATTACH 0
+  MIXERUIFLAGS 11 48
+  PEAKGAIN 1
+  FEEDBACK 0
+  PANLAW 1
+  PROJOFFS 0 0 0
+  MAXPROJLEN 0 600
+  GRID 3199 8 1 8 1 0 0 0
+  TIMEMODE 1 5 -1 30 0 0 -1
+  VIDEO_CONFIG 0 0 256
+  <PROJBAY
+  >
+  <TRACK {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+    NAME "ui"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 0.5000
+      SNAPOFFS 0
+      LENGTH 0.2136
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 2
+      NAME "ui-stoneThud-7.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/ui-stoneThud-7.wav"
+      >
+    >
+    <ITEM
+      POSITION 0.5000
+      SNAPOFFS 0
+      LENGTH 0.5000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 4
+      NAME "ui-bellDing-0.wav"
+      VOLPAN 0.250 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/ui-bellDing-0.wav"
+      >
+    >
+  >
+  <TRACK {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+    NAME "step"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 1.3000
+      SNAPOFFS 0
+      LENGTH 0.3000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 6
+      NAME "step-step-0.wav"
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/step-step-0.wav"
+      >
+    >
+  >
+  <TRACK {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+    NAME "land"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 2.1400
+      SNAPOFFS 0
+      LENGTH 0.3200
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 8
+      NAME "land-stoneThud-0.wav"
+      VOLPAN 0.900 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/land-stoneThud-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 2.1400
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 10
+      NAME "land-sub-0.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/land-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+    NAME "jump"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 3.2600
+      SNAPOFFS 0
+      LENGTH 0.7500
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 12
+      NAME "jump-cloth-0.wav"
+      VOLPAN 0.400 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/jump-cloth-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 3.3800
+      SNAPOFFS 0
+      LENGTH 0.3000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 14
+      NAME "jump-step-0.wav"
+      VOLPAN 0.150 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/jump-step-0.wav"
+      >
+    >
+  >
+  <TRACK {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+    NAME "pickup"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 4.2600
+      SNAPOFFS 0
+      LENGTH 0.7500
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 16
+      NAME "pickup-cloth-0.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/pickup-cloth-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 4.3000
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 18
+      NAME "pickup-bellD5-0.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/pickup-bellD5-0.wav"
+      >
+    >
+  >
+  <TRACK {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+    NAME "shard"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 5.6600
+      SNAPOFFS 0
+      LENGTH 0.3200
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 20
+      NAME "shard-shardBounce-0.wav"
+      VOLPAN 0.800 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/shard-shardBounce-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 5.6600
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 22
+      NAME "shard-bellD6-0.wav"
+      VOLPAN 0.400 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/shard-bellD6-0.wav"
+      >
+    >
+  >
+  <TRACK {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+    NAME "crack1"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 7.0600
+      SNAPOFFS 0
+      LENGTH 0.5500
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 24
+      NAME "crack1-glassHit-0.wav"
+      VOLPAN 1.000 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/crack1-glassHit-0.wav"
+      >
+    >
+  >
+  <TRACK {8668C2B5-2013-8F83-0F03-80952237D5FB}
+    NAME "crack2"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {9779D3C6-3124-9094-1014-91A63348E60C}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 8.1200
+      SNAPOFFS 0
+      LENGTH 0.4900
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 26
+      NAME "crack2-glassHit-2.wav"
+      VOLPAN 0.850 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/crack2-glassHit-2.wav"
+      >
+    >
+  >
+  <TRACK {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+    NAME "crack3"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 9.1200
+      SNAPOFFS 0
+      LENGTH 0.6173
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 28
+      NAME "crack3-glassHit--2.wav"
+      VOLPAN 0.900 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/crack3-glassHit--2.wav"
+      >
+    >
+  >
+  <TRACK {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+    NAME "hit"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 10.2400
+      SNAPOFFS 0
+      LENGTH 0.3200
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 30
+      NAME "hit-stoneThud-0.wav"
+      VOLPAN 1.000 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/hit-stoneThud-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 10.2400
+      SNAPOFFS 0
+      LENGTH 0.5500
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 32
+      NAME "hit-glassHit-0.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/hit-glassHit-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 10.2400
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 34
+      NAME "hit-sub-0.wav"
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/hit-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+    NAME "hurt"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 11.4100
+      SNAPOFFS 0
+      LENGTH 4.0045
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 36
+      NAME "hurt-gong--5.wav"
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/hurt-gong--5.wav"
+      >
+    >
+    <ITEM
+      POSITION 11.4300
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 38
+      NAME "hurt-sub-0.wav"
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/hurt-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+    NAME "socket"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 13.5600
+      SNAPOFFS 0
+      LENGTH 1.1000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 40
+      NAME "socket-scrape-0.wav"
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/socket-scrape-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 13.6800
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 42
+      NAME "socket-bellD4-0.wav"
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/socket-bellD4-0.wav"
+      >
+    >
+  >
+  <TRACK {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+    NAME "seal"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 15.3600
+      SNAPOFFS 0
+      LENGTH 1.3081
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 44
+      NAME "seal-scrape--3.wav"
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/seal-scrape--3.wav"
+      >
+    >
+    <ITEM
+      POSITION 15.5100
+      SNAPOFFS 0
+      LENGTH 3.2963
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 46
+      NAME "seal-gongFar--7.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/seal-gongFar--7.wav"
+      >
+    >
+    <ITEM
+      POSITION 15.3600
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 48
+      NAME "seal-sub-0.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/seal-sub-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 16.0100
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 50
+      NAME "seal-bellD4-0.wav"
+      VOLPAN 0.250 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/seal-bellD4-0.wav"
+      >
+    >
+  >
+  <TRACK {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+    NAME "warning"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 18.4600
+      SNAPOFFS 0
+      LENGTH 3.6999
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 52
+      NAME "warning-gongFar--9.wav"
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/warning-gongFar--9.wav"
+      >
+    >
+    <ITEM
+      POSITION 18.4600
+      SNAPOFFS 0
+      LENGTH 0.9000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 54
+      NAME "warning-taiko-0.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/warning-taiko-0.wav"
+      >
+    >
+  >
+  <TRACK {9779D3C6-3124-9094-1014-91A63348E60C}
+    NAME "scan"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 20.7600
+      SNAPOFFS 0
+      LENGTH 1.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 56
+      NAME "scan-shimmer-0.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/scan-shimmer-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 21.0600
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 58
+      NAME "scan-bellD5-0.wav"
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/scan-bellD5-0.wav"
+      >
+    >
+  >
+  <TRACK {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+    NAME "glitch"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 22.8600
+      SNAPOFFS 0
+      LENGTH 0.3200
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 60
+      NAME "glitch-glitch-0.wav"
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/glitch-glitch-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 22.8600
+      SNAPOFFS 0
+      LENGTH 0.4120
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 62
+      NAME "glitch-glassHit-5.wav"
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/glitch-glassHit-5.wav"
+      >
+    >
+  >
+  <TRACK {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+    NAME "accept"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 23.8200
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 64
+      NAME "accept-bellD5-0.wav"
+      VOLPAN 0.500 -0.200 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/accept-bellD5-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 23.8900
+      SNAPOFFS 0
+      LENGTH 2.0000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 66
+      NAME "accept-bellA4-0.wav"
+      VOLPAN 0.350 0.200 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/accept-bellA4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 23.8700
+      SNAPOFFS 0
+      LENGTH 3.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 68
+      NAME "accept-choir-0.wav"
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/accept-choir-0.wav"
+      >
+    >
+  >
+  <TRACK {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+    NAME "reject"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 27.0200
+      SNAPOFFS 0
+      LENGTH 3.7798
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 70
+      NAME "reject-gong--4.wav"
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/reject-gong--4.wav"
+      >
+    >
+    <ITEM
+      POSITION 27.2600
+      SNAPOFFS 0
+      LENGTH 4.2426
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 72
+      NAME "reject-gong--6.wav"
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/reject-gong--6.wav"
+      >
+    >
+    <ITEM
+      POSITION 27.1200
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 74
+      NAME "reject-sub-0.wav"
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/reject-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+    NAME "shatter"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 29.7200
+      SNAPOFFS 0
+      LENGTH 1.2200
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 76
+      NAME "shatter-glassBreak-0.wav"
+      VOLPAN 0.850 -0.150 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/shatter-glassBreak-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 29.7400
+      SNAPOFFS 0
+      LENGTH 0.5500
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 78
+      NAME "shatter-glassHit-0.wav"
+      VOLPAN 0.450 0.250 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/shatter-glassHit-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 29.7200
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 80
+      NAME "shatter-sub-0.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/shatter-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+    NAME "fail"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 32.4200
+      SNAPOFFS 0
+      LENGTH 4.4949
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 82
+      NAME "fail-gong--7.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/fail-gong--7.wav"
+      >
+    >
+    <ITEM
+      POSITION 32.4200
+      SNAPOFFS 0
+      LENGTH 1.6000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 84
+      NAME "fail-sub-0.wav"
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/fail-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+    NAME "clear"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 35.6200
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 86
+      NAME "clear-bellD4-0.wav"
+      VOLPAN 0.400 -0.250 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/clear-bellD4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 35.6800
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 88
+      NAME "clear-bellD5-0.wav"
+      VOLPAN 0.450 0.250 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/clear-bellD5-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 35.7600
+      SNAPOFFS 0
+      LENGTH 2.0000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 90
+      NAME "clear-bellA4-0.wav"
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/clear-bellA4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 35.6700
+      SNAPOFFS 0
+      LENGTH 3.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 92
+      NAME "clear-choir-0.wav"
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/clear-choir-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 35.9200
+      SNAPOFFS 0
+      LENGTH 1.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+      IID 94
+      NAME "clear-shimmer-0.wav"
+      VOLPAN 0.200 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {20026C5F-CABD-292D-A9AD-2A3FCCD17F95}
+      <SOURCE WAVE
+        FILE "layers/clear-shimmer-0.wav"
+      >
+    >
+  >
+  <TRACK {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+    NAME "ambient"
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5
+    FREEMODE 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {B99BF5E8-5346-B2B6-3236-B3C8556A082E}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <ITEM
+      POSITION 39.4200
+      SNAPOFFS 0
+      LENGTH 40.0000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9779D3C6-3124-9094-1014-91A63348E60C}
+      IID 96
+      NAME "ambient-drone-0.wav"
+      VOLPAN 0.550 -0.100 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {0EE04A3D-A89B-070B-878B-081DAABF5D73}
+      <SOURCE WAVE
+        FILE "layers/ambient-drone-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 39.4200
+      SNAPOFFS 0
+      LENGTH 30.0000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7557B1A4-1F02-7E72-FEF2-7F841126C4EA}
+      IID 98
+      NAME "ambient-choirPad-0.wav"
+      VOLPAN 0.500 0.100 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {ECCE281B-8679-E5E9-6569-E6FB889D3B51}
+      <SOURCE WAVE
+        FILE "layers/ambient-choirPad-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 47.4200
+      SNAPOFFS 0
+      LENGTH 3.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {53359F82-FDE0-5C50-DCD0-5D62FF04A2C8}
+      IID 100
+      NAME "ambient-choir-0.wav"
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {CAAC06F9-6457-C3C7-4347-C4D9667B193F}
+      <SOURCE WAVE
+        FILE "layers/ambient-choir-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 51.4200
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {31137D60-DBCE-3A3E-BABE-3B40DDE280A6}
+      IID 102
+      NAME "ambient-bellD4-0.wav"
+      VOLPAN 0.220 -0.300 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {A88AE4D7-4235-A1A5-2125-A2B74459F71D}
+      <SOURCE WAVE
+        FILE "layers/ambient-bellD4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 59.4200
+      SNAPOFFS 0
+      LENGTH 3.4000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1FF15B4E-B9AC-181C-989C-192EBBC06E84}
+      IID 104
+      NAME "ambient-choir-0.wav"
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {8668C2B5-2013-8F83-0F03-80952237D5FB}
+      <SOURCE WAVE
+        FILE "layers/ambient-choir-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 65.4200
+      SNAPOFFS 0
+      LENGTH 2.0000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FDDF392C-978A-F6FA-767A-F70C99AE4C62}
+      IID 106
+      NAME "ambient-bellA4-0.wav"
+      VOLPAN 0.200 0.300 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {6446A093-0EF1-6D61-EDE1-6E730015B3D9}
+      <SOURCE WAVE
+        FILE "layers/ambient-bellA4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 72.4200
+      SNAPOFFS 0
+      LENGTH 2.2000
+      LOOP 1
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0
+      FADEOUT 1 0.01 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DBBD170A-7568-D4D8-5458-D5EA778C2A40}
+      IID 108
+      NAME "ambient-bellD5-0.wav"
+      VOLPAN 0.160 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025 0 0 0
+      CHANMODE 0
+      GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
+      <SOURCE WAVE
+        FILE "layers/ambient-bellD5-0.wav"
+      >
+    >
+  >
+>

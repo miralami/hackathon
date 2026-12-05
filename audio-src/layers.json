@@ -1,0 +1,156 @@
+[
+ {
+  "name": "ui",
+  "len": 0.16,
+  "tail": 0.04,
+  "wet": 0.12,
+  "stereo": false
+ },
+ {
+  "name": "step",
+  "len": 0.2,
+  "tail": 0.04,
+  "wet": 0.1,
+  "stereo": false
+ },
+ {
+  "name": "land",
+  "len": 0.4,
+  "tail": 0.12,
+  "wet": 0.18,
+  "stereo": false
+ },
+ {
+  "name": "jump",
+  "len": 0.34,
+  "tail": 0.06,
+  "wet": 0.1,
+  "stereo": false
+ },
+ {
+  "name": "pickup",
+  "len": 0.6,
+  "tail": 0.2,
+  "wet": 0.28,
+  "stereo": false
+ },
+ {
+  "name": "shard",
+  "len": 0.55,
+  "tail": 0.25,
+  "wet": 0.24,
+  "stereo": false
+ },
+ {
+  "name": "crack1",
+  "len": 0.38,
+  "tail": 0.08,
+  "wet": 0.12,
+  "stereo": false
+ },
+ {
+  "name": "crack2",
+  "len": 0.32,
+  "tail": 0.08,
+  "wet": 0.1,
+  "stereo": false
+ },
+ {
+  "name": "crack3",
+  "len": 0.42,
+  "tail": 0.1,
+  "wet": 0.12,
+  "stereo": false
+ },
+ {
+  "name": "hit",
+  "len": 0.45,
+  "tail": 0.12,
+  "wet": 0.16,
+  "stereo": false
+ },
+ {
+  "name": "hurt",
+  "len": 1.2,
+  "tail": 0.35,
+  "wet": 0.4,
+  "stereo": false
+ },
+ {
+  "name": "socket",
+  "len": 0.95,
+  "tail": 0.25,
+  "wet": 0.22,
+  "stereo": false
+ },
+ {
+  "name": "seal",
+  "len": 1.8,
+  "tail": 0.7,
+  "wet": 0.55,
+  "stereo": true
+ },
+ {
+  "name": "warning",
+  "len": 1.2,
+  "tail": 0.5,
+  "wet": 0.4,
+  "stereo": false
+ },
+ {
+  "name": "scan",
+  "len": 1.05,
+  "tail": 0.45,
+  "wet": 0.4,
+  "stereo": false
+ },
+ {
+  "name": "glitch",
+  "len": 0.32,
+  "tail": 0.04,
+  "wet": 0,
+  "stereo": false
+ },
+ {
+  "name": "accept",
+  "len": 1.7,
+  "tail": 0.9,
+  "wet": 0.5,
+  "stereo": true
+ },
+ {
+  "name": "reject",
+  "len": 1.6,
+  "tail": 0.5,
+  "wet": 0.42,
+  "stereo": false
+ },
+ {
+  "name": "shatter",
+  "len": 1.5,
+  "tail": 0.6,
+  "wet": 0.5,
+  "stereo": true
+ },
+ {
+  "name": "fail",
+  "len": 2,
+  "tail": 0.6,
+  "wet": 0.5,
+  "stereo": false
+ },
+ {
+  "name": "clear",
+  "len": 2.2,
+  "tail": 1,
+  "wet": 0.55,
+  "stereo": true
+ },
+ {
+  "name": "ambient",
+  "len": 40,
+  "tail": 0,
+  "wet": 0.45,
+  "stereo": true
+ }
+]

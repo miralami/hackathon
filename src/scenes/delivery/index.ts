@@ -141,7 +141,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
-    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add })
+    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, kind: hit.kind })
 
     const c = centerOf(b)
     this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)
