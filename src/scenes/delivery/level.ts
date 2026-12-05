@@ -1,11 +1,9 @@
 import { config } from '../../config'
 import type { Rect } from '../../systems/collision'
-import { draw } from '../../systems/draw'
-import type { PlatformBody } from '../../systems/platformer'
 import { drawTiles, parseLevel } from '../../systems/tilemap'
 import type { Point, TileMap } from '../../systems/tilemap'
 
-/** Level Fragile Delivery: peta tile + titik spawn + kotak zona receiver. */
+/** Pemilik: Level (#2). Muat level dari config.delivery.levels dan gambar tile-nya. */
 export interface DeliveryLevel {
   map: TileMap
   courier: Point
@@ -13,12 +11,18 @@ export interface DeliveryLevel {
   receiver: Rect
 }
 
-export function loadLevel(rows: readonly string[] = config.delivery.level): DeliveryLevel {
-  const size = config.delivery.tile
-  const map = parseLevel(rows, size, '#')
+export function levelCount(): number {
+  return config.delivery.levels.length
+}
+
+export function loadLevel(index: number): DeliveryLevel {
+  const D = config.delivery
+  const def = D.levels[Math.max(0, Math.min(index, D.levels.length - 1))]!
+  // Tile padat ('#=~^') tetap tersimpan di peta, jadi bisa digambar dan dibaca surfaceAt.
+  const map = parseLevel(def.rows, D.tile, D.solid)
   const courier = map.spawns.P?.[0] ?? { x: 75, y: 465 }
   const artifact = map.spawns.A?.[0] ?? { x: courier.x + 60, y: courier.y }
-  return { map, courier, artifact, receiver: zoneOf(map.spawns.R ?? [], size) }
+  return { map, courier, artifact, receiver: zoneOf(map.spawns.R ?? [], D.tile) }
 }
 
 /** Kotak pembungkus semua tile 'R' (titik spawn = pusat tile). */
@@ -38,10 +42,7 @@ function zoneOf(points: Point[], size: number): Rect {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
 }
 
-export function inZone(zone: Rect, x: number, y: number): boolean {
-  return x >= zone.x && x <= zone.x + zone.w && y >= zone.y && y <= zone.y + zone.h
-}
-
+/** Grid latar + tile. TODO #2: bentuk/warna berbeda untuk '=' plate, '~' foam, '^' hazard. */
 export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel): void {
   const c = config.delivery.colors
   // Grid latar 1px: detail halus ini yang paling terlihat pecah saat resolusi turun.
@@ -55,33 +56,4 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel): 
     g.fillStyle = c.floorTop
     g.fillRect(x, y, s, 2)
   })
-}
-
-/** Mesin receiver: kotak besar abu-abu. scan 0..1 = progres pemindaian. */
-export function drawReceiver(ctx: CanvasRenderingContext2D, zone: Rect, scan: number, light: string): void {
-  const c = config.delivery.colors
-  const pad = 6
-  ctx.fillStyle = c.receiver
-  ctx.fillRect(zone.x - pad, zone.y - 28, zone.w + pad * 2, zone.h + 28)
-  ctx.fillStyle = c.receiverDark
-  ctx.fillRect(zone.x, zone.y, zone.w, zone.h)
-  // Lampu status di kepala mesin.
-  draw.glow(ctx, zone.x + zone.w / 2, zone.y - 15, 34, light, 0.6)
-  ctx.fillStyle = light
-  ctx.fillRect(zone.x + zone.w / 2 - 14, zone.y - 20, 28, 10)
-  if (scan > 0) {
-    const y = zone.y + zone.h * (1 - scan)
-    ctx.fillStyle = 'rgba(143, 211, 255, 0.18)'
-    ctx.fillRect(zone.x, y, zone.w, zone.y + zone.h - y)
-    ctx.fillStyle = c.glass
-    ctx.fillRect(zone.x, y, zone.w, 2)
-  }
-}
-
-/** Kurir: kotak teal dengan "mata" ke arah hadap. */
-export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number): void {
-  ctx.fillStyle = config.delivery.colors.courier
-  ctx.fillRect(b.x, b.y, b.w, b.h)
-  ctx.fillStyle = config.palette.bg
-  ctx.fillRect(b.x + b.w / 2 + facing * 4 - 2, b.y + 5, 4, 4)
 }

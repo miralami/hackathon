@@ -1,194 +1,197 @@
 import { config } from '../../config'
+import { events } from '../../core/events'
 import { input } from '../../core/input'
+import { scenes } from '../../core/scene'
 import type { Scene } from '../../core/scene'
-import { audio } from '../../systems/audio'
+import { juice } from '../../systems/juice'
 import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
-import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
-import type { PlatformBody } from '../../systems/platformer'
-import { juice } from '../../systems/juice'
-import { ui } from '../../systems/ui'
-import { canPickUp, drawArtifact, drawDamageMeter, holdAt, makeArtifact, release, stepArtifact } from './artifact'
+import { DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
+import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
+import { MenuScene } from '../menu'
+import { canPickUp, getArtifactState, holdAt, makeArtifact, release, stepArtifact } from './artifact'
 import type { Artifact } from './artifact'
-import { drawCourier, drawLevel, drawReceiver, inZone, loadLevel } from './level'
+import { bindEffects } from './effects'
+import { drawHud } from './hud'
+import { levelCount, loadLevel } from './level'
 import type { DeliveryLevel } from './level'
-
-type State = 'play' | 'won' | 'failed'
+import { makeReceiver, resultText, showResult, stepReceiver } from './receiver'
+import type { ReceiverResult, ReceiverState } from './receiver'
+import { WorldRenderer } from './render'
+import { drawScreen } from './screens'
+import { bindSounds } from './sounds'
+import type { ArtifactState, DeliveryView, Phase } from './types'
 
 /**
- * Fragile Delivery MVP: satu ruangan. Antar artefak dengan damage 50-79 ke receiver.
- * Dunia dirender ke canvas offscreen yang makin kecil saat damage naik (low-spec),
- * HUD digambar sesudahnya pada resolusi penuh.
+ * Pemilik: Lead (#1). Fragile Delivery: antar artefak dengan damage 50-79 ke receiver.
+ * Scene ini = state + input + alur level + event. Gambar ada di render/hud/screens,
+ * suara di sounds, efek di effects. Scene sendiri dibaca mereka lewat DeliveryView.
  */
-export class DeliveryScene implements Scene {
-  private level: DeliveryLevel = loadLevel()
-  private courier!: PlatformBody
-  private artifact!: Artifact
-  private facing = 1
-  private state: State = 'play'
-  private endT = 0
-  private scanT = 0
-  private scanned = false
-  private msg = ''
-  private msgColor: string = config.palette.fg
-  private msgT = 0
-  private off = document.createElement('canvas')
+export class DeliveryScene implements Scene, DeliveryView {
+  level!: DeliveryLevel
+  levelIndex = 0
+  levelCount = levelCount()
+  levelName = ''
+  levelHint = ''
+  courier!: PlatformBody
+  facing = 1
+  artifact!: Artifact
+  artifactState: ArtifactState = 'PRISTINE'
+  receiver!: ReceiverState
+  phase: Phase = 'intro'
+  phaseT = 0
+  time = 0
+  failReason = ''
+  private world = new WorldRenderer()
+  private carryTuning: PlatformTuning = {
+    ...DEFAULT_TUNING,
+    jumpSpeed: DEFAULT_TUNING.jumpSpeed * config.delivery.carry.jumpMul,
+  }
+  private unbind: Array<() => void> = []
 
-  constructor() {
-    this.restart()
+  constructor(levelIndex = 0) {
+    this.load(levelIndex)
   }
 
   enter(): void {
     juice.reset()
     particles.clear()
+    this.unbind = [bindSounds(), bindEffects()]
+    events.emit('level:start', { index: this.levelIndex, name: this.levelName })
   }
 
-  private restart(): void {
+  exit(): void {
+    this.unbind.forEach((off) => off())
+    this.unbind = []
+  }
+
+  /** Muat level (juga dipakai untuk ulang). Tidak memancarkan event. */
+  private load(index: number): void {
     const D = config.delivery
-    this.level = loadLevel()
+    const def = D.levels[index]!
+    this.levelIndex = index
+    this.levelName = def.name
+    this.levelHint = def.hint
+    this.level = loadLevel(index)
     this.courier = makePlatformBody(this.level.courier.x, this.level.courier.y, D.courier.w, D.courier.h)
     this.artifact = makeArtifact(this.level.artifact.x, this.level.artifact.y)
+    this.artifactState = 'PRISTINE'
+    this.receiver = makeReceiver(this.level.receiver)
     this.facing = 1
-    this.state = 'play'
-    this.endT = this.scanT = this.msgT = 0
-    this.scanned = false
-    this.msg = ''
+    this.time = 0
+    this.failReason = ''
+    particles.clear()
+  }
+
+  private start(index: number, intro: boolean): void {
+    this.load(index)
+    this.setPhase(intro ? 'intro' : 'play')
+    events.emit('level:start', { index, name: this.levelName })
+  }
+
+  private setPhase(phase: Phase): void {
+    this.phase = phase
+    this.phaseT = 0
   }
 
   update(dt: number): void {
-    this.msgT = Math.max(0, this.msgT - dt)
-    if (this.state !== 'play') {
-      this.endT += dt
-      if (input.wasPressed('Enter', 'KeyR')) this.restart()
+    this.phaseT += dt
+    if (input.wasPressed('Escape')) {
+      scenes.fadeTo(new MenuScene())
       return
     }
-    if (input.wasPressed('KeyR')) {
-      this.restart()
-      return
+    const confirm = input.wasPressed('Enter', 'Space', 'KeyE') || input.mousePressed
+    switch (this.phase) {
+      case 'intro':
+        if (confirm || this.phaseT >= config.delivery.introTime) this.setPhase('play')
+        return
+      case 'shatter':
+        if (this.phaseT >= config.delivery.shatterFreeze) this.setPhase('fail')
+        return
+      case 'clear':
+        if (input.wasPressed('Enter')) this.next()
+        return
+      case 'fail':
+        if (input.wasPressed('Enter', 'KeyR')) this.start(this.levelIndex, false)
+        return
+      case 'ending':
+        if (input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
+        return
+      case 'play':
+        this.updatePlay(dt)
     }
+  }
 
+  private next(): void {
+    if (this.levelIndex + 1 < this.levelCount) this.start(this.levelIndex + 1, true)
+    else this.setPhase('ending')
+  }
+
+  private updatePlay(dt: number): void {
+    this.time += dt
+    if (input.wasPressed('KeyR')) {
+      this.start(this.levelIndex, false)
+      return
+    }
+    const a = this.artifact
     const dir = moveX()
     if (dir) this.facing = Math.sign(dir)
     stepPlatformer(this.courier, this.level.map, {
       x: dir,
       jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp'),
-    }, DEFAULT_TUNING, dt)
+    }, a.held ? this.carryTuning : DEFAULT_TUNING, dt)
 
-    const a = this.artifact
     if (input.wasPressed('KeyE')) {
       if (a.held) {
         release(a, this.courier, this.level.map)
-        audio.sfx('pickup', 0.8)
+        events.emit('artifact:pickup', { held: false })
       } else if (canPickUp(a, this.courier)) {
         a.held = true
-        audio.sfx('pickup')
+        events.emit('artifact:pickup', { held: true })
       }
     }
 
-    if (a.held) {
-      holdAt(a, this.courier, this.facing)
-    } else {
-      const add = stepArtifact(a, this.level.map, dt)
-      if (add > 0) audio.sfx('hit', 1.3 - add / 100)
-      if (a.damage >= 100) {
-        this.end('failed', config.delivery.texts.shattered, config.palette.danger)
-        return
-      }
+    if (a.held) holdAt(a, this.courier, this.facing)
+    else {
+      const hit = stepArtifact(a, this.level.map, dt)
+      if (hit) events.emit('artifact:impact', { ...hit, damage: a.damage })
     }
-    this.updateReceiver(dt)
+    this.syncState()
+    if (this.artifactState === 'SHATTERED') return this.finish('shattered')
+
+    const prevScan = this.receiver.scanT
+    const result = stepReceiver(this.receiver, a, dt)
+    const z = this.receiver.zone
+    if (prevScan === 0 && this.receiver.scanT > 0) events.emit('receiver:scan', { x: z.x + z.w / 2, y: z.y })
+    if (result) this.finish(result)
   }
 
-  /** Artefak di zona dan tidak dipegang selama scanTime -> scan sekali. */
-  private updateReceiver(dt: number): void {
-    const a = this.artifact
-    const c = centerOf(a.body)
-    if (a.held || !inZone(this.level.receiver, c.x, c.y)) {
-      this.scanT = 0
-      this.scanned = false
-      return
+  private syncState(): void {
+    const s = getArtifactState(this.artifact.damage)
+    if (s === this.artifactState) return
+    events.emit('artifact:state', { from: this.artifactState, to: s })
+    this.artifactState = s
+  }
+
+  /** Hasil scan atau pecah. Ditolak = tetap main; diterima/pecah = ganti phase. */
+  private finish(result: ReceiverResult): void {
+    if (result === 'shattered') showResult(this.receiver, result)
+    events.emit('receiver:result', { result })
+    if (result === 'accepted') {
+      this.setPhase('clear')
+      events.emit('level:clear', { index: this.levelIndex })
+    } else if (result === 'shattered') {
+      this.failReason = resultText(result)
+      this.setPhase('shatter')
+      events.emit('level:fail', { index: this.levelIndex, reason: this.failReason })
     }
-    if (this.scanned) return
-    this.scanT += dt
-    if (this.scanT < config.delivery.scanTime) return
-    this.scanned = true
-    this.scanT = 0
-    const { accept, texts } = config.delivery
-    if (a.damage < accept.min) this.reject(texts.tooIntact)
-    else if (a.damage > accept.max) this.reject(texts.tooDamaged)
-    else this.end('won', texts.accepted, config.palette.accent)
-  }
-
-  private reject(text: string): void {
-    this.say(text, config.palette.danger)
-    audio.sfx('hurt', 1.2)
-  }
-
-  private end(state: State, text: string, color: string): void {
-    this.state = state
-    this.endT = 0
-    this.say(text, color)
-    audio.sfx(state === 'won' ? 'levelup' : 'hurt', state === 'won' ? 1 : 0.7)
-  }
-
-  private say(text: string, color: string): void {
-    this.msg = text
-    this.msgColor = color
-    this.msgT = this.state === 'play' ? 2.5 : Infinity
   }
 
   render(ctx: CanvasRenderingContext2D): void {
-    const { w, h } = config.view
-    const tier = config.delivery.lowSpec.find((t) => this.artifact.damage >= t.min) ?? config.delivery.lowSpec[0]
-    if (this.off.width !== tier.w || this.off.height !== tier.h) {
-      this.off.width = tier.w
-      this.off.height = tier.h
-    }
-    const g = this.off.getContext('2d')
-    if (g) {
-      g.setTransform(tier.w / w, 0, 0, tier.h / h, 0, 0)
-      this.renderWorld(g)
-      ctx.save()
-      ctx.imageSmoothingEnabled = false
-      ctx.drawImage(this.off, 0, 0, w, h)
-      ctx.restore()
-    }
-    this.renderHud(ctx)
-  }
-
-  private renderWorld(g: CanvasRenderingContext2D): void {
-    const p = config.palette
-    const D = config.delivery
-    g.fillStyle = p.bg
-    g.fillRect(0, 0, config.view.w, config.view.h)
-    drawLevel(g, this.level)
-
-    const showMsg = this.msgT > 0
-    const light = this.scanT > 0 ? D.colors.glass : showMsg ? this.msgColor : p.dim
-    drawReceiver(g, this.level.receiver, this.scanT / D.scanTime, light)
-
-    drawCourier(g, this.courier, this.facing)
-    if (this.state !== 'failed') drawArtifact(g, this.artifact)
-  }
-
-  private renderHud(ctx: CanvasRenderingContext2D): void {
-    const p = config.palette
-    const { texts } = config.delivery
-    const { w, h } = config.view
-    drawDamageMeter(ctx, this.artifact.damage, 24, 48)
-    if (this.scanT > 0) ui.text(ctx, texts.scanning, 24, 98, { size: 16, color: config.delivery.colors.glass })
-    else if (this.msgT > 0 && this.state === 'play') ui.text(ctx, this.msg, 24, 98, { size: 16, weight: 'bold', color: this.msgColor })
-
-    ui.text(ctx, texts.hint, w / 2, h - 14, { size: 12, color: p.dim, align: 'center' })
-
-    if (this.state === 'play') return
-    const alpha = Math.min(1, this.endT * 3)
-    ctx.fillStyle = `rgba(5, 6, 10, ${0.55 * alpha})`
-    ctx.fillRect(0, 0, w, h)
-    const won = this.state === 'won'
-    ui.text(ctx, won ? texts.win : texts.fail, w / 2, h / 2 - 10, {
-      size: 52, weight: 'bold', color: this.msgColor, align: 'center', shadow: this.msgColor, alpha,
-    })
-    ui.text(ctx, texts.retry, w / 2, h / 2 + 40, { size: 16, color: p.fg, align: 'center', alpha })
+    this.world.render(ctx, this)
+    particles.render(ctx)
+    drawHud(ctx, this)
+    drawScreen(ctx, this)
   }
 }

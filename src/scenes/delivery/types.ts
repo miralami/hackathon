@@ -1,0 +1,39 @@
+import type { PlatformBody } from '../../systems/platformer'
+import type { Artifact } from './artifact'
+import type { DeliveryLevel } from './level'
+import type { ReceiverState } from './receiver'
+
+/** Pemilik: Lead (#1). Kontrak data antara index.ts dan render/hud/screens. */
+
+export type ArtifactState = 'PRISTINE' | 'CHIPPED' | 'CRACKED' | 'CRITICAL' | 'SHATTERED'
+
+/**
+ * intro   : nama level + hint, dunia diam (introTime detik, bisa dilewati)
+ * play    : bermain
+ * shatter : freeze sesaat setelah artefak pecah, lalu fail
+ * clear   : level selesai (Enter = level berikutnya / ending)
+ * fail    : gagal (Enter/R = ulang)
+ * ending  : semua level selesai (Enter = menu)
+ */
+export type Phase = 'intro' | 'play' | 'shatter' | 'clear' | 'fail' | 'ending'
+
+/** Snapshot read-only untuk render.ts, hud.ts, screens.ts. Hanya index.ts yang menulis. */
+export interface DeliveryView {
+  readonly level: DeliveryLevel
+  readonly levelIndex: number
+  readonly levelCount: number
+  readonly levelName: string
+  readonly levelHint: string
+  readonly courier: PlatformBody
+  readonly facing: number
+  readonly artifact: Artifact
+  readonly artifactState: ArtifactState
+  readonly receiver: ReceiverState
+  readonly phase: Phase
+  /** Detik sejak phase dimulai. */
+  readonly phaseT: number
+  /** Detik sejak level dimulai (untuk animasi). */
+  readonly time: number
+  /** Alasan gagal (teks), kosong bila tidak gagal. */
+  readonly failReason: string
+}
