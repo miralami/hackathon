@@ -136,7 +136,7 @@ export class DeliveryScene implements Scene, DeliveryView {
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp') || launching(this.relic, b),
     }, DEFAULT_TUNING, dt)
 
-    const hit = stepRelic(this.relic, b, this.level.map, prev, dt)
+    const hit = stepRelic(this.relic, b, this.level.map, prev, dt, this.sockets.length > 0)
     // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
@@ -171,7 +171,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   private checkWarning(): void {
     const empty = this.sockets.filter((s) => !s.filled).length
     const short = relicShort(this.relic, empty)
-    if (short && !this.warning) events.emit('relic:warning', { reason: config.delivery.texts.noRelic })
+    if (short && !this.warning) events.emit('relic:warning', { reason: this.sockets.length ? config.delivery.texts.noRelic : config.delivery.texts.tooCracked })
     this.warning = short
   }
 

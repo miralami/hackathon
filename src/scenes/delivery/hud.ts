@@ -6,7 +6,7 @@ import type { DeliveryView } from './types'
 /**
  * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
  * Kiri atas: meter relik (zona 50-79, bagian terbuang beda warna), label state, kepingan + soket.
- * Kanan atas: LEVEL n/3. Tengah atas: peringatan relik. Dekat soket: prompt E.
+ * Kanan atas: LEVEL n/5. Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik. Dekat soket: prompt E.
  */
 export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const p = config.palette
@@ -14,16 +14,17 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const { w, h } = config.view
   drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 24, 48)
   ui.text(ctx, v.artifactState, 24 + 260 + 14, 55, { size: 13, weight: 'bold', color: stateColor(v.relic.damage) })
-  drawShards(ctx, v, 24, 92)
+  if (v.sockets.length > 0) drawShards(ctx, v, 24, 92)
+  const def = config.delivery.levels[v.levelIndex]
 
   ui.text(ctx, `${texts.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w - 24, 30, { size: 14, weight: 'bold', color: p.fg, align: 'right' })
   ui.text(ctx, v.levelName, w - 24, 50, { size: 12, color: p.dim, align: 'right' })
-  if (v.levelIndex === 0) ui.text(ctx, texts.goal, w / 2, 84, { size: 13, color: p.fg, align: 'center', alpha: 0.85 })
+  if (def?.goal) ui.text(ctx, def.goal, w / 2, 84, { size: 13, color: p.fg, align: 'center', alpha: 0.85 })
 
   if (v.phase === 'play') {
     drawSocketPrompt(ctx, v)
-    if (v.levelIndex === 0 && v.shards === 0 && v.sockets.every((s) => !s.filled)) drawSlamHint(ctx, v)
-    if (v.warning) ui.text(ctx, texts.noRelic, w / 2, 112, { size: 18, weight: 'bold', color: p.danger, align: 'center', shadow: p.danger })
+    if (def?.slamHint && v.shards === 0 && v.sockets.every((s) => !s.filled)) drawSlamHint(ctx, v)
+    if (v.warning) ui.text(ctx, v.sockets.length ? texts.noRelic : texts.tooCracked, w / 2, 112, { size: 18, weight: 'bold', color: p.danger, align: 'center', shadow: p.danger })
   }
 
   const r = v.receiver
@@ -31,6 +32,8 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   else if (v.phase === 'play' && r.result && r.resultT > 0) {
     ui.text(ctx, resultText(r.result), 24, 140, { size: 16, weight: 'bold', color: resultColor(r.result) })
   }
+  ctx.fillStyle = 'rgba(5, 6, 10, 0.7)'
+  ctx.fillRect(w / 2 - 210, h - 24, 420, 20)
   ui.text(ctx, texts.hint, w / 2, h - 14, { size: 12, color: p.dim, align: 'center' })
 }
 
@@ -142,7 +145,8 @@ function drawSlamHint(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const x = (sx / n) * m.size
   const y = (top - 2.2) * m.size + Math.sin(v.time * 4) * 4
   const col = config.delivery.colors.plate
-  ui.text(ctx, config.delivery.texts.slamHint, x, y - 22, { size: 14, weight: 'bold', color: col, align: 'center', shadow: col })
+  ui.text(ctx, config.delivery.texts.slamHint, x, y - 40, { size: 14, weight: 'bold', color: col, align: 'center', shadow: col })
+  ui.text(ctx, config.delivery.texts.slamHint2, x, y - 22, { size: 12, color: config.palette.fg, align: 'center' })
   ctx.fillStyle = col
   ctx.beginPath()
   ctx.moveTo(x - 9, y - 6)

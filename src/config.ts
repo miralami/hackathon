@@ -43,13 +43,92 @@ export interface EnemyDef {
 }
 
 /**
- * Anggaran level (PIVOT, RENCANA.md): soket wajib x shardCost + jatuhan wajib >= 50, ruang salah
- * 15-25 sebelum 79. Angka: shardCost 20; jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
- * lompat turun 3 tile = 12; menyentuh '^' = 10; menabrak dinding di udara = 3.
+ * Anggaran level (PIVOT, RENCANA.md). Damage: jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
+ * jatuh 6 tile ~12; 7+ tile atau lompat turun >= 4 tile = 25; foam '~' x0.5; menyentuh '^' = 10;
+ * menabrak dinding di udara = 3. L1-L3 tutorial tanpa soket: '=' = batu oranye (tabel + 5, tanpa
+ * kepingan). L4-L5: '=' = batu altar (lompat masuk = kepingan, shardCost 20), soket wajib.
+ * Aturan: damage wajib >= 50, ruang salah 15-25 sebelum 79 (tutorial boleh lebih longgar).
  *
- * Level 1 Altar Stone: cekungan '=' 3 tile tepat di jalur, di antara spawn dan soket pertama
- * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 membuka jembatan '%' di atas lubang
- * (jatuh = kembali ke spawn), naik dua undakan 2 tile, soket 2-3 membuka dua segel '|' ke altar.
+ * L1-L3 memakai bentuk sama: undakan 3 tile di kiri ke papan melayang (8 tile di atas lantai).
+ * Turun dari papan = jatuh 8 tile. Bisa diulang: jalan balik di bawah papan, naik undakan lagi.
+ * Level 1 First Crack: lantai baja. 1 jatuhan = 25 (altar menolak: terlalu utuh), 2 = 50, 3 = 75.
+ * Wajib 50, ruang salah 29 (satu lompat-turun undakan 12 masih aman).
+ */
+const FIRST_CRACK = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#........####..................#',
+  '#........####..................#',
+  '#......##......................#',
+  '#......##......................#',
+  '#..............................#',
+  '#....##....................RRRR#',
+  '#....##....................RRRR#',
+  '#.P........................RRRR#',
+  '################################',
+  '################################',
+] as const
+
+/**
+ * Level 2 Soft Landing: foam tepat di bawah papan. Jalan turun = mendarat di foam = 13;
+ * lompat jauh = baja = 25. Wajib 50 (25+25, 4 x 13 = 52, 25+13+13 = 51), ruang salah >= 27.
+ */
+const SOFT_LANDING = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#........####..................#',
+  '#........####..................#',
+  '#......##......................#',
+  '#......##......................#',
+  '#..............................#',
+  '#....##....................RRRR#',
+  '#....##....................RRRR#',
+  '#.P........................RRRR#',
+  '#############~~~~~~#############',
+  '################################',
+] as const
+
+/**
+ * Level 3 Orange Stone: batu oranye di bawah papan (25 + 5 = 30), lantai '^' dua tile sebelum altar
+ * (lompati; sentuh = +10). Wajib 2 jatuhan: 30+30 = 60 atau 30+25 = 55. Ruang salah 19.
+ */
+const ORANGE_STONE = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#........####..................#',
+  '#........####..................#',
+  '#......##......................#',
+  '#......##......................#',
+  '#..............................#',
+  '#....##....................RRRR#',
+  '#....##....................RRRR#',
+  '#.P........................RRRR#',
+  '##############=====##^^#########',
+  '################################',
+] as const
+
+/**
+ * Level 4 Altar Stone (kepingan pertama): cekungan '=' 3 tile tepat di jalur, di antara spawn dan
+ * soket pertama (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 membuka jembatan '%' di atas
+ * lantai '^' (jatuh = +10, terlempar keluar), naik dua undakan 2 tile, soket 2-3 membuka segel '|'.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 79 - 60 = 19.
  */
 const ALTAR_STONE = [
@@ -70,39 +149,13 @@ const ALTAR_STONE = [
   '#.................##############',
   '#.P.....o.........##############',
   '####...##%%%%%%%################',
-  '####===##.......################',
+  '####===##^^^^^^^################',
 ] as const
 
 /**
- * Level 2 Careful Steps: buat 3 kepingan dulu di cekungan rak atas (di jalur), lalu turun lewat undakan 3 tile.
- * Berjalan turun 3 tile aman; melompat turun 3 tile = 12 (boros). Lubang di bawah jembatan = spawn.
- * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 (satu lompatan ceroboh masih aman, dua gagal).
- */
-const CAREFUL_STEPS = [
-  '################################',
-  '################################',
-  '#......................#...#...#',
-  '#......................#...#...#',
-  '#......................#...#...#',
-  '#......................#...#...#',
-  '#.P......o.............#...#...#',
-  '####...###%%%%%%###....|...#...#',
-  '####===###......###....|...#...#',
-  '##########............o|...#...#',
-  '##########.........####|...|...#',
-  '##########.........####|...|...#',
-  '##########.........####|..o|...#',
-  '##########.........########|RRR#',
-  '##########.........########|RRR#',
-  '##########.........########|RRR#',
-  '##########.........#########~~~#',
-  '##########.........#############',
-] as const
-
-/**
- * Level 3 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
- * Rute melompati pilar 2 tile di atas lantai '^' (10 per sentuhan). Urutan soket mengikuti rute:
- * s1 membuka segel awal, s2 (di pilar) jembatan, s3 segel altar.
+ * Level 5 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
+ * Rute melompati pilar 2 tile di atas lantai '^' (10 per sentuhan); jembatan juga di atas '^'.
+ * Urutan soket mengikuti rute: s1 segel awal, s2 (di pilar) jembatan, s3 segel altar.
  * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 = satu sentuhan hazard (+3 dinding) masih aman.
  */
 const THIN_MARGIN = [
@@ -314,9 +367,11 @@ export const config = {
      * 'o' soket, '%' jembatan glitch, '|' segel. Desain dan hitungan anggaran di atas `config`.
      */
     levels: [
-      { name: 'Altar Stone', hint: 'Jump hard onto the orange altar stone to break off a shard. Press E at a socket.', rows: ALTAR_STONE },
-      { name: 'Careful Steps', hint: 'Make your shards first. Walk off ledges: jumping down cracks the relic.', rows: CAREFUL_STEPS },
-      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', rows: THIN_MARGIN },
+      { name: 'First Crack', hint: 'The altar only reads a cracked relic. Fall from the high ledge to crack it.', goal: 'Crack the relic with hard landings. Deliver it cracked (50-79).', slamHint: false, rows: FIRST_CRACK },
+      { name: 'Soft Landing', hint: 'Foam halves a crack. Walk off for a soft landing, leap for a hard one.', goal: '', slamHint: false, rows: SOFT_LANDING },
+      { name: 'Orange Stone', hint: 'Orange stone cracks harder. Red burns. Two drops are enough.', goal: '', slamHint: false, rows: ORANGE_STONE },
+      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).', slamHint: true, rows: ALTAR_STONE },
+      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, rows: THIN_MARGIN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -418,13 +473,14 @@ export const config = {
       hint: 'A/D move · SPACE jump · E place shard · R restart · ESC menu',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
+      tooCracked: 'Too cracked for the altar. Press R.',
       socketHint: 'Press E to place a shard',
       socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
       sockets: 'SOCKETS',
       shardGain: '+1 SHARD',
       wasted: 'WASTED',
-      goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).',
       slamHint: 'JUMP IN HARD',
+      slamHint2: 'Hold SPACE to jump higher',
     },
   },
 

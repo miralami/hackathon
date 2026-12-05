@@ -88,8 +88,12 @@ function touchesHazard(map: TileMap, b: PlatformBody): boolean {
   return pts.some(([x, y]) => charAt(map, x!, y!) === '^')
 }
 
-/** Ukur benturan kurir setelah stepPlatformer dan terapkan ke relik. */
-export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before, dt: number): Impact | null {
+/**
+ * Ukur benturan kurir setelah stepPlatformer dan terapkan ke relik.
+ * shards = level punya soket: '=' jadi batu altar (banting = kepingan) dan damage lain dihitung
+ * terbuang. Tanpa soket (tutorial): '=' = batu oranye biasa (tabel + bonus), tidak ada "terbuang".
+ */
+export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before, dt: number, shards = true): Impact | null {
   const D = config.delivery
   const R = D.relic
   r.cooldown = Math.max(0, r.cooldown - dt)
@@ -104,14 +108,14 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
     r.launched = true
     const add = r.hazardT > 0 ? 0 : R.hazardAdd
     if (add > 0) r.hazardT = R.hazardCooldown
-    return hurt(r, { kind: 'hazard', speed: R.hazardBounce, add, x: cx, y: b.y + b.h })
+    return hurt(r, { kind: 'hazard', speed: R.hazardBounce, add, x: cx, y: b.y + b.h }, shards)
   }
 
   if (b.onGround && !prev.onGround && prev.vy > 0) {
     const speed = Math.min(DEFAULT_TUNING.maxFall, prev.vy + DEFAULT_TUNING.gravity * dt)
     const y = b.y + b.h
     const foot = footTile(map, b)
-    if (foot === '=') {
+    if (foot === '=' && shards) {
       if (speed < D.slamSpeed) return { kind: 'land', speed, add: 0, x: cx, y }
       const add = Math.min(D.shardCost, 100 - r.damage)
       r.damage += add
@@ -119,21 +123,22 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
       return { kind: 'slam', speed, add, x: cx, y }
     }
     const add = r.cooldown > 0 ? 0 : applySurface(impactDamage(speed), surfaceAt(map, cx, y + 1))
-    return hurt(r, { kind: 'land', speed, add, x: cx, y })
+    return hurt(r, { kind: 'land', speed, add, x: cx, y }, shards)
   }
 
-  if (b.hitWall !== 0 && !b.onGround && Math.abs(prev.vx) >= R.wallSpeed) {
+  // Tabrak dinding hanya dihitung di level bersoket (tutorial cukup mengajarkan jatuhan).
+  if (shards && b.hitWall !== 0 && !b.onGround && Math.abs(prev.vx) >= R.wallSpeed) {
     const add = r.cooldown > 0 ? 0 : R.wallAdd
-    return hurt(r, { kind: 'wall', speed: Math.abs(prev.vx), add, x: b.hitWall > 0 ? b.x + b.w : b.x, y: b.y + b.h / 2 })
+    return hurt(r, { kind: 'wall', speed: Math.abs(prev.vx), add, x: b.hitWall > 0 ? b.x + b.w : b.x, y: b.y + b.h / 2 }, shards)
   }
   return null
 }
 
-function hurt(r: Relic, hit: Impact): Impact {
+function hurt(r: Relic, hit: Impact, counts: boolean): Impact {
   hit.add = Math.min(hit.add, 100 - r.damage)
   if (hit.add <= 0) return hit
   r.damage += hit.add
-  r.wasted += hit.add
+  if (counts) r.wasted += hit.add
   r.cooldown = config.delivery.impactCooldown
   return hit
 }
