@@ -150,7 +150,7 @@ export const config = {
   },
 
   texts: {
-    play: 'MULAI',
+    play: 'PLAY',
     platformer: 'DEMO PLATFORMER',
     retry: 'ULANGI',
     menu: 'MENU',
@@ -161,8 +161,8 @@ export const config = {
     twistReady: 'REVERSE SIAP',
     twistActive: 'REVERSE!',
     twistCharging: 'REVERSE',
-    muteOn: 'SUARA: ON',
-    muteOff: 'SUARA: OFF',
+    muteOn: 'SOUND: ON',
+    muteOff: 'SOUND: OFF',
     timeLeft: 'WAKTU',
     newBest: 'REKOR BARU',
     wave: 'GELOMBANG',
@@ -179,6 +179,8 @@ export const config = {
     debugGhost: 'GHOST',
     debugLink: 'LINK',
     tutorial: 'TUTORIAL',
+    /** Baris petunjuk di bawah menu judul. */
+    menuHint: 'Press Enter to play  ·  M to mute',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
     coins: 'KOIN',
     levelClear: 'LEVEL SELESAI',

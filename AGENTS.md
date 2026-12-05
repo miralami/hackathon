@@ -32,7 +32,7 @@ src/
     audio.ts         sfx sintetis + pitch, musik arpeggio, mute tersimpan
     collision, tween, ui, modifiers, resources, recorder, link   (lihat tabel)
   scenes/
-    menu.ts          judul, MULAI, DEMO PLATFORMER (atau P), suara
+    menu.ts          judul Fragile Delivery, PLAY, SOUND (demo platformer tidak lagi di menu)
     game/            DEMO arena survival (boleh dihapus/diganti saat tema keluar)
       index.ts       GameScene: orkestrasi update + urutan render
       context.ts     tipe GameCtx / Enemy / Bullet / Gem
@@ -88,7 +88,7 @@ src/
   Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
 - **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
 - **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash), E (twist), M (mute), 1..5 (demo
-  modifier), G/Esc (platformer), P (menu -> platformer), H (dev: hitbox).
+  modifier), G/Esc (platformer), H (dev: hitbox).
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
 
