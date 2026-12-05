@@ -2,7 +2,7 @@ import { config } from '../../config'
 import { approach, clamp } from '../../core/math'
 import { centerOf, makePlatformBody, moveAndCollide } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
-import { rectSolid } from '../../systems/tilemap'
+import { rectSolid, solidAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import { applySurface, surfaceAt } from './surfaces'
 import type { ArtifactState } from './types'
@@ -14,6 +14,8 @@ export interface Artifact {
   held: boolean
   /** Sisa cooldown damage (detik). */
   cooldown: number
+  /** y titik kontak benturan terakhir yang memberi damage (cooldown hanya meredam pantulan di sana). */
+  hitY: number
 }
 
 /** Satu benturan. add = damage yang ditambahkan (0 = benturan ringan / masih cooldown). */
@@ -26,7 +28,7 @@ export interface Impact {
 
 export function makeArtifact(cx: number, cy: number): Artifact {
   const s = config.delivery.artifact.size
-  return { body: makePlatformBody(cx, cy, s, s), damage: 0, held: false, cooldown: 0 }
+  return { body: makePlatformBody(cx, cy, s, s), damage: 0, held: false, cooldown: 0, hitY: 0 }
 }
 
 export function getArtifactState(damage: number): ArtifactState {
@@ -63,6 +65,11 @@ export function stepArtifact(a: Artifact, map: TileMap, dt: number): Impact | nu
   const wall = b.hitWall !== 0 ? Math.abs(vx0) : 0
   if (floor > t.minBounce || ceiling > t.minBounce) b.vy = -vy0 * t.bounce
   if (wall > t.minBounce) b.vx = -vx0 * t.bounce
+  // Titik tengah di atas udara (menggantung di tepi ledge): dorong ke sisi kosong supaya jatuh.
+  if (b.onGround && !solidAt(map, b.x + b.w / 2, b.y + b.h + 1)) {
+    const side = solidAt(map, b.x, b.y + b.h + 1) ? 1 : -1
+    b.vx = side * Math.max(Math.abs(b.vx), t.tipSpeed)
+  }
   const speed = Math.max(floor, ceiling, wall)
   if (speed <= t.minBounce) return null
 
@@ -78,11 +85,15 @@ export function stepArtifact(a: Artifact, map: TileMap, dt: number): Impact | nu
     y = speed === floor ? b.y + b.h : b.y
     sy = speed === floor ? 1 : -1
   }
-  const base = a.cooldown > 0 ? 0 : impactDamage(speed)
+  // Cooldown hanya meredam pantulan di permukaan yang sama. Jatuh lagi ke permukaan yang lebih
+  // rendah (misalnya terpeleset dari tepi undakan) adalah benturan baru dan tetap dihitung.
+  const echo = a.cooldown > 0 && y <= a.hitY + 2
+  const base = echo ? 0 : impactDamage(speed)
   const add = applySurface(base, surfaceAt(map, x + sx, y + sy))
   if (add > 0) {
     a.damage = clamp(a.damage + add, 0, 100)
     a.cooldown = config.delivery.impactCooldown
+    a.hitY = y
   }
   return { speed, add, x, y }
 }

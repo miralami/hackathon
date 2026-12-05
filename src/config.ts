@@ -324,6 +324,8 @@ export const config = {
       bounce: 0.25,
       minBounce: 120,
       friction: 900,
+      /** Kecepatan geser (px/s) saat titik tengah artefak berada di atas udara di tepi ledge. */
+      tipSpeed: 90,
       pickupRange: 44,
     },
     /** Damage per benturan dari kecepatan impact (px/s), cek dari atas ke bawah. */
@@ -369,7 +371,7 @@ export const config = {
       scanning: 'Scanning...',
       tooIntact: 'Too intact. No resonance detected.',
       accepted: 'Resonance stable. Delivery accepted.',
-      tooDamaged: 'Structural integrity too low.',
+      tooDamaged: 'Structural integrity too low. Press R to retry.',
       shattered: 'The artifact shattered.',
       levelLabel: 'LEVEL',
       clear: 'DELIVERY ACCEPTED',
