@@ -3,17 +3,18 @@
 Dibuat Sabtu, 5 Des 2026, pukul 22.00. Sumber: `JAM_NOTES.md`, GDD, `PROMPT_MVP.md`, `PROMPT_TEAM.md`,
 dan hasil MVP (PR #3).
 
-## 0. Posisi sekarang (diperbarui Sabtu 22.30)
+## 0. Posisi sekarang (diperbarui Sabtu malam, setelah PR #7)
 
 | Hal | Status |
 |---|---|
 | MVP satu ruangan | **Di `main`** (PR #3) |
 | Kontrak Lead (prompt 0) | **Di `main`** (PR #4): event, 3 level di config, file per pemilik, alur intro/clear/fail/ending, teks Inggris |
 | Fisika Lead (prompt 1) | **Di `main`** (PR #5): benturan arah normal (lantai, langit-langit, dinding), reset keluar layar |
-| Poles Fase A | Branch `lead/fase-a-polish`: artefak/kurir muncul menempel lantai (tanpa benturan awal), artefak dipegang tidak menembus dinding |
+| Poles Fase A | **Di `main`** (PR #6): artefak/kurir muncul menempel lantai (tanpa benturan awal), artefak dipegang tidak menembus dinding |
+| Level (prompt 2) | **Di `main`** (PR #7): plate/foam/hazard dari config, Training Bay, Cushion Route, Precision Drop, tile berpola; perbaikan tombol hilang di layar >60 Hz |
 | Diuji | Ketiga level sampai ending, ditolak, pecah + freeze, R, Esc, event, tier resolusi (lewat simulasi input) |
-| Belum diuji | **Dimainkan manusia** dengan keyboard: sedang dicoba (Fase A langkah 1) |
-| Berikutnya | Prompt 2, 3, 5 jalan paralel; Art menunggu keputusan jalur |
+| Belum diuji | Durasi 45-90 detik per level dan level 1 oleh orang baru (butuh playtest manusia) |
+| Berikutnya | Prompt 3 (Low-spec + HUD), lalu prompt 5 (judul sudah diganti); Art menunggu keputusan jalur |
 | Sisa waktu | Sekitar 19,5 jam sampai Minggu 18.00 (target submit internal), termasuk tidur |
 
 ## 1. Celah yang ditemukan (harus diputuskan dulu)
@@ -97,13 +98,13 @@ Pemilik file setelah PR kontrak (satu file = satu pemilik):
 | Peran | File miliknya | Tugas |
 |---|---|---|
 | 1. Lead | `artifact.ts`, `receiver.ts`, `index.ts`, `types.ts`, `core/events.ts` | ~~Fisika, freeze saat pecah, alur level, event~~ (selesai, PR #4-#5). Sisa: **merge dan build** tiap sinkron, perbaikan bug, bantu playtest |
-| 2. Level | `level.ts`, `surfaces.ts`, `config.delivery.levels` | `=` plate, `~` foam, `^` hazard; Training Bay, Cushion Route, Precision Drop; hint per level; **uji setiap level bisa selesai dan tanpa softlock** |
+| 2. Level | `level.ts`, `surfaces.ts`, `config.delivery.levels` | `=` plate, `~` foam, `^` hazard; Training Bay, Cushion Route, Precision Drop; hint per level; **uji setiap level bisa selesai dan tanpa softlock** (selesai, PR #7) |
 | 3. Low-spec + HUD | `render.ts`, `corruption.ts`, `hud.ts`, `effects.ts` | Efek per state (noise, warna terbatas, channel offset, jitter kecil), label state, **"Level 1/3"**, **tujuan selalu terlihat di level 1**, retakan prosedural pada artefak, partikel serpihan dan shake dari `artifact:impact` |
 | 4. Art | Jalur A: konstanta bentuk/warna di `config.delivery.colors` + fungsi gambar di `render.ts` atas koordinasi dengan #3. Jalur B: `art/`, `art.ts` | Kurir, artefak 5 state, receiver (idle/scan/accept/reject), tile plate/foam/hazard, latar gudang |
 | 5. Audio + layar + rilis | `systems/audio.ts`, `screens.ts`, `sounds.ts`, `menu.ts`, `index.html` | SFX `crack accept reject shatter glitch`; judul "FRAGILE DELIVERY" + hook; poles intro/clear/fail/ending (versi dasar sudah ada); **hapus sisa Death Bank**; **halaman itch.io** |
 
 Titik sinkron (Lead merge, semua `git pull`, game dicek masih jalan):
-- [ ] Minggu 01.30: surfaces terisi (event + level array **sudah masuk**).
+- [x] Minggu 01.30: surfaces terisi (event + level array **sudah masuk**).
 - [ ] Minggu 09.00: 3 level kasar, efek low-spec, layar dasar.
 - [ ] Minggu 11.30: art + audio terpasang.
 - [ ] **Minggu 13.00: feature complete.** Setelah ini tidak ada fitur baru.
