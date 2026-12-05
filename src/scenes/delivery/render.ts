@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
@@ -7,7 +8,7 @@ import type { DeliveryView } from './types'
 /**
  * Pemilik: Low-spec + HUD (#3). Gambar dunia ke canvas offscreen yang ukurannya
  * mengikuti damage (low-spec), lalu perbesar tanpa smoothing. Fisika tidak tersentuh.
- * TODO #3: efek per state lewat corruption.ts, retakan artefak per state.
+ * Relik di punggung kurir digambar di dunia (ikut pecah resolusi), retakan per state.
  */
 export class WorldRenderer {
   private off = document.createElement('canvas')
@@ -34,15 +35,48 @@ export class WorldRenderer {
 function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
   g.fillStyle = config.palette.bg
   g.fillRect(0, 0, config.view.w, config.view.h)
-  drawLevel(g, v.level)
+  drawLevel(g, v.level, v.time)
   drawReceiver(g, v.receiver)
   drawCourier(g, v.courier, v.facing)
+  if (v.artifactState !== 'SHATTERED') drawRelic(g, v.courier, v.facing, v.relic.damage, v.time)
 }
 
-/** Kurir: kotak teal dengan "mata" ke arah hadap. */
+/** Kurir: kotak teal dengan "mata" ke arah hadap dan tali tas. */
 export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number): void {
   ctx.fillStyle = config.delivery.colors.courier
   ctx.fillRect(b.x, b.y, b.w, b.h)
   ctx.fillStyle = config.palette.bg
   ctx.fillRect(b.x + b.w / 2 + facing * 4 - 2, b.y + 5, 4, 4)
+  ctx.fillRect(b.x + 2, b.y + 11, b.w - 4, 2)
+}
+
+/**
+ * Relik di punggung kurir (sisi belakang arah hadap): kristal kaca bercahaya. Retakan
+ * bertambah per state (garis tebal 2px supaya tetap terlihat di 320x180).
+ */
+export function drawRelic(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): void {
+  const glass = config.delivery.colors.glass
+  const x = b.x + b.w / 2 - facing * (b.w / 2 + 5)
+  const y = b.y + 9 + Math.sin(t * 4) * 0.6
+  const r = 9
+  draw.glow(ctx, x, y, 22, glass, 0.35 + Math.min(0.4, dmg / 200))
+  ctx.beginPath()
+  ctx.moveTo(x, y - r)
+  ctx.lineTo(x + r * 0.75, y)
+  ctx.lineTo(x, y + r)
+  ctx.lineTo(x - r * 0.75, y)
+  ctx.closePath()
+  ctx.fillStyle = 'rgba(143, 211, 255, 0.55)'
+  ctx.fill()
+  ctx.lineWidth = 2
+  ctx.strokeStyle = glass
+  ctx.stroke()
+  const s = config.delivery.states
+  const cracks = dmg >= s.critical ? 3 : dmg >= s.cracked ? 2 : dmg >= s.chipped ? 1 : 0
+  ctx.strokeStyle = config.palette.bg
+  ctx.beginPath()
+  if (cracks >= 1) { ctx.moveTo(x - 2, y - r + 2); ctx.lineTo(x + 1, y - 1); ctx.lineTo(x - 1, y + 3) }
+  if (cracks >= 2) { ctx.moveTo(x + r * 0.6, y); ctx.lineTo(x + 1, y - 1) }
+  if (cracks >= 3) { ctx.moveTo(x - r * 0.6, y + 1); ctx.lineTo(x - 1, y + 3); ctx.lineTo(x + 1, y + r - 2) }
+  ctx.stroke()
 }

@@ -5,35 +5,121 @@ import type { DeliveryView } from './types'
 
 /**
  * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
- * TODO #3: label state (PRISTINE..CRITICAL), "LEVEL 1/3".
+ * Kiri atas: meter relik (zona 50-79, bagian terbuang beda warna), label state, kepingan + soket.
+ * Kanan atas: LEVEL n/3. Tengah atas: peringatan relik. Dekat soket: prompt E.
  */
 export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const p = config.palette
   const { texts, colors } = config.delivery
   const { w, h } = config.view
-  drawDamageMeter(ctx, v.relic.damage, 24, 48)
+  drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 24, 48)
+  ui.text(ctx, v.artifactState, 24 + 260 + 14, 55, { size: 13, weight: 'bold', color: stateColor(v.relic.damage) })
+  drawShards(ctx, v, 24, 92)
+
+  ui.text(ctx, `${texts.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w - 24, 30, { size: 14, weight: 'bold', color: p.fg, align: 'right' })
+  ui.text(ctx, v.levelName, w - 24, 50, { size: 12, color: p.dim, align: 'right' })
+  if (v.levelIndex === 0) ui.text(ctx, texts.goal, w / 2, 84, { size: 13, color: p.fg, align: 'center', alpha: 0.85 })
+
+  if (v.phase === 'play') {
+    drawSocketPrompt(ctx, v)
+    if (v.warning) ui.text(ctx, texts.noRelic, w / 2, 112, { size: 18, weight: 'bold', color: p.danger, align: 'center', shadow: p.danger })
+  }
 
   const r = v.receiver
-  if (r.scanT > 0) ui.text(ctx, texts.scanning, 24, 98, { size: 16, color: colors.glass })
+  if (r.scanT > 0) ui.text(ctx, texts.scanning, 24, 140, { size: 16, color: colors.glass })
   else if (v.phase === 'play' && r.result && r.resultT > 0) {
-    ui.text(ctx, resultText(r.result), 24, 98, { size: 16, weight: 'bold', color: resultColor(r.result) })
+    ui.text(ctx, resultText(r.result), 24, 140, { size: 16, weight: 'bold', color: resultColor(r.result) })
   }
   ui.text(ctx, texts.hint, w / 2, h - 14, { size: 12, color: p.dim, align: 'center' })
 }
 
-/** Angka damage + bar 0-100 dengan zona terima ditandai. (x,y) = kiri-atas bar. */
-export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, x: number, y: number): void {
+function stateColor(dmg: number): string {
+  const p = config.palette
+  const { accept } = config.delivery
+  return dmg < accept.min ? config.delivery.colors.glass : dmg <= accept.max ? p.accent : p.danger
+}
+
+/**
+ * Angka damage + bar 0-100: bagian kepingan (sengaja) lalu bagian terbuang (tidak sengaja,
+ * merah bergaris). Zona terima ditandai kotak. (x,y) = kiri-atas bar.
+ */
+export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
   const p = config.palette
   const { accept, texts, colors } = config.delivery
   const w = 260
   const h = 14
   ui.text(ctx, `${texts.damage} ${dmg}`, x, y - 18, { size: 18, weight: 'bold', color: p.fg })
-  const fill = dmg < accept.min ? colors.glass : dmg <= accept.max ? p.accent : p.danger
-  ui.bar(ctx, x, y, w, h, dmg / 100, { fill, radius: 2 })
+  if (wasted > 0) ui.text(ctx, `${texts.wasted} ${wasted}`, x + w, y - 18, { size: 12, color: colors.wasted, align: 'right' })
+  ui.bar(ctx, x, y, w, h, 0, { radius: 2 })
+  const planned = Math.max(0, dmg - wasted)
+  ctx.fillStyle = stateColor(dmg)
+  ctx.fillRect(x, y, (w * planned) / 100, h)
+  const wx = x + (w * planned) / 100
+  const ww = (w * Math.min(wasted, 100 - planned)) / 100
+  if (ww > 0) {
+    ctx.fillStyle = colors.wasted
+    ctx.fillRect(wx, y, ww, h)
+    ctx.fillStyle = 'rgba(5, 6, 10, 0.45)'
+    for (let sx = wx + 2; sx < wx + ww; sx += 6) ctx.fillRect(sx, y, 2, h)
+  }
   const zx = x + (w * accept.min) / 100
   const zw = (w * (accept.max + 1 - accept.min)) / 100
   ctx.strokeStyle = p.good
   ctx.lineWidth = 2
   ctx.strokeRect(zx, y - 3, zw, h + 6)
-  ui.text(ctx, `${accept.min}-${accept.max}`, zx + zw / 2, y + h + 16, { size: 11, color: p.good, align: 'center' })
+  ui.text(ctx, `${accept.min}-${accept.max}`, zx + zw / 2, y + h + 12, { size: 11, color: p.good, align: 'center' })
+}
+
+/** Kepingan di tas (berlian) + soket level (lingkaran kosong/terisi). */
+function drawShards(ctx: CanvasRenderingContext2D, v: DeliveryView, x: number, y: number): void {
+  const { texts, colors } = config.delivery
+  ui.text(ctx, texts.shards, x, y, { size: 12, weight: 'bold', color: config.palette.dim })
+  let cx = x + 62
+  for (let i = 0; i < Math.max(v.shards, 1); i++) {
+    shardIcon(ctx, cx, y, 7, i < v.shards ? colors.shard : 'rgba(255,255,255,0.15)')
+    cx += 18
+  }
+  cx += 14
+  ui.text(ctx, texts.sockets, cx, y, { size: 12, weight: 'bold', color: config.palette.dim })
+  cx += 70
+  for (const s of v.sockets) {
+    ctx.beginPath()
+    ctx.arc(cx, y, 6, 0, Math.PI * 2)
+    ctx.lineWidth = 2
+    ctx.strokeStyle = colors.socket
+    ctx.stroke()
+    if (s.filled) {
+      ctx.fillStyle = colors.shard
+      ctx.fill()
+    }
+    cx += 18
+  }
+}
+
+export function shardIcon(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string): void {
+  ctx.fillStyle = color
+  ctx.beginPath()
+  ctx.moveTo(x, y - r)
+  ctx.lineTo(x + r * 0.65, y)
+  ctx.lineTo(x, y + r)
+  ctx.lineTo(x - r * 0.65, y)
+  ctx.closePath()
+  ctx.fill()
+}
+
+/** Prompt di atas soket terdekat: "E" bila ada kepingan, atau cara mendapatkannya. */
+function drawSocketPrompt(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
+  const s = v.nearSocket
+  if (!s) return
+  const { texts, colors } = config.delivery
+  const has = v.shards > 0
+  const y = s.y - 40
+  if (has) {
+    ctx.fillStyle = colors.shard
+    ctx.fillRect(s.x - 11, y - 11, 22, 22)
+    ui.text(ctx, 'E', s.x, y + 1, { size: 15, weight: 'bold', color: config.palette.bg, align: 'center' })
+  }
+  ui.text(ctx, has ? texts.socketHint : texts.socketEmpty, s.x, y - 22, {
+    size: 12, color: has ? colors.shard : config.palette.fg, align: 'center',
+  })
 }

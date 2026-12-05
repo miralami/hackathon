@@ -382,6 +382,14 @@ export const config = {
       foamDark: '#2c6b5c',
       hazard: '#ff6b6b',
       hazardDark: '#5c1f2a',
+      /** Pivot: kepingan, soket, jembatan glitch, segel, bagian meter yang terbuang. */
+      shard: '#8fd3ff',
+      socket: '#c9a7ff',
+      socketDark: '#3a2a5c',
+      bridge: '#c9a7ff',
+      seal: '#c9a7ff',
+      sealDark: '#2a1f45',
+      wasted: '#ff6b6b',
     },
     texts: {
       damage: 'DAMAGE',
@@ -403,6 +411,10 @@ export const config = {
       noRelic: 'Not enough relic left. Press R.',
       socketHint: 'Press E to place a shard',
       socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
+      sockets: 'SOCKETS',
+      shardGain: '+1 SHARD',
+      wasted: 'WASTED',
+      goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).',
     },
   },
 
