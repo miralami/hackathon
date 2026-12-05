@@ -87,6 +87,14 @@ export function stepArtifact(a: Artifact, map: TileMap, dt: number): Impact | nu
   return { speed, add, x, y }
 }
 
+/**
+ * Titik pusat kotak setinggi h yang alasnya menempel di dasar tile spawn (bukan melayang di
+ * tengah tile), supaya level tidak dimulai dengan "benturan" kecil.
+ */
+export function restingSpawn(p: { x: number; y: number }, h: number): { x: number; y: number } {
+  return { x: p.x, y: p.y + config.delivery.tile / 2 - h / 2 - 0.01 }
+}
+
 /** Apakah kotak sudah keluar layar (jatuh ke lubang, dsb.). */
 export function outOfView(b: PlatformBody, margin = 40): boolean {
   const { w, h } = config.view
@@ -104,12 +112,17 @@ export function placeAt(b: PlatformBody, cx: number, cy: number): void {
   b.onGround = false
 }
 
-/** Posisi artefak saat dipegang: menempel di depan kurir. */
-export function holdAt(a: Artifact, courier: PlatformBody, facing: number): void {
+/**
+ * Posisi artefak saat dipegang: menempel di depan kurir. Bila menembus tembok/platform,
+ * geser mundur ke arah kurir (di dalam kotak kurir pasti kosong, jadi selalu ketemu).
+ */
+export function holdAt(a: Artifact, courier: PlatformBody, facing: number, map: TileMap): void {
   const c = centerOf(courier)
   const b = a.body
-  b.x = c.x + facing * (courier.w / 2 + b.w / 2 + 2) - b.w / 2
+  const home = c.x - b.w / 2
+  b.x = home + facing * (courier.w / 2 + b.w / 2 + 2)
   b.y = c.y - b.h / 2
+  while (rectSolid(map, b.x, b.y, b.w, b.h) && Math.abs(b.x - home) > 1) b.x -= facing
   b.vx = 0
   b.vy = 0
 }
