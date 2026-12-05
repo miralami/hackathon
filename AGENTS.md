@@ -92,7 +92,9 @@ src/
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
 
-Game yang dikumpulkan. Menu MULAI -> `DeliveryScene`. Rencana dan pemilik file: `RENCANA.md`,
+Game yang dikumpulkan. Menu MULAI -> `DeliveryScene`. **Pivot Minggu 00.00:** relik selalu di tas,
+kepingan dari batu altar `=`, soket `o` membuka jembatan `%` dan segel `|`, altar tetap 50-79
+(lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
 `PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
 
 - `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan

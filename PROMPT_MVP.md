@@ -1,5 +1,7 @@
 # Prompt MVP: Fragile Delivery
 
+> **Arsip.** MVP sudah selesai (PR #3). Desain terbaru: `RENCANA.md` bagian PIVOT dan `PROMPT_TEAM.md` Fase 2.
+
 MVP = **satu ruangan** yang bisa dimainkan dari awal sampai menang atau gagal. Tidak lebih.
 Satu orang menjalankan prompt ini di satu sesi Claude Code. Setelah MVP masuk ke `main`,
 tim lanjut dengan `PROMPT_TEAM.md`.
