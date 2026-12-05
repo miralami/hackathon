@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { drawAltarArt } from './art'
 import type { Rect } from '../../systems/collision'
 import { draw } from '../../systems/draw'
 import { centerOf } from '../../systems/platformer'
@@ -75,6 +76,7 @@ export function resultColor(result: ReceiverResult): string {
  * Bentuk tebal supaya terbaca di 320x180. Kurir berdiri di bawah ambang.
  */
 export function drawReceiver(ctx: CanvasRenderingContext2D, r: ReceiverState, t = 0): void {
+  if (drawAltarArt(ctx, r, t)) return
   const c = config.delivery.colors
   const z = r.zone
   const scan = r.scanT / config.delivery.scanTime

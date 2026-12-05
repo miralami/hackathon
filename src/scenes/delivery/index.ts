@@ -9,6 +9,7 @@ import { particles } from '../../systems/particles'
 import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
 import { MenuScene } from '../menu'
+import { bindArt } from './art'
 import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
@@ -56,7 +57,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   enter(): void {
     juice.reset()
     particles.clear()
-    this.unbind = [bindSounds(), bindEffects()]
+    this.unbind = [bindSounds(), bindEffects(), bindArt()]
     events.emit('level:start', { index: this.levelIndex, name: this.levelName })
   }
 

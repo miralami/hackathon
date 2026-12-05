@@ -1,6 +1,7 @@
 import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
+import { drawBackgroundArt, drawCourierArt, drawRelicArt } from './art'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
 import type { DeliveryView } from './types'
@@ -33,16 +34,19 @@ export class WorldRenderer {
 }
 
 function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
-  g.fillStyle = config.palette.bg
-  g.fillRect(0, 0, config.view.w, config.view.h)
+  if (!drawBackgroundArt(g)) {
+    g.fillStyle = config.palette.bg
+    g.fillRect(0, 0, config.view.w, config.view.h)
+  }
   drawLevel(g, v.level, v.time)
   drawReceiver(g, v.receiver, v.time)
-  drawCourier(g, v.courier, v.facing)
+  drawCourier(g, v.courier, v.facing, v.time)
   if (v.artifactState !== 'SHATTERED') drawRelic(g, v.courier, v.facing, v.relic.damage, v.time)
 }
 
 /** Kurir: kotak teal dengan "mata" ke arah hadap dan tali tas. */
-export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number): void {
+export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number, t = 0): void {
+  if (drawCourierArt(ctx, b, facing, t)) return
   ctx.fillStyle = config.delivery.colors.courier
   ctx.fillRect(b.x, b.y, b.w, b.h)
   ctx.fillStyle = config.palette.bg
@@ -56,6 +60,7 @@ export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, faci
  */
 export function drawRelic(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): void {
   const glass = config.delivery.colors.glass
+  if (drawRelicArt(ctx, b, facing, dmg, t)) return
   const x = b.x + b.w / 2 - facing * (b.w / 2 + 5)
   const y = b.y + 9 + Math.sin(t * 4) * 0.6
   const r = 9

@@ -2,6 +2,7 @@ import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { Rect } from '../../systems/collision'
 import { drawTiles, isSolid, parseLevel } from '../../systems/tilemap'
+import { drawTileArt, tilesReady } from './art'
 import { spacingIssues } from './spacing'
 import type { Point, TileMap } from '../../systems/tilemap'
 
@@ -52,11 +53,14 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, t
   const c = config.delivery.colors
   // Grid latar 1px: detail halus ini yang paling terlihat pecah saat resolusi turun.
   const { w, h } = config.view
-  ctx.fillStyle = c.backdrop
-  for (let x = 0; x < w; x += 30) ctx.fillRect(x, 0, 1, h)
-  for (let y = 0; y < h; y += 30) ctx.fillRect(0, y, w, 1)
   const map = level.map
+  if (!tilesReady()) {
+    ctx.fillStyle = c.backdrop
+    for (let x = 0; x < w; x += 30) ctx.fillRect(x, 0, 1, h)
+    for (let y = 0; y < h; y += 30) ctx.fillRect(0, y, w, 1)
+  }
   drawTiles(ctx, map, (g, ch, x, y, s) => {
+    if (drawTileArt(g, map, ch, x, y, s)) return
     const open = !isSolid(map, x / s, y / s - 1)
     if (ch === '=') drawPlate(g, x, y, s, open, time)
     else if (ch === '~') drawFoam(g, x, y, s, open)

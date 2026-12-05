@@ -104,6 +104,10 @@ kepingan dari batu altar `=`, soket `o` membuka jembatan `%` dan segel `|`, alta
   `artifact:impact|state|pickup`, `receiver:scan|result`, `level:start|clear|fail` (tipe di
   `core/events.ts`).
 - Angka, level, warna, dan teks (bahasa Inggris) di `config.delivery`.
+- **Sprite pixel-art** (pengecualian aturan "tanpa aset eksternal", keputusan tim): `art.ts` memuat PNG
+  dari `art/export/` (sumber `art/src/*.aseprite`, lihat `art/README.md`). `render.ts`, `level.ts`,
+  `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
+  Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - 5 level di `config.delivery.levels`: L1-3 tutorial tanpa kepingan/soket, L4-5 kepingan + soket.
   Di bawah setiap jembatan `%` wajib hazard `^`.
