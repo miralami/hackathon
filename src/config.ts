@@ -121,8 +121,8 @@ const PRECISION_DROP = [
 ] as const
 
 export const config = {
-  title: 'DEATH BANK',
-  subtitle: 'utangmu dibayar dengan kematian',
+  title: 'FRAGILE DELIVERY',
+  subtitle: 'Break it to make it through.',
 
   /** Resolusi logis. Canvas diskalakan ke jendela dengan letterbox. */
   view: { w: 960, h: 540 },

@@ -64,7 +64,7 @@ Siapkan kontrak supaya 5 orang bisa kerja paralel tanpa bentrok. Jangan tambah f
 Perilaku game tidak boleh berubah selain angka di poin 5. Uji ulang menang/ditolak/pecah/R.
 ```
 
-## 1. Lead: fisika + receiver + alur level
+## 1. Lead: fisika + receiver + alur level (SUDAH DIKERJAKAN, PR #5)
 File: `artifact.ts`, `receiver.ts`, `index.ts`, `types.ts`, `src/core/events.ts`
 ```
 Rapikan fisika artefak: damage dari kecepatan sepanjang normal tumbukan (juga dinding),
@@ -74,7 +74,7 @@ mewarisi sebagian vx kurir saat dilepas. Pecah di 100: freeze singkat lalu gagal
 lebih lemah saat membawa, pewarisan vx, batas vx.)
 ```
 
-## 2. Level
+## 2. Level (SUDAH DIKERJAKAN, PR #7)
 File: `level.ts`, `surfaces.ts`, `config.delivery.levels` (+ konstanta level di atas `config`)
 ```
 Isi surfaceAt: '=' impact plate (damage +bonus kecil), '~' foam (damage x0.5),
