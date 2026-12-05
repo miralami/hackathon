@@ -42,7 +42,10 @@ export interface EnemyDef {
   splitCount?: number
 }
 
-/** Level 1 Fragile Delivery (dipakai sementara untuk level 2-3). */
+/**
+ * Level 1 Training Bay: balok 2 tile + plate oranye di lantai kirinya.
+ * Jatuh dari balok: ke plate 25+5 = 30, ke lantai = 25. Dua jatuhan = 50-60.
+ */
 const TRAINING_BAY = [
   '################################',
   '#..............................#',
@@ -56,11 +59,64 @@ const TRAINING_BAY = [
   '#..............................#',
   '#..............................#',
   '#..............................#',
-  '#...........######.............#',
-  '#.......................RRRRR..#',
-  '#.....#####.............RRRRR..#',
-  '#.P.A.#####.............RRRRR..#',
+  '#..............................#',
+  '#......................RRRRR...#',
+  '#........#####.........RRRRR...#',
+  '#.P.A....#####.........RRRRR...#',
+  '######===#######################',
   '################################',
+] as const
+
+/**
+ * Level 2 Cushion Route: tiga undakan 3 tile (sambil membawa hanya bisa naik 2 tile, jadi artefak
+ * hanya bisa turun). Jatuh A->B foam = 20, B->C plate = 45, C->lantai foam = 20,
+ * anak tangga -> lantai baja = 20. Solusi: 20+45, 45+20, 20+20+20. Terlalu rakus: 20+45+20 = 85.
+ */
+const CUSHION_ROUTE = [
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#.P.A..........................#',
+  '########.......................#',
+  '########.......................#',
+  '########.......................#',
+  '########~~~####................#',
+  '###############................#',
+  '###############................#',
+  '###############===####......RRR#',
+  '######################......RRR#',
+  '######################...##.RRR#',
+  '######################~~~##====#',
+  '################################',
+] as const
+
+/**
+ * Level 3 Precision Drop: dinding ruang receiver 3 tile, jadi artefak tidak bisa dibawa masuk dari lantai.
+ * Masuk lewat overhang: jatuhkan (40+5 baja = 45) atau lompat turun sambil membawa.
+ * Retak awal: gundukan 15, anak tangga s1 25, tebing ke lantai 40, hazard 60 (sekali kuat).
+ * Solusi: 15+45, 25+45, hazard 60 lalu bawa turun dari overhang. Gagal di ruang: anak tangga (+20) atau bawa keluar.
+ */
+const PRECISION_DROP = [
+  '################################',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#..............................#',
+  '#...................########...#',
+  '#..............................#',
+  '#P.A.##...........##...........#',
+  '##########..............#..RRRR#',
+  '##########......##......#..RRRR#',
+  '##########......##......##.RRRR#',
+  '############^^^^#########======#',
   '################################',
 ] as const
 
@@ -241,14 +297,20 @@ export const config = {
     /** Karakter tile padat. '=' impact plate, '~' foam, '^' hazard (pengali di surfaces.ts). */
     solid: '#=~^',
     /**
-     * Level 32x18. '#' padat, P kurir, A artefak, R zona receiver.
-     * Level 2-3 masih salinan level 1: diganti oleh peran Level (#2).
+     * Level 32x18. '#' padat, P kurir, A artefak, R zona receiver,
+     * '=' impact plate, '~' foam, '^' hazard. Desain dan hitungan damage di atas `config`.
      */
     levels: [
-      { name: 'Training Bay', hint: 'The receiver only accepts a cracked artifact. Drop it from a ledge.', rows: TRAINING_BAY },
-      { name: 'Cushion Route', hint: 'Crack it early, then carry it gently.', rows: TRAINING_BAY },
-      { name: 'Precision Drop', hint: 'One strong drop, or two careful ones.', rows: TRAINING_BAY },
+      { name: 'Training Bay', hint: 'The receiver only accepts a cracked artifact. Drop it from the ledge.', rows: TRAINING_BAY },
+      { name: 'Cushion Route', hint: 'Foam halves a crack. Orange steel adds to it. Plan your drops.', rows: CUSHION_ROUTE },
+      { name: 'Precision Drop', hint: 'The receiver room has a steel floor. Count your cracks before the drop.', rows: PRECISION_DROP },
     ],
+    /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
+    surfaces: {
+      plate: { char: '=', mul: 1, bonus: 5 },
+      foam: { char: '~', mul: 0.5, bonus: 0 },
+      hazard: { char: '^', mul: 1.5, bonus: 0 },
+    },
     courier: { w: 18, h: 22 },
     /** Saat membawa artefak. Lompat 0.85 = tinggi maks sekitar 78 px (2.6 tile); tanpa bawa sekitar 108 px. */
     carry: { jumpMul: 0.85, inheritVx: 0.5 },
@@ -295,6 +357,12 @@ export const config = {
       floor: '#16204a',
       floorTop: '#5b6b8c',
       backdrop: '#111833',
+      plate: '#ff9f43',
+      plateDark: '#7a4a1c',
+      foam: '#7be0c3',
+      foamDark: '#2c6b5c',
+      hazard: '#ff6b6b',
+      hazardDark: '#5c1f2a',
     },
     texts: {
       damage: 'DAMAGE',

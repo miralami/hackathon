@@ -1,9 +1,11 @@
+import { config } from '../../config'
 import { charAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 
 /**
  * Pemilik: Level (#2). Efek permukaan pada damage benturan.
  * damage akhir = round(damage dasar * mul) + (damage dasar > 0 ? bonus : 0)
+ * Angka di config.delivery.surfaces: '=' plate (+5), '~' foam (x0.5), '^' hazard (x1.5).
  */
 export interface Surface {
   mul: number
@@ -12,15 +14,11 @@ export interface Surface {
 
 const NORMAL: Surface = { mul: 1, bonus: 0 }
 
-/**
- * Permukaan di titik dunia (x, y), biasanya tepat di bawah/samping artefak.
- * TODO #2: '=' impact plate (+bonus kecil), '~' foam (x0.5), '^' hazard (x1.5).
- */
+/** Permukaan di titik dunia (x, y), biasanya tepat di bawah/samping artefak. */
 export function surfaceAt(map: TileMap, x: number, y: number): Surface {
-  switch (charAt(map, x, y)) {
-    default:
-      return NORMAL
-  }
+  const ch = charAt(map, x, y)
+  for (const s of Object.values(config.delivery.surfaces)) if (s.char === ch) return s
+  return NORMAL
 }
 
 export function applySurface(base: number, s: Surface): number {

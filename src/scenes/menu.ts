@@ -46,6 +46,15 @@ export class MenuScene implements Scene {
     this.time += dt
     if (input.wasPressed('Enter', 'Space')) this.start()
     if (input.wasPressed('KeyP')) scenes.fadeTo(new PlatformScene())
+    if (!input.mousePressed) return
+    const { x, y } = input.pos
+    if (pointRect(x, y, this.platRect())) {
+      audio.sfx('ui')
+      scenes.fadeTo(new PlatformScene())
+    } else if (pointRect(x, y, this.muteRect())) {
+      audio.toggleMute()
+      audio.sfx('ui')
+    } else if (pointRect(x, y, this.playRect())) this.start()
   }
 
   render(ctx: CanvasRenderingContext2D): void {
@@ -90,11 +99,6 @@ export class MenuScene implements Scene {
     const plat = this.platRect()
     const hoverPlat = pointRect(input.pos.x, input.pos.y, plat)
     ui.button(ctx, plat.x, plat.y, plat.w, plat.h, config.texts.platformer, hoverPlat, { size: 13 })
-    if (hoverPlat && input.mousePressed) {
-      audio.sfx('ui')
-      scenes.fadeTo(new PlatformScene())
-      return
-    }
 
     ui.button(ctx, play.x, play.y, play.w, play.h, config.texts.play, hoverPlay)
     ui.button(
@@ -107,15 +111,6 @@ export class MenuScene implements Scene {
       hoverMute,
       { size: 13 },
     )
-
-    if (hoverMute && input.mousePressed) {
-      audio.toggleMute()
-      audio.sfx('ui')
-    }
-    if (hoverPlay && input.mousePressed) {
-      this.start()
-      return
-    }
 
     ui.text(ctx, config.bank.hint, w / 2, h - 26, {
       size: 12,

@@ -4,7 +4,8 @@ export type PointerMapper = (clientX: number, clientY: number) => Vec2
 
 /**
  * Input terpusat. Scene membaca state (isDown / wasPressed), tidak memasang
- * listener sendiri. `endFrame()` dipanggil sekali per frame oleh main.
+ * listener sendiri. `endFrame()` dipanggil main di akhir tiap step update, jadi wasPressed
+ * hanya berlaku di update (bukan di render).
  */
 export class Input {
   /** Posisi pointer dalam koordinat logis game. */
