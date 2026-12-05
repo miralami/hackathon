@@ -46,6 +46,8 @@ export class DeliveryScene implements Scene, DeliveryView {
   nearSocket: Socket | null = null
   private world = new WorldRenderer()
   private unbind: Array<() => void> = []
+  /** Jarak tempuh di tanah sejak langkah terakhir (px), untuk suara langkah. */
+  private stepDist = 0
 
   constructor(levelIndex = 0) {
     this.load(levelIndex)
@@ -132,11 +134,15 @@ export class DeliveryScene implements Scene, DeliveryView {
     const dir = moveX()
     if (dir) this.facing = Math.sign(dir)
     const prev = before(b)
-    stepPlatformer(b, this.level.map, {
+    const jumped = stepPlatformer(b, this.level.map, {
       x: dir,
       jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp') || launching(this.relic, b),
     }, DEFAULT_TUNING, dt)
+    const feet = { x: b.x + b.w / 2, y: b.y + b.h }
+    if (jumped) events.emit('courier:jump', feet)
+    this.stepDist = b.onGround ? this.stepDist + Math.abs(b.vx) * dt : 0
+    if (this.stepDist >= 34) { this.stepDist = 0; events.emit('courier:step', feet) }
 
     const hit = stepRelic(this.relic, b, this.level.map, prev, dt, this.sockets.length > 0)
     // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.

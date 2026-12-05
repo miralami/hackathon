@@ -8,14 +8,11 @@ import { levelCount } from './level'
  */
 export function bindSounds(): () => void {
   const offs = [
-    // Mendarat = batu halus. Retak: makin besar damage, makin rendah nadanya; terbuang = lebih rendah + 'hurt'.
+    // Mendarat tanpa retak = batu halus. Retak: makin besar damage, makin rendah nadanya;
+    // terbuang = lebih rendah + 'hurt'. (Retak dari mendarat juga harus berbunyi crack.)
     events.on('artifact:impact', ({ add, kind, wasted }) => {
-      if (kind === 'land') {
-        audio.sfx('land')
-        return
-      }
       if (add <= 0) {
-        audio.sfx('hit', 0.9)
+        audio.sfx(kind === 'land' ? 'land' : 'hit', kind === 'land' ? 1 : 0.9)
         return
       }
       audio.sfx('crack', (wasted ? 0.85 : 1.3) - add / 60)
@@ -23,6 +20,8 @@ export function bindSounds(): () => void {
     }),
     // Banting: nada naik tiap kepingan, terasa seperti mengumpulkan, bukan kehilangan.
     events.on('shard:gain', ({ shards }) => audio.sfx('shard', 1 + 0.12 * Math.max(0, shards - 1))),
+    events.on('courier:jump', () => audio.sfx('jump')),
+    events.on('courier:step', () => audio.sfx('step', 0.92 + Math.random() * 0.16)),
     events.on('shard:place', () => audio.sfx('socket')),
     events.on('seal:open', () => audio.sfx('seal')),
     events.on('relic:warning', () => audio.sfx('warning')),

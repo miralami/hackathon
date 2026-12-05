@@ -131,7 +131,8 @@ export const config = {
 
   /** Efek layar. Matikan yang berat bila FPS turun. */
   fx: {
-    bloom: true,
+    /** Mati: bloom membuat pixel-art fantasi pucat. */
+    bloom: false,
     bloomStrength: 0.8,
     vignette: 0.55,
     scanlines: 0.07,
@@ -172,6 +173,8 @@ export const config = {
     tutorial: 'TUTORIAL',
     /** Baris petunjuk di bawah menu judul. */
     menuHint: 'Click to focus  ·  Enter to play  ·  M to mute',
+    /** Kredit aset gambar (lihat art/CREDITS.md). */
+    credits: 'Art: Legacy Fantasy - High Forest by Anokolisa  ·  Pixel Art Assets by JedimeisterX / Pixel-Deck.com',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
     coins: 'KOIN',
     levelClear: 'LEVEL SELESAI',

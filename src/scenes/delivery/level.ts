@@ -2,7 +2,7 @@ import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { Rect } from '../../systems/collision'
 import { drawTiles, isSolid, parseLevel } from '../../systems/tilemap'
-import { drawTileArt, tilesReady } from './art'
+import { drawDecorArt, drawTileArt, tilesReady } from './art'
 import { spacingIssues } from './spacing'
 import type { Point, TileMap } from '../../systems/tilemap'
 
@@ -60,7 +60,7 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, t
     for (let y = 0; y < h; y += 30) ctx.fillRect(0, y, w, 1)
   }
   drawTiles(ctx, map, (g, ch, x, y, s) => {
-    if (drawTileArt(g, map, ch, x, y, s)) return
+    if (drawTileArt(g, map, ch, x, y, s, time)) return
     const open = !isSolid(map, x / s, y / s - 1)
     if (ch === '=') drawPlate(g, x, y, s, open, time)
     else if (ch === '~') drawFoam(g, x, y, s, open)
@@ -75,6 +75,7 @@ export function drawLevel(ctx: CanvasRenderingContext2D, level: DeliveryLevel, t
       }
     }
   })
+  drawDecorArt(ctx, map, level.receiver)
 }
 
 /** Batu altar: oranye, rune berlian di tengah, cahaya berdenyut pelan di permukaan terbuka. */

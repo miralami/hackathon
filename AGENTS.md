@@ -76,6 +76,7 @@ src/
 | `systems/resources` | `define(name, value, max, countdown)`, `get/set/add/spend/tick`; habis -> event `resource:empty` |
 | `systems/recorder` | `start/capture/sampleAt(t)` untuk ghost time-loop |
 | `systems/link` | `solveLink(a,b,rest,strength)`, `applySpring(a,b,rest,k,damp,dt)`, `drawLink` |
+| `systems/fantasy` | UI fantasi (kayu + emas + daun): `frame(ctx,x,y,w,h,alpha?,gem?)` panel kayu, `scroll` gulungan perkamen (teks `UI.scrollInk`), `button` batu berlumut, `vine`, `goldText`, `bannerText`, `divider`, `veil`, warna `UI` (font serif + outline juga default di `ui.text`). Hiasan layar judul: `systems/fantasyDeco` (`screenBorder`, `hangingVine`) |
 | `scenes/upgrade` | `scenes.push(new UpgradeScene(choices, onPick, title?))` (overlay kartu generik) |
 
 ## Kontrak inti
@@ -111,7 +112,8 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   `core/events.ts`).
 - Angka, level, warna, dan teks (bahasa Inggris) di `config.delivery`.
 - **Sprite pixel-art** (pengecualian aturan "tanpa aset eksternal", keputusan tim): `art.ts` memuat PNG
-  dari `art/export/` (sumber `art/src/*.aseprite`, lihat `art/README.md`). `render.ts`, `level.ts`,
+  dari `art/export/`, hasil olahan paket online (High Forest oleh Anokolisa + Magic Items oleh
+  JedimeisterX), kecuali kurir bertudung `courier.png` (sprite lama tim). Kredit wajib dijaga: `art/CREDITS.md` dan baris kredit di layar judul. `render.ts`, `level.ts`,
   `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.

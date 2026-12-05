@@ -1,7 +1,7 @@
 import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
-import { drawBackgroundArt, drawCourierArt, drawRelicArt } from './art'
+import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt } from './art'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
 import type { DeliveryView } from './types'
@@ -42,6 +42,7 @@ function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
   drawReceiver(g, v.receiver, v.time)
   drawCourier(g, v.courier, v.facing, v.time)
   if (v.artifactState !== 'SHATTERED') drawRelic(g, v.courier, v.facing, v.relic.damage, v.time)
+  drawGrassFront(g, v.level.map)
 }
 
 /** Kurir: kotak teal dengan "mata" ke arah hadap dan tali tas. */

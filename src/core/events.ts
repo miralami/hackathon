@@ -27,6 +27,9 @@ export interface GameEvents {
   'shard:place': { socket: number; x: number; y: number }
   'seal:open': { socket: number }
   'relic:warning': { reason: string }
+  /** Gerak kurir (hanya untuk suara/efek). */
+  'courier:jump': { x: number; y: number }
+  'courier:step': { x: number; y: number }
 }
 
 type Handler<T> = (payload: T) => void

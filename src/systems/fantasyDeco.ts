@@ -1,0 +1,59 @@
+import { diamond, h01, leafAt, R, UI, vine } from './fantasy'
+
+/** Hiasan layar judul (bingkai layar penuh + sulur menjuntai), dipisah dari fantasy.ts. */
+
+/** Sulur yang menjuntai vertikal dari (x, y0) sepanjang len, daun ke kiri-kanan. */
+export function hangingVine(ctx: CanvasRenderingContext2D, x: number, y0: number, len: number, seed = 0, t = 0, k = 2): void {
+  ctx.save()
+  for (let y = y0; y < y0 + len; y += 2) {
+    const sway = Math.sin(y * 0.05 + seed + t * 0.8) * (y - y0) * 0.04
+    ctx.fillStyle = UI.leafDark
+    ctx.fillRect(R(x + sway), R(y), 2 * k - 1, 2)
+  }
+  for (let y = y0 + 8; y < y0 + len - 4; y += 12 + R(h01(seed, y) * 10)) {
+    const sway = Math.sin(y * 0.05 + seed + t * 0.8) * (y - y0) * 0.04
+    const dir = h01(y, seed) > 0.5 ? 1 : -1
+    leafAt(ctx, x + sway + (dir > 0 ? 2 * k : 0), y, dir, 0, k)
+  }
+  ctx.restore()
+}
+
+/** Bingkai layar penuh (layar judul): kayu tepi, garis emas, siku besar, sulur di atas dan bawah. */
+export function screenBorder(ctx: CanvasRenderingContext2D, w: number, h: number, t = 0): void {
+  const b = 12
+  ctx.save()
+  ctx.fillStyle = UI.ink
+  ctx.fillRect(0, 0, w, b + 2); ctx.fillRect(0, h - b - 2, w, b + 2); ctx.fillRect(0, 0, b + 2, h); ctx.fillRect(w - b - 2, 0, b + 2, h)
+  ctx.fillStyle = UI.panelHi
+  ctx.fillRect(0, 0, w, b); ctx.fillRect(0, h - b, w, b); ctx.fillRect(0, 0, b, h); ctx.fillRect(w - b, 0, b, h)
+  ctx.fillStyle = UI.gold
+  ctx.fillRect(b, b, w - 2 * b, 2); ctx.fillRect(b, h - b - 2, w - 2 * b, 2); ctx.fillRect(b, b, 2, h - 2 * b); ctx.fillRect(w - b - 2, b, 2, h - 2 * b)
+  ctx.restore()
+  vine(ctx, 40, w * 0.4, b + 2, 1, t, 2)
+  vine(ctx, w * 0.6, w - 40, b + 2, 4, t, 2)
+  vine(ctx, 40, w * 0.33, h - b - 2, 7, t, 2)
+  vine(ctx, w * 0.67, w - 40, h - b - 2, 9, t, 2)
+  hangingVine(ctx, b + 6, b + 40, 150, 3, t)
+  hangingVine(ctx, w - b - 10, b + 40, 190, 5, t)
+  hangingVine(ctx, b + 30, b + 30, 70, 8, t)
+  hangingVine(ctx, w - b - 36, b + 30, 90, 2, t)
+  for (const [cx, cy, sx, sy] of [[b, b, 1, 1], [w - b, b, -1, 1], [b, h - b, 1, -1], [w - b, h - b, -1, -1]] as const) {
+    ctx.save()
+    ctx.fillStyle = UI.ink
+    ctx.fillRect(Math.min(cx - sx * 4, cx + sx * 40), Math.min(cy - sy * 4, cy + sy * 4), 44, 8)
+    ctx.fillRect(Math.min(cx - sx * 4, cx + sx * 4), Math.min(cy - sy * 4, cy + sy * 40), 8, 44)
+    ctx.fillStyle = UI.gold
+    ctx.fillRect(Math.min(cx - sx * 2, cx + sx * 38), Math.min(cy - sy * 2, cy + sy * 2), 40, 4)
+    ctx.fillRect(Math.min(cx - sx * 2, cx + sx * 2), Math.min(cy - sy * 2, cy + sy * 38), 4, 40)
+    ctx.restore()
+    leafAt(ctx, cx + sx * 44, cy, sx, 0, 2)
+    leafAt(ctx, cx, cy + sy * 44, 0, sy, 2)
+    leafAt(ctx, cx + sx * 20, cy + sy * 8, 0, sy, 2)
+    ctx.fillStyle = UI.ink
+    diamond(ctx, cx + sx * 6, cy + sy * 6, 9)
+    ctx.fillStyle = UI.gold
+    diamond(ctx, cx + sx * 6, cy + sy * 6, 7)
+    ctx.fillStyle = UI.gem
+    diamond(ctx, cx + sx * 6, cy + sy * 6, 3.5)
+  }
+}

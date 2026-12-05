@@ -1,9 +1,10 @@
 import { config } from '../config'
 
-const FONT_STACK = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"
+/** Font sistem bergaya fantasi (serif klasik); tanpa file font eksternal. */
+export const FONT_STACK = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif"
 
 const fontOf = (size: number, weight: 'normal' | 'bold'): string =>
-  `${weight === 'bold' ? '600' : '400'} ${size}px ${FONT_STACK}`
+  `${weight === 'bold' ? '700' : '400'} ${size}px ${FONT_STACK}`
 
 function roundedPath(
   ctx: CanvasRenderingContext2D,
@@ -35,6 +36,8 @@ export interface TextOpts {
   weight?: 'normal' | 'bold'
   alpha?: number
   shadow?: string | false
+  /** Garis tepi gelap supaya terbaca di atas pixel-art (default: tinta ungu gelap; false = tanpa). */
+  outline?: string | false
 }
 
 export function text(
@@ -51,6 +54,12 @@ export function text(
   ctx.textAlign = opts.align ?? 'left'
   ctx.textBaseline = opts.baseline ?? 'middle'
   ctx.globalAlpha = Math.max(0, Math.min(1, opts.alpha ?? 1))
+  if (opts.outline !== false) {
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = Math.max(2.5, size * 0.16)
+    ctx.strokeStyle = opts.outline ?? '#1b1028'
+    ctx.strokeText(str, x, y)
+  }
   if (opts.shadow) {
     ctx.shadowColor = opts.shadow
     ctx.shadowBlur = 8

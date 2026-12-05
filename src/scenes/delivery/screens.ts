@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { bannerText, divider, frame, goldText, UI, veil } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
 import type { DeliveryView } from './types'
 
@@ -13,9 +14,9 @@ export function drawScreen(ctx: CanvasRenderingContext2D, v: DeliveryView): void
     case 'clear':
       return drawClear(ctx, v)
     case 'fail':
-      return drawBanner(ctx, v, config.delivery.texts.fail, config.palette.danger, config.delivery.texts.retry, v.failReason)
+      return drawBanner(ctx, v, config.delivery.texts.fail, UI.danger, config.delivery.texts.retry, v.failReason)
     case 'ending':
-      return drawBanner(ctx, v, config.delivery.texts.ending, config.palette.good, config.delivery.texts.toMenu, config.delivery.texts.endingLine)
+      return drawBanner(ctx, v, config.delivery.texts.ending, UI.gold, config.delivery.texts.toMenu, config.delivery.texts.endingLine)
     default:
       return
   }
@@ -26,20 +27,23 @@ function nextHint(v: DeliveryView): string {
 }
 
 function dim(ctx: CanvasRenderingContext2D, alpha: number): void {
-  const { w, h } = config.view
-  ctx.fillStyle = `rgba(5, 6, 10, ${alpha})`
-  ctx.fillRect(0, 0, w, h)
+  veil(ctx, config.view.w, config.view.h, alpha)
 }
 
 function drawIntro(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const { w, h } = config.view
-  const p = config.palette
   const t = config.delivery.texts
-  dim(ctx, 0.5)
-  ui.text(ctx, `${t.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w / 2, h / 2 - 60, { size: 16, color: p.dim, align: 'center' })
-  ui.text(ctx, v.levelName.toUpperCase(), w / 2, h / 2 - 20, { size: 44, weight: 'bold', color: p.accent, align: 'center', shadow: p.accent })
-  ui.text(ctx, v.levelHint, w / 2, h / 2 + 24, { size: 16, color: p.fg, align: 'center' })
-  ui.text(ctx, t.skip, w / 2, h / 2 + 60, { size: 12, color: p.dim, align: 'center' })
+  const a = Math.min(1, v.phaseT * 4)
+  dim(ctx, 0.5 * a)
+  ctx.save()
+  ctx.globalAlpha = a
+  frame(ctx, w / 2 - 330, h / 2 - 92, 660, 176, 0.92)
+  ui.text(ctx, `${t.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w / 2, h / 2 - 64, { size: 15, color: UI.muted, align: 'center' })
+  goldText(ctx, v.levelName.toUpperCase(), w / 2, h / 2 - 26, 44)
+  divider(ctx, w / 2, h / 2 + 6, 300)
+  ui.text(ctx, v.levelHint, w / 2, h / 2 + 32, { size: 16, color: UI.parchment, align: 'center' })
+  ui.text(ctx, t.skip, w / 2, h / 2 + 62, { size: 12, color: UI.muted, align: 'center' })
+  ctx.restore()
 }
 
 /**
@@ -48,27 +52,33 @@ function drawIntro(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
  */
 function drawClear(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const { w, h } = config.view
-  const p = config.palette
   const t = config.delivery.texts
   const alpha = Math.min(1, v.phaseT * 3)
-  dim(ctx, 0.55 * alpha)
-  ui.text(ctx, t.clear, w / 2, h / 2 - 60, { size: 52, weight: 'bold', color: p.accent, align: 'center', shadow: p.accent, alpha })
-  const margin = config.delivery.accept.max - v.relic.damage
   const shardLevel = v.sockets.length > 0
+  dim(ctx, 0.55 * alpha)
+  ctx.save()
+  ctx.globalAlpha = alpha
+  const ph = shardLevel ? 250 : 180
+  frame(ctx, w / 2 - 320, h / 2 - ph / 2, 640, ph, 0.94, UI.good)
+  const top = h / 2 - ph / 2
+  goldText(ctx, t.clear, w / 2, top + 46, 46)
+  divider(ctx, w / 2, top + 82, 340)
+  const margin = config.delivery.accept.max - v.relic.damage
   const stats = shardLevel
     ? `${t.statShards} ${v.sockets.filter((s) => s.filled).length}   ·   ${t.statWasted} ${v.wasted}   ·   ${t.statMargin} ${margin}`
     : `${t.statCracks} ${v.relic.damage}   ·   ${t.statMargin} ${margin}`
-  ui.text(ctx, stats, w / 2, h / 2 - 14, { size: 16, color: p.fg, align: 'center', alpha })
-  let y = h / 2 + 20
+  ui.text(ctx, stats, w / 2, top + 108, { size: 16, color: UI.parchment, align: 'center' })
+  let y = top + 140
   if (shardLevel) {
     const rank = t.ranks.find((r) => v.wasted <= r.maxWasted) ?? t.ranks[t.ranks.length - 1]!
     const a2 = Math.min(1, Math.max(0, v.phaseT * 3 - 1.2))
-    const col = v.wasted === 0 ? p.good : v.wasted <= 10 ? p.accent : p.dim
-    ui.text(ctx, rank.name, w / 2, y + 6, { size: 28, weight: 'bold', color: col, align: 'center', shadow: col, alpha: a2 })
-    ui.text(ctx, rank.line, w / 2, y + 36, { size: 14, color: p.fg, align: 'center', alpha: a2 })
-    y += 56
+    if (v.wasted === 0) goldText(ctx, rank.name, w / 2, y + 6, 30, true, a2)
+    else bannerText(ctx, rank.name, w / 2, y + 6, 28, v.wasted <= 10 ? UI.gem : UI.muted, a2)
+    ui.text(ctx, rank.line, w / 2, y + 38, { size: 14, color: UI.parchment, align: 'center', alpha: a2 })
+    y += 62
   }
-  ui.text(ctx, nextHint(v), w / 2, y + 20, { size: 16, color: p.dim, align: 'center', alpha })
+  ui.text(ctx, nextHint(v), w / 2, y + 12, { size: 14, color: UI.muted, align: 'center' })
+  ctx.restore()
 }
 
 function drawBanner(
@@ -81,8 +91,16 @@ function drawBanner(
 ): void {
   const { w, h } = config.view
   const alpha = Math.min(1, v.phaseT * 3)
-  dim(ctx, 0.55 * alpha)
-  ui.text(ctx, title, w / 2, h / 2 - 10, { size: 52, weight: 'bold', color, align: 'center', shadow: color, alpha })
-  if (reason) ui.text(ctx, reason, w / 2, h / 2 + 30, { size: 16, color: config.palette.fg, align: 'center', alpha })
-  ui.text(ctx, hint, w / 2, h / 2 + (reason ? 60 : 40), { size: 16, color: config.palette.dim, align: 'center', alpha })
+  dim(ctx, 0.6 * alpha)
+  ctx.save()
+  ctx.globalAlpha = alpha
+  const ph = reason ? 190 : 150
+  const top = h / 2 - ph / 2
+  frame(ctx, w / 2 - 340, top, 680, ph, 0.94, color)
+  if (color === UI.gold) goldText(ctx, title, w / 2, top + 48, 48)
+  else bannerText(ctx, title, w / 2, top + 48, 48, color)
+  divider(ctx, w / 2, top + 86, 300)
+  if (reason) ui.text(ctx, reason, w / 2, top + 116, { size: 16, color: UI.parchment, align: 'center' })
+  ui.text(ctx, hint, w / 2, top + (reason ? 156 : 118), { size: 14, color: UI.muted, align: 'center' })
+  ctx.restore()
 }

@@ -1,42 +1,31 @@
-# Aset pixel-art Fragile Delivery
+# Aset gambar Fragile Delivery
 
-Gaya: hutan fantasi saat senja (langit ungu-pink berbulan dan berbintang, pulau melayang, kastil,
-jamur bercahaya, kristal), pixel-art outline gelap terinspirasi Sunny Land. Semua dibuat ulang dari nol (bukan salinan sprite Sunny Land).
+Sprite dunia, relik, altar, dan latar berasal dari paket aset online; kredit dan lisensi lengkap di
+[CREDITS.md](CREDITS.md). Kurir (`courier.png`) adalah sprite lama buatan tim (dibantu AI), bukan dari paket.
 
-**Catatan aturan:** aset ini digambar oleh AI (Claude) lewat script Lua Aseprite. Panitia melarang aset
-visual AI untuk build final (lihat `RENCANA.md` bagian 1 nomor 2). Tim memutuskan menanggung risikonya.
+## Membangun ulang
 
-## Regenerasi
+Paket asli tidak disimpan di repo. Unduh keduanya dari tautan di CREDITS.md, ekstrak, lalu:
 
 ```
-G:\aseprite\build\bin\aseprite.exe -b --script-param root=. --script art/tools/build_art.lua
-G:\aseprite\build\bin\aseprite.exe -b --script-param root=. --script art/tools/preview.lua
+python art/tools/build_online_art.py --hf "<folder Legacy-Fantasy - High Forest 2.3>" --items "<folder 32 Animated Fantasy Magic Items ...>"
 ```
 
-`build_art.lua` menimpa `art/src/*.aseprite` dan `art/export/*`. Bila sudah mengedit manual di Aseprite,
-ekspor ulang dari Aseprite (File > Export Sprite Sheet), jangan jalankan script lagi.
+Butuh Pillow. Hasil ditulis ke `art/export/` dan dimuat oleh `src/scenes/delivery/art.ts`.
 
-## Skala
+## Isi art/export
 
-1 px art = **2 px game** (gambar dengan `imageSmoothingEnabled = false`). Tile art 15 = tile game 30.
+Dunia mengikuti contoh peta High Forest: 1 px paket = 2 px game (1 tile paket 16 px = 1 tile game 30 px),
+warna asli paket. Item Magic Items (relik, soket, prasasti altar) dan altar memakai 1:1.
 
-| File | Ukuran frame (art px) | Isi / tag |
+| File | Frame | Isi |
 |---|---|---|
-| `courier.png` | 16x16, 15 frame horizontal | `idle` 1-4, `run` 5-10, `jump` 11, `fall` 12, `land` 13, `hurt` 14-15. Hadap kanan (flip untuk kiri). Kaki di baris 15 |
-| `relic.png` | 13x13, 6 frame | `pristine` 1-2 (kilau), `chipped` 3, `cracked` 4, `critical` 5, `shattered` 6 |
-| `shard_icon.png` | 7x9, 2 frame | `full`, `empty` (HUD) |
-| `altar.png` | 64x56, 10 frame | `idle` 1-2 (ungu), `scan` 3-6 (biru, sorot turun), `accept` 7-8 (hijau), `reject` 9-10 (merah). Alas = dasar zona R, tengah = tengah zona |
-| `tiles.png` | 15x15, 18 tile | lihat urutan di bawah |
-| `bg_sky.png`, `bg_far.png`, `bg_mid.png` | 480x270 | layer parallax (langit+awan, gunung+reruntuhan, pohon); `bg_flat.png` gabungannya |
-
-Durasi frame dan tag ada di `*.json` (format JSON array Aseprite).
-
-### Urutan tile (indeks x 15)
-
-0 `grass_top` · 1 `grass_left` · 2 `grass_right` · 3 `grass_single` · 4 `dirt` · 5 `dirt_left` ·
-6 `dirt_right` · 7 `dirt_bottom` · 8 `dirt_alt` · 9 `altar_stone` (`=`) · 10 `foam` (`~`) · 11 `hazard` (`^`) ·
-12 `socket_empty` (`o`) · 13 `socket_filled` (`O`) · 14 `bridge_closed` (`%`) · 15 `bridge_open` (`&`) ·
-16 `seal_closed` (`|`) · 17 `seal_open` (`:`)
-
-Autotile `#` (lihat `tileFor` di `tools/preview.lua`): udara di atas -> grass (left/right/single menurut
-tetangga samping), udara di samping -> dirt_left/right, udara di bawah -> dirt_bottom, sisanya dirt/dirt_alt.
+| `tiles.png` | 18 x 30x30 | 0 grass_top, 1 grass_left, 2 grass_right, 3 grass_single, 4 dirt, 5 dirt_left, 6 dirt_right, 7 dirt_bottom, 8 dirt_alt, 9 altar_stone `=`, 10 foam `~`, 11 hazard `^`, 12 socket_empty `o`, 13 socket_filled `O` (cadangan; soket kini `socket.png`), 14 bridge_closed `%`, 15 bridge_open `&`, 16 seal_closed `|` (bata berlumut + rune), 17 seal_open `:`, 18 seal_plain (bata tanpa rune, baris ganjil) |
+| `courier.png` | 15 x 16x16 (digambar 2x) | idle 0-3, run 4-9, jump 10, fall 11, land 12, hurt 13-14; hadap kanan. Tidak dibangun ulang oleh skrip |
+| `decor.png` | 11 x 64x64 | 0 lavender, 1 bunga biru tinggi, 2 bunga biru pendek, 3 ekor kucing, 4 rumpun ekor kucing, 5 pakis, 6 rumput, 7-8 jamur kecil, 9-10 batu lumut. Ditempatkan otomatis oleh `drawDecorArt` di tanah datar, menjauh dari objek gameplay |
+| `socket.png` | 10 x 48x48 | ancient idol (Magic Items): 0 kosong (bola dan mata redup), 1-9 terisi (animasi asli); rata bawah tile soket |
+| `grass_front.png` | 4 x 30x14 | ujung rumput tile 0-3, digambar setelah kurir 7 px di atas permukaan (kaki tertutup rumput; collider tetap di tepi tile, sejajar jembatan) |
+| `relic.png` | 6 x 24x24 | pristine 0-1, chipped 2, cracked 3, critical 4, shattered 5 |
+| `relic_big.png` | 48x48 | relik untuk layar judul |
+| `altar.png` | 4 x 132x104 | idle, scan, accept, reject; alas = dasar zona R |
+| `bg_flat.png` | 480x270 | langit + pinus berlapis + pinus besar + batang pohon raksasa + semak, digambar 2x ke 960x540 |
