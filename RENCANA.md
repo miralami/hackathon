@@ -79,6 +79,132 @@ di angka target, dan efek low-spec hanya kosmetik (risiko yang sudah dicatat GDD
 - [ ] Judul tetap "Fragile Delivery"? Usulan hook: "To save the relic, you must break it."
 - [ ] Angka `shardCost` (usulan 20) dan kecepatan minimum banting (usulan sama dengan ambang +25).
 
+## PIVOT 2 (Minggu): retak = kemampuan, kerusakan sia-sia = konsekuensi
+
+Temuan setelah playtest L4: konsep mulai terasa (banting di batu altar membuka segel), tetapi
+**merusak relik belum berdampak pada permainan**. Retak 60 terasa sama dengan retak 0 saat bergerak,
+level berikutnya mulai dari nol lagi, dan tidak ada musuh. Platforming juga baru jalan + lompat.
+Pivot 2 menambah tiga lapis, tanpa mengubah aturan altar 50-79.
+
+### Satu kalimat
+
+**"Retak memberimu kekuatan. Retak yang tidak perlu menagihnya kembali."**
+
+### 1. Kemampuan dari retak (per level, tidak pernah hilang di level yang sama)
+
+Damage hanya naik di dalam satu level, jadi kemampuan hanya terbuka, tidak pernah hilang (tanpa softlock).
+
+| Damage | Kemampuan | Kontrol | Dipakai untuk |
+|---|---|---|---|
+| 20+ | Double jump | SPACE di udara | Celah yang tidak terjangkau satu lompatan (> 2,6 tile) |
+| 40+ | Dash | SHIFT | Celah lebar, menerobos musuh (membunuhnya), menghindari pulse |
+| 60+ | Wall cling + wall jump | tahan ke arah dinding | Poros vertikal |
+
+- Ambang 20/40/60 sama dengan 1/2/3 kepingan (shardCost 20), jadi kemampuan datang berurutan lewat banting.
+- Meter damage di HUD diberi tanda di 20, 40, 60 dengan ikon kemampuan, dan kemampuan yang aktif menyala.
+- **Aturan desain:** setiap level punya `par` (damage wajib: soket x shardCost + kebutuhan gerbang).
+  Gerbang kemampuan (celah, poros) ditaruh **setelah** banting yang membuka kemampuannya. Level L4 ke atas
+  **tidak bisa** diselesaikan tanpa merusak relik.
+
+### 2. Konsekuensi untuk pemain yang terlalu enteng (tiga lapis)
+
+| Lapis | Kapan | Efek |
+|---|---|---|
+| Echo (di level) | Setiap damage sia-sia melewati kelipatan 10 di atas `par` | Satu **Drifter** muncul dari tepi dan memburu kurir (maks 3, hilang saat R) |
+| Scar (antar level) | Saat level selesai | `scar = floor(0,5 x (damage akhir - par))`, **dibawa sebagai damage awal level berikutnya**. Dibatasi agar level tetap bisa diselesaikan: `scar <= 79 - par - 10` |
+| Ending | Setelah level terakhir | Total `waste` (jumlah semua damage di atas `par`) menentukan akhir |
+
+- Pemain hemat: scar 0, margin level penuh (sekitar 19-25), tanpa Drifter.
+- Pemain rakus (memecah lebih banyak untuk membuka kemampuan lebih awal): kemampuan datang cepat, tetapi
+  margin level berikutnya menyusut sampai 10, Drifter berdatangan, dan ending buruk.
+- Ending: **Mended** (waste <= 15), **Scarred** (<= 60), **Dust** (> 60: relik jadi debu di altar).
+  Layar ending menampilkan jumlah banting, damage terbuang, dan total scar.
+- Ambang ending adalah angka awal, disetel saat playtest.
+
+### 3. Sistem musuh (kecil, tapi bermakna)
+
+| Musuh | Perilaku | Cara menghadapi |
+|---|---|---|
+| Patroller (`e`) | Jalan bolak-balik di platform, berbalik di tepi | Lompati, atau dash menembusnya (40+) |
+| Drifter (spawn Echo, atau `f` di level) | Melayang bergelombang, perlahan mengejar | Dash menembus, atau masuk celah sempit |
+| Sentinel (`s`, opsional) | Diam, menembak pulse lambat tiap 2 detik | Hitung waktu, double jump di atas pulse |
+
+- Sentuhan musuh: **+6 damage terbuang** (wasted), terlempar, kebal 1 detik. Musuh tidak bisa diinjak
+  (injakan = mendarat keras = damage tambahan). Dash membunuh (Patroller/Drifter), Sentinel tidak.
+- Musuh tidak boleh membuat level tidak bisa diselesaikan: musuh sentuhan pertama saja sudah boleh
+  menghabiskan margin, jadi level yang berisi musuh wajib memberi margin >= 25.
+
+### 4. Platforming yang lebih kaya
+
+Dasar (sudah ada): coyote, jump buffer, lompat variabel. Yang ditambah:
+
+| Tile baru | Karakter | Perilaku |
+|---|---|---|
+| Platform satu arah | `-` | Bisa dilompati dari bawah, padat dari atas |
+| Platform rapuh | `c` | Retak 0,5 detik setelah diinjak, jatuh, kembali 3 detik kemudian |
+| Pegas | `u` | Melontarkan kurir ke atas; mendarat dari ketinggian tetap kena damage (jebakan lose-to-win) |
+| Platform bergerak | `m` | Bergerak horizontal/vertikal, jalur dari konfigurasi (dibawa kurir) |
+
+Karakter tile sekarang terpakai: `# . ^ = ~ o O % & | : P R`. Karakter baru tidak boleh bentrok.
+`spacing.ts` ikut mengenali tile baru. Wajib: satu level baru tidak boleh memakai lebih dari tiga mekanik sekaligus.
+
+### 5. Struktur level baru (maksimum 8, potong dari belakang)
+
+| Level | Isi | Gerbang | par |
+|---|---|---|---|
+| 1-3 | Tutorial (tetap): batu, foam, hazard | Tanpa kepingan | 50-79 lewat jatuhan |
+| 4 Altar Stone | Banting pertama membuka double jump; celah 4 tile menuju soket 2 | Double jump | 60 |
+| 5 Thin Margin | Pilar di atas `^`, platform satu arah, pegas | Double jump | 60 |
+| 6 Echo Hall | Patroller + Drifter, platform rapuh | Dash | 60 |
+| 7 Shaft | Poros vertikal, pegas, platform bergerak | Wall cling | 60 |
+| 8 Last Altar | Gabungan, ending dihitung di sini | Semua | 60 |
+
+Setiap level 4+ wajib diuji tiga jalur: **hemat** (scar 0), **normal**, dan **rakus** (scar maksimum),
+semuanya harus bisa selesai. Potong level 7 dan 8 bila waktu mepet; 6 level sudah cukup.
+
+### 6. Kontrak 3 dan pembagian file (satu file = satu pemilik)
+
+Kontrak 3 dikerjakan Lead lebih dulu, lalu yang lain paralel:
+
+- `core/events.ts`: `ability:unlock {id}`, `ability:use {id}`, `enemy:hit`, `enemy:kill`, `run:scar {scar, waste}`.
+- `config.delivery`: `abilities` (ambang + tuning), `enemies`, `run` (scarRate, minMargin, ending), `par` per level.
+- `types.ts`: `abilities` (set aktif), `enemies` (read-only), `run` (scar, waste) di `DeliveryView`.
+
+| Pemilik | File | Tugas |
+|---|---|---|
+| Lead | `abilities.ts` (baru), `run.ts` (baru: scar, waste, ending), `index.ts` | Double jump, dash, wall cling; scar dibawa antar level; hitung ending |
+| Lead | `enemies.ts` (baru) | Patroller, Drifter, Echo, sentuhan dan dash-kill |
+| Level | `level.ts`, `surfaces.ts`, `movers.ts` (baru), `config.delivery.levels` | Tile baru, level 4-8, `par`, uji tiga jalur |
+| Low-spec + HUD | `hud.ts`, `render.ts` | Tanda 20/40/60 di meter, ikon kemampuan, gambar musuh, retakan lebih parah di scar tinggi |
+| Audio + layar | `screens.ts`, `sounds.ts` | Tiga ending + layar statistik, suara kemampuan, dash, musuh |
+| Art | `art.ts`, `art/` | Sprite musuh, ikon kemampuan, tile baru |
+
+Aturan: file logika di bawah ~200 baris; `index.ts` sudah 206, jadi logika baru masuk `abilities.ts`,
+`run.ts`, dan `enemies.ts`, bukan `index.ts`.
+
+### 7. Prioritas dan batas potong
+
+| Prioritas | Isi | Alasan |
+|---|---|---|
+| P0 | Kontrak 3, double jump + dash, scar antar level, 3 ending, L4 digerbang | Menutup celah "tidak ada konsekuensi" |
+| P1 | Patroller + Drifter + Echo, platform satu arah + rapuh + pegas, L6 | Musuh dan platforming yang diminta |
+| P2 | Wall cling, platform bergerak, Sentinel, L7-L8 | Variasi |
+| P3 | Pemeriksa solvabilitas otomatis, ending rahasia | Hanya bila waktu sisa |
+
+**Jadwal belum dihitung ulang.** Jam freeze dan submit di bagian lain dokumen ini dibuat sebelum pivot.
+Tentukan sisa waktu dulu, lalu potong sesuai P0-P3. Bila hanya sempat P0, game tetap utuh dan
+lose-to-win-nya sudah punya kemampuan, konsekuensi, dan ending.
+
+### 8. Risiko
+
+| Risiko | Antisipasi |
+|---|---|
+| Pemain membingungkan retak sengaja dan sia-sia | Meter menampilkan bagian `par` dan bagian terbuang dengan warna beda (sudah ada), tanda kemampuan, dan pesan Echo "The relic bleeds" |
+| Scar membuat level tidak bisa selesai | Batas `79 - par - 10`; uji jalur rakus di setiap level |
+| Terlalu banyak mekanik dalam waktu singkat | Kerjakan P0 dulu dan merge; P1 dan P2 hanya bila P0 stabil |
+| Dash merusak desain celah lama | Gerbang diuji per kemampuan; L1-L3 tidak memakai kemampuan |
+| `index.ts` melebihi 200 baris | Semua logika baru di file baru |
+
 ## 0. Posisi sekarang (diperbarui Sabtu malam, setelah PR #7)
 
 | Hal | Status |
