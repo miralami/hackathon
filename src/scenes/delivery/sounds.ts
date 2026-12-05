@@ -7,11 +7,14 @@ import { audio } from '../../systems/audio'
  */
 export function bindSounds(): () => void {
   const offs = [
-    // Retak tidak sengaja: makin besar damage, makin rendah nadanya. Banting punya suara 'shard'.
-    events.on('artifact:impact', ({ add }) => {
-      if (add > 0) audio.sfx('crack', 1.3 - add / 60)
+    // Retak: makin besar damage, makin rendah nadanya. Terbuang = lebih rendah + bunyi tumpul 'hurt'.
+    events.on('artifact:impact', ({ add, wasted }) => {
+      if (add <= 0) return
+      audio.sfx('crack', (wasted ? 0.85 : 1.3) - add / 60)
+      if (wasted) audio.sfx('hurt', 0.7)
     }),
-    events.on('shard:gain', () => audio.sfx('shard')),
+    // Banting: nada naik tiap kepingan, terasa seperti mengumpulkan, bukan kehilangan.
+    events.on('shard:gain', ({ shards }) => audio.sfx('shard', 1 + 0.12 * Math.max(0, shards - 1))),
     events.on('shard:place', () => audio.sfx('socket')),
     events.on('seal:open', () => audio.sfx('seal')),
     events.on('relic:warning', () => audio.sfx('warning')),

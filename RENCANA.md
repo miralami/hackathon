@@ -33,9 +33,8 @@ di angka target, dan efek low-spec hanya kosmetik (risiko yang sudah dicatat GDD
 - **Aturan desain level:** `soket wajib x shardCost` + jatuhan wajib harus **>= 50** dan menyisakan ruang
   salah sekitar 15-25 sebelum 79. Contoh: shardCost 20, 3 soket = 60, ruang salah 19.
 - **Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih.** Dicek otomatis oleh `spacingIssues()` di `src/scenes/delivery/spacing.ts` (peringatan konsol saat dev).
-- **Struktur 5 level:** L1-3 tutorial tanpa kepingan/soket (First Crack: jatuh di batu; Soft Landing: foam;
-  Orange Stone: batu altar + hazard). L4-5 memperkenalkan kepingan dan soket (Altar Stone, Thin Margin).
-  Setiap jembatan `%` harus punya hazard `^` di bawahnya, bukan lantai padat.
+- **Struktur 2 level** (diubah dari 5): L1 Altar Stone (kepingan pertama), L2 Thin Margin. Tutorial First Crack,
+  Soft Landing, dan Orange Stone dibuang. Setiap jembatan `%` harus punya hazard `^` di bawahnya, bukan lantai padat.
 
 ### Yang tetap, berubah, dibuang
 

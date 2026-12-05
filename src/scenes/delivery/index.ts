@@ -112,6 +112,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     if (p === 'intro' && (confirm || this.phaseT >= D.introTime)) this.setPhase('play')
     else if (p === 'shatter' && this.phaseT >= D.shatterFreeze) this.setPhase('fail')
     else if (p === 'clear' && input.wasPressed('Enter')) this.next()
+    else if (p === 'clear' && input.wasPressed('KeyR')) this.start(this.levelIndex, false)
     else if (p === 'fail' && input.wasPressed('Enter', 'KeyR')) this.start(this.levelIndex, false)
     else if (p === 'ending' && input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
   }
@@ -141,7 +142,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
-    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add })
+    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, wasted: this.sockets.length > 0 })
 
     const c = centerOf(b)
     this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)

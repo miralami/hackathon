@@ -13,7 +13,8 @@ export interface GameEvents {
   'twist:end': { cooldown: number }
   'modifier:toggle': { key: string; value: boolean | number }
   /** Fragile Delivery. add = damage yang baru ditambahkan (0 = benturan ringan). */
-  'artifact:impact': { speed: number; add: number; damage: number; x: number; y: number }
+  /** wasted = retak tidak sengaja di level bersoket (tutorial: retak = progres). */
+  'artifact:impact': { speed: number; add: number; damage: number; x: number; y: number; wasted: boolean }
   'artifact:state': { from: string; to: string }
   'artifact:pickup': { held: boolean }
   'receiver:scan': { x: number; y: number }

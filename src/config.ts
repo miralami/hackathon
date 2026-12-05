@@ -44,89 +44,14 @@ export interface EnemyDef {
 
 /**
  * Anggaran level (PIVOT, RENCANA.md). Damage: jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
- * jatuh 6 tile ~12; 7+ tile atau lompat turun >= 4 tile = 25; foam '~' x0.5; menyentuh '^' = 10;
- * menabrak dinding di udara = 3. L1-L3 tutorial tanpa soket: '=' = batu oranye (tabel + 5, tanpa
- * kepingan). L4-L5: '=' = batu altar (lompat masuk = kepingan, shardCost 20), soket wajib.
- * Aturan: damage wajib >= 50, ruang salah 15-25 sebelum 79 (tutorial boleh lebih longgar).
- *
- * L1-L3 memakai bentuk sama: undakan 3 tile di kiri ke papan melayang (8 tile di atas lantai).
- * Turun dari papan = jatuh 8 tile. Bisa diulang: jalan balik di bawah papan, naik undakan lagi.
- * Level 1 First Crack: lantai baja. 1 jatuhan = 25 (altar menolak: terlalu utuh), 2 = 50, 3 = 75.
- * Wajib 50, ruang salah 29 (satu lompat-turun undakan 12 masih aman).
+ * jatuh 6 tile ~12; 7+ tile atau lompat turun >= 4 tile = 25; menyentuh '^' = 10; menabrak dinding di udara = 3.
+ * '=' = batu altar (lompat masuk = kepingan, shardCost 20), soket wajib.
+ * Aturan: damage wajib >= 50, ruang salah 15-25 sebelum 79.
+ * Hanya 2 level, keduanya memakai kepingan + soket (tutorial First Crack, Soft Landing, Orange Stone dibuang).
  */
-const FIRST_CRACK = [
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#........####..................#',
-  '#........####..................#',
-  '#......##......................#',
-  '#......##......................#',
-  '#..............................#',
-  '#....##....................RRRR#',
-  '#....##....................RRRR#',
-  '#.P........................RRRR#',
-  '################################',
-  '################################',
-] as const
 
 /**
- * Level 2 Soft Landing: foam tepat di bawah papan. Jalan turun = mendarat di foam = 13;
- * lompat jauh = baja = 25. Wajib 50 (25+25, 4 x 13 = 52, 25+13+13 = 51), ruang salah >= 27.
- */
-const SOFT_LANDING = [
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#........####..................#',
-  '#........####..................#',
-  '#......##......................#',
-  '#......##......................#',
-  '#..............................#',
-  '#....##....................RRRR#',
-  '#....##....................RRRR#',
-  '#.P........................RRRR#',
-  '#############~~~~~~#############',
-  '################################',
-] as const
-
-/**
- * Level 3 Orange Stone: batu oranye di bawah papan (25 + 5 = 30), lantai '^' dua tile sebelum altar
- * (lompati; sentuh = +10). Wajib 2 jatuhan: 30+30 = 60 atau 30+25 = 55. Ruang salah 19.
- */
-const ORANGE_STONE = [
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '################################',
-  '#..............................#',
-  '#..............................#',
-  '#..............................#',
-  '#........####..................#',
-  '#........####..................#',
-  '#......##......................#',
-  '#......##......................#',
-  '#..............................#',
-  '#....##....................RRRR#',
-  '#....##....................RRRR#',
-  '#.P........................RRRR#',
-  '##############=====##^^#########',
-  '################################',
-] as const
-
-/**
- * Level 4 Altar Stone (kepingan pertama): cekungan '=' 3 tile (kolom 3-5) tepat di depan spawn
+ * Level 1 Altar Stone (kepingan pertama): cekungan '=' 3 tile (kolom 3-5) tepat di depan spawn
  * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 (kolom 7) membuka jembatan '%' kolom 9-15;
  * di bawahnya lubang dengan '^' dua baris lebih rendah (jatuh = +10, terlempar keluar). Soket 2-3
  * (kolom 18 dan 23) membuka segel '|' kolom 20 dan 25. Semua aset berjarak >= 1 tile (spacing.ts).
@@ -154,7 +79,7 @@ const ALTAR_STONE = [
 ] as const
 
 /**
- * Level 5 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
+ * Level 2 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
  * Rute melompati pilar 2 tile (kolom 9-10 dan 13-14) di atas lantai '^' (10 per sentuhan); jembatan
  * '%' kolom 15-20 juga di atas '^'. Urutan soket mengikuti rute: s1 (kolom 5) segel kolom 7,
  * s2 (di pilar kedua, kolom 13) jembatan, s3 (kolom 23) segel kolom 25. Aset berjarak >= 1 tile.
@@ -369,9 +294,6 @@ export const config = {
      * 'o' soket, '%' jembatan glitch, '|' segel. Desain dan hitungan anggaran di atas `config`.
      */
     levels: [
-      { name: 'First Crack', hint: 'The altar only reads a cracked relic. Fall from the high ledge to crack it.', goal: 'Crack the relic with hard landings. Deliver it cracked (50-79).', slamHint: false, rows: FIRST_CRACK },
-      { name: 'Soft Landing', hint: 'Foam halves a crack. Walk off for a soft landing, leap for a hard one.', goal: '', slamHint: false, rows: SOFT_LANDING },
-      { name: 'Orange Stone', hint: 'Orange stone cracks harder. Red burns. Two drops are enough.', goal: '', slamHint: false, rows: ORANGE_STONE },
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).', slamHint: true, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, rows: THIN_MARGIN },
     ],
@@ -481,6 +403,18 @@ export const config = {
       sockets: 'SOCKETS',
       shardGain: '+1 SHARD',
       wasted: 'WASTED',
+      /** Teks melayang retak di level tutorial (retak = progres). */
+      crack: 'CRACK',
+      /** Rincian layar clear. Peringkat hanya di level bersoket (dari damage terbuang). */
+      statShards: 'Shards placed',
+      statWasted: 'Wasted',
+      statCracks: 'Cracks',
+      statMargin: 'Margin',
+      ranks: [
+        { maxWasted: 0, name: 'PERFECT FRACTURE', line: 'Every crack was on purpose.' },
+        { maxWasted: 10, name: 'CLEAN BREAK', line: 'Almost every crack was on purpose.' },
+        { maxWasted: 999, name: 'ROUGH DELIVERY', line: 'Fewer careless cracks, cleaner fracture. Press R to try again.' },
+      ],
       slamHint: 'JUMP IN HARD',
       slamHint2: 'Hold SPACE to jump higher',
     },
