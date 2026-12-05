@@ -105,25 +105,14 @@ export class DeliveryScene implements Scene, DeliveryView {
       return
     }
     const confirm = input.wasPressed('Enter', 'Space', 'KeyE') || input.mousePressed
-    switch (this.phase) {
-      case 'intro':
-        if (confirm || this.phaseT >= config.delivery.introTime) this.setPhase('play')
-        return
-      case 'shatter':
-        if (this.phaseT >= config.delivery.shatterFreeze) this.setPhase('fail')
-        return
-      case 'clear':
-        if (input.wasPressed('Enter')) this.next()
-        return
-      case 'fail':
-        if (input.wasPressed('Enter', 'KeyR')) this.start(this.levelIndex, false)
-        return
-      case 'ending':
-        if (input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
-        return
-      case 'play':
-        this.updatePlay(dt)
-    }
+    const D = config.delivery
+    const p = this.phase
+    if (p === 'play') return this.updatePlay(dt)
+    if (p === 'intro' && (confirm || this.phaseT >= D.introTime)) this.setPhase('play')
+    else if (p === 'shatter' && this.phaseT >= D.shatterFreeze) this.setPhase('fail')
+    else if (p === 'clear' && input.wasPressed('Enter')) this.next()
+    else if (p === 'fail' && input.wasPressed('Enter', 'KeyR')) this.start(this.levelIndex, false)
+    else if (p === 'ending' && input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
   }
 
   private next(): void {
@@ -158,10 +147,8 @@ export class DeliveryScene implements Scene, DeliveryView {
     if (input.wasPressed('KeyE') && this.nearSocket && this.relic.shards > 0) this.placeShard(this.nearSocket)
 
     // Keluar layar = kembali ke spawn (damage, kepingan, dan soket tetap), supaya tidak ada softlock.
-    if (outOfView(b)) {
-      const cs = restingSpawn(this.level.courier, b.h)
-      placeAt(b, cs.x, cs.y)
-    }
+    const cs = restingSpawn(this.level.courier, b.h)
+    if (outOfView(b)) placeAt(b, cs.x, cs.y)
     this.syncState()
     if (this.artifactState === 'SHATTERED') return this.finish('shattered')
     this.checkWarning()
