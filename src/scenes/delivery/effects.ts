@@ -13,24 +13,41 @@ export function bindEffects(): () => void {
   const c = config.delivery.colors
   const p = config.palette
   const offs: Array<() => void> = [
-    // Retak tidak sengaja: serpihan merah + shake sebanding damage. Benturan ringan: debu kecil.
-    events.on('artifact:impact', ({ add, x, y }) => {
+    // Retak tidak sengaja (level bersoket) = terbuang: serpihan merah kusam, shake, "WASTED +N".
+    // Di tutorial retak adalah progres: serpihan kaca + "CRACK +N". Benturan ringan: debu kecil.
+    events.on('artifact:impact', ({ add, x, y, wasted }) => {
       if (add <= 0) {
         particles.burst({ x, y, count: 3, color: p.dim, speed: 60, angle: -Math.PI / 2, spread: 2, life: 0.25, size: 2 })
         return
       }
-      particles.burst({ x, y, count: 6 + add, color: c.wasted, speed: 160, angle: -Math.PI / 2, spread: 2.4, life: 0.5, size: 3, gravity: 500, shape: 'spark' })
-      juice.shake(3 + add * 0.4)
+      const T = config.delivery.texts
+      if (wasted) {
+        particles.burst({ x, y, count: 6 + add, color: c.wasted, speed: 120, angle: -Math.PI / 2, spread: 2.4, life: 0.45, size: 3, gravity: 700 })
+        particles.burst({ x, y, count: 8, color: p.dim, speed: 50, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 2, drag: 3 })
+        juice.shake(3 + add * 0.4)
+        juice.text(x, y - 36, `${T.wasted} +${add}`, c.wasted)
+        return
+      }
+      particles.burst({ x, y, count: 8 + add, color: c.glass, speed: 180, angle: -Math.PI / 2, spread: 2.2, life: 0.55, size: 3, gravity: 500, shape: 'spark' })
+      juice.shake(3 + add * 0.3)
+      juice.punch(0.02)
+      juice.text(x, y - 36, `${T.crack} +${add}`, c.glass)
     }),
-    // Kepingan lepas: serpihan kaca + kilat biru, teks "+1 SHARD".
-    events.on('shard:gain', ({ x, y }) => {
-      particles.burst({ x, y: y - 8, count: 18, color: c.shard, speed: 220, angle: -Math.PI / 2, spread: 2.2, life: 0.6, size: 3, gravity: 600, shape: 'spark' })
-      juice.flash(c.shard, 0.12, 0.25)
+    // Kepingan lepas = hadiah: hit-stop, zoom kecil, cincin + serpihan berkilau, "+1 SHARD".
+    events.on('shard:gain', ({ x, y, shards }) => {
+      juice.hitStop(0.08)
+      juice.punch(0.05)
+      particles.ring(x, y - 8, c.shard, 26)
+      particles.burst({ x, y: y - 8, count: 22, color: c.shard, speed: 240, angle: -Math.PI / 2, spread: 2.2, life: 0.7, size: 3, gravity: 600, shape: 'spark' })
+      particles.burst({ x, y: y - 8, count: 10, color: p.fg, speed: 90, life: 0.8, size: 2, drag: 2 })
+      juice.flash(c.shard, 0.14, 0.3)
       juice.shake(8)
-      juice.text(x, y - 40, config.delivery.texts.shardGain, c.shard)
+      juice.text(x, y - 44, `${config.delivery.texts.shardGain} (${shards})`, c.shard)
     }),
     events.on('shard:place', ({ x, y }) => {
-      particles.burst({ x, y, count: 14, color: c.socket, speed: 140, life: 0.5, size: 3 })
+      particles.ring(x, y, c.socket, 20)
+      particles.burst({ x, y, count: 16, color: c.socket, speed: 150, life: 0.55, size: 3 })
+      juice.punch(0.03)
     }),
     // Segel terbuka: glitch singkat (bukan flicker berulang).
     events.on('seal:open', () => {
