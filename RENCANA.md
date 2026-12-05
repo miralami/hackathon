@@ -3,6 +3,78 @@
 Dibuat Sabtu, 5 Des 2026, pukul 22.00. Sumber: `JAM_NOTES.md`, GDD, `PROMPT_MVP.md`, `PROMPT_TEAM.md`,
 dan hasil MVP (PR #3).
 
+## PIVOT Minggu 00.00: relik di tas + kepingan (disetujui tim)
+
+Masalah desain lama: tujuan terasa seperti "jatuhkan kaca sampai angka 50-79". Lose to win hanya ada
+di angka target, dan efek low-spec hanya kosmetik (risiko yang sudah dicatat GDD bagian 11).
+
+### Konsep baru (satu kalimat)
+
+**"Untuk menyelamatkan relik, kamu harus mematahkannya sedikit demi sedikit."**
+
+- **Relik (pusaka)** adalah jangkar dunia dan selalu ada di **tas kurir**. Kurir harus bergerak
+  **hati-hati**: mendarat keras, menabrak dinding saat lari, atau menyentuh hazard membuat relik retak.
+  Retak tidak sengaja adalah **kerusakan yang terbuang**.
+- Jalan menuju altar (receiver) **tersegel**. Segel hanya terbuka oleh **kepingan relik itu sendiri**.
+- Kepingan didapat dengan **sengaja** membanting tas: mendarat keras di **batu altar** (tile `=`, impact
+  plate yang sudah ada). Hasilnya +1 kepingan dan damage tetap (`shardCost`). Mendarat keras di lantai biasa
+  hanya menambah damage tanpa kepingan.
+- Kepingan dipasang di **soket** tetap (tile `o`, tekan E di dekatnya). Soket membuka glitch di sekitarnya:
+  **jembatan glitch** (`%`, padat setelah aktif) dan **dinding segel** (`|`, hilang setelah aktif).
+- **Altar tetap hanya menerima relik retak 50-79** (lore: altar membaca relik lewat retakannya). Di bawah 50
+  ditolak, 80-99 ditolak, 100 = relik hancur dan **dunia runtuh** (gagal).
+- Low-spec tetap: makin retak relik, makin rusak dunia. Sekarang ada alasannya: dunia bocor lewat retakan relik.
+
+### Kenapa ini lose to win (bukan sekadar biaya)
+
+- Relik utuh **tidak bisa** menang: segel tidak terbuka dan altar menolak. Kalah (rusak) itu wajib.
+- Kerusakan yang direncanakan = maju (kepingan). Kerusakan ceroboh = terbuang dan mendorong ke 80+.
+- Keputusan pemain: kapan membanting, berapa kepingan, dan bagaimana sampai altar tanpa retak tambahan.
+- **Aturan desain level:** `soket wajib x shardCost` + jatuhan wajib harus **>= 50** dan menyisakan ruang
+  salah sekitar 15-25 sebelum 79. Contoh: shardCost 20, 3 soket = 60, ruang salah 19.
+
+### Yang tetap, berubah, dibuang
+
+| Status | Hal |
+|---|---|
+| **Tetap** | Tier low-spec (`render.ts`), efek, suara, layar, permukaan (`=`, `~`, `^`), receiver + rentang 50-79, label state, alur phase, event lama |
+| **Berubah** | Relik selalu di tas (sumber damage = kecepatan mendarat/menabrak **kurir**); `=` jadi batu altar penghasil kepingan; HUD menampilkan jumlah kepingan; teks dan lore; ketiga level didesain ulang |
+| **Baru** | Soket `o`, jembatan glitch `%`, dinding segel `\|`, event kepingan, peringatan "relik tidak cukup" |
+| **Dibuang** | Ambil/letakkan artefak dengan E dan fisika artefak lepas (kecuali dipakai sebagai cadangan, lihat potong) |
+| **Usang** | `Fragile_Delivery_Low_Spec_GDD.md` bagian 3-7 dan `PROMPT_MVP.md` (dipertahankan sebagai arsip) |
+
+### Aturan anti-softlock
+
+- Kepingan hanya bisa dipasang di soket tetap, jadi tidak ada kepingan yang "salah tempat".
+- Bila `damage + (soket wajib tersisa x shardCost) > 79`, tampilkan **"Not enough relic left. Press R."**
+- Kurir jatuh keluar layar: kembali ke spawn, damage dan soket yang sudah terpasang tetap.
+- Setiap level wajib bisa diselesaikan dengan sisa ruang salah minimal 15.
+
+### Urutan kerja pivot
+
+| Jam | Siapa | Hasil |
+|---|---|---|
+| 00.00-01.30 | Lead | **Kontrak 2** (prompt 6): event, config, tile, `DeliveryView`, kerangka `seals.ts`. Merge dulu, yang lain menunggu |
+| 01.30-05.00 | Lead | Relik di tas + kepingan dari batu altar (prompt 7) |
+| 01.30-05.00 | Level | Soket/segel di `seals.ts` + 3 level baru (prompt 8) |
+| 01.30-05.00 | Low-spec + HUD | HUD kepingan, gambar soket/jembatan/segel, relik di tas (prompt 9) |
+| 01.30-05.00 | Audio + layar | Lore, teks, suara kepingan dan segel (prompt 10) |
+| 09.00 | Semua | Sinkron: game pivot bisa dimainkan dari awal sampai ending |
+| 13.00 | Semua | Feature complete (tidak berubah) |
+
+### Potong bila mepet
+
+1. Bila relik di tas belum jalan pukul 04.00: **pertahankan ambil/letakkan**, banting = jatuhkan artefak ke
+   batu altar (fisika lama), tambah kepingan + soket saja.
+2. Dinding segel `|` dipotong dulu; jembatan glitch `%` saja sudah cukup.
+3. Level 3 diganti 2 level yang matang.
+
+### Masih terbuka (belum diputuskan)
+
+- [ ] Latar: tetap **gudang kurir** (cukup ganti teks) atau **kuil pusaka** (perlu kerja Art).
+- [ ] Judul tetap "Fragile Delivery"? Usulan hook: "To save the relic, you must break it."
+- [ ] Angka `shardCost` (usulan 20) dan kecepatan minimum banting (usulan sama dengan ambang +25).
+
 ## 0. Posisi sekarang (diperbarui Sabtu malam, setelah PR #7)
 
 | Hal | Status |
@@ -14,7 +86,7 @@ dan hasil MVP (PR #3).
 | Level (prompt 2) | **Di `main`** (PR #7): plate/foam/hazard dari config, Training Bay, Cushion Route, Precision Drop, tile berpola; perbaikan tombol hilang di layar >60 Hz |
 | Diuji | Ketiga level sampai ending, ditolak, pecah + freeze, R, Esc, event, tier resolusi (lewat simulasi input) |
 | Belum diuji | Durasi 45-90 detik per level dan level 1 oleh orang baru (butuh playtest manusia) |
-| Berikutnya | Prompt 3 (Low-spec + HUD), lalu prompt 5 (judul sudah diganti); Art menunggu keputusan jalur |
+| Berikutnya | **Pivot** (lihat bagian di atas): Lead menjalankan prompt 6 (kontrak 2), lalu prompt 7-10 paralel. Prompt 3 dan 5 lama diganti prompt 9 dan 10 |
 | Sisa waktu | Sekitar 19,5 jam sampai Minggu 18.00 (target submit internal), termasuk tidur |
 
 ## 1. Celah yang ditemukan (harus diputuskan dulu)
@@ -137,8 +209,9 @@ Gameplay (30%):
 - [ ] 3 level bisa diselesaikan; level 1 bisa selesai dalam 1-3 percobaan oleh orang baru.
 
 Tema "Lose to Win" (25%) + kreativitas (25%):
-- [ ] Dalam 30 detik pertama, pemain paham bahwa paket harus **dirusak** (hook di judul + hint level 1).
-- [ ] Rentang 50-79 terlihat jelas di meter; receiver memberi alasan spesifik.
+- [ ] Dalam 30 detik pertama, pemain paham bahwa relik harus **dipatahkan** untuk membuka jalan (hook di judul + hint level 1).
+- [ ] Pemain bisa membedakan retak sengaja (kepingan) dan retak ceroboh (terbuang).
+- [ ] Rentang 50-79 terlihat jelas di meter; altar memberi alasan spesifik; jumlah kepingan terlihat.
 - [ ] Dunia ikut rusak per state (minimal 3 tingkat), tapi platform, artefak, receiver, dan HUD tetap terbaca.
 
 Visual/audio/polish (20%):

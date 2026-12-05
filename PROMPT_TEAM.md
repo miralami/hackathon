@@ -128,3 +128,90 @@ paling lambat Minggu 09.00, lalu build final setelah freeze (npm run build, zip 
 
 **Sinkron:** Minggu 01.30, 09.00, 11.30: Lead merge, semua `git pull`, cek game masih jalan.
 **Feature complete:** Minggu 13.00. **Freeze:** 16.00. **Submit:** 18.00 (deadline dianggap 20.30).
+
+---
+
+# Fase 2: PIVOT relik di tas + kepingan (mulai Minggu 00.00)
+
+Desain lengkap: `RENCANA.md` bagian "PIVOT". Ringkasnya: relik selalu di tas kurir; retak ceroboh
+terbuang; mendarat keras di batu altar `=` memberi +1 kepingan; kepingan dipasang di soket `o` untuk
+membuka jembatan glitch `%` dan dinding segel `|`; altar tetap hanya menerima 50-79.
+
+**Urutan wajib:** prompt 6 (Lead) merge dulu. Prompt 7-10 paralel setelahnya. Prompt 3 dan 5 lama
+diganti prompt 9 dan 10 (bagian yang sudah dikerjakan di PR #8/#10 tetap dipakai).
+
+Awali prompt 7-10 dengan kalimat pembuka di atas, ditambah: "Baca bagian PIVOT di RENCANA.md dulu."
+
+## 6. Lead: kontrak 2 (WAJIB DULUAN)
+File: `src/core/events.ts`, `config.delivery`, `types.ts`, `index.ts`, kerangka `seals.ts`
+```
+Baca bagian PIVOT di RENCANA.md. Siapkan kontrak supaya prompt 7-10 bisa paralel. Jangan isi
+gameplay penuh; perilaku game lama boleh tetap jalan.
+1. Event baru di GameEvents: 'shard:gain' {shards, damage, x, y}, 'shard:place' {socket, x, y},
+   'seal:open' {socket}, 'relic:warning' {reason}.
+2. config.delivery: shardCost (20), slamSpeed (ambang kecepatan mendarat di '=' untuk kepingan,
+   awal 350), tiles { socket: 'o', bridge: '%', seal: '|' }, teks baru (Inggris) untuk HUD
+   kepingan, "Not enough relic left. Press R.", hint E di soket. Jangan ubah sub-bagian milik orang lain.
+3. DeliveryView: shards (jumlah di tas), sockets (array {x, y, filled}), wasted (damage tidak sengaja,
+   untuk HUD/akhir level).
+4. seals.ts (pemilik: Level) dengan tanda tangan saja: findSockets(map), openSocket(map, socket)
+   -> tile yang berubah, socketNear(sockets, x, y). Isi awal boleh kosong/no-op.
+5. index.ts memanggil seals.ts dan memancarkan event baru; tombol E di dekat soket memasang kepingan.
+npm run check dan build bersih. Merge, lalu kabari tim untuk git pull.
+```
+
+## 7. Lead: relik di tas
+File: `artifact.ts`, `index.ts`, `receiver.ts`, `types.ts`
+```
+Relik selalu di tas: hapus ambil/letakkan. Damage berasal dari kurir: kecepatan mendarat (vy saat
+menyentuh lantai), menabrak dinding saat |vx| tinggi, dan menyentuh hazard '^'. Pakai tabel
+config.delivery.impacts + surfaceAt yang sudah ada, cooldown tetap.
+Mendarat di '=' dengan kecepatan >= slamSpeed: damage += shardCost (bukan tabel) dan +1 kepingan
+(emit 'shard:gain'). Di '=' tapi lebih pelan: tidak ada apa-apa.
+Retak bukan dari '=' dihitung ke 'wasted'.
+Altar: kurir berdiri diam di zona R selama scanTime -> scan dengan rentang 50-79 yang lama.
+Peringatan: bila damage + (soket kosong wajib x shardCost) > accept.max, emit 'relic:warning'.
+Kurir keluar layar: kembali ke spawn, damage dan soket tetap.
+Bila ini belum jalan pukul 04.00: pertahankan ambil/letakkan dan pakai jatuhan artefak ke '=' sebagai
+banting (lihat "Potong bila mepet" di RENCANA.md).
+```
+
+## 8. Level: soket, segel, 3 level baru
+File: `seals.ts`, `level.ts`, `surfaces.ts`, `config.delivery.levels`
+```
+Isi seals.ts: soket 'o' (padat sebagai pijakan kecil atau dekorasi, pilih yang mudah dibaca),
+jembatan glitch '%' (tidak padat sampai soket terdekat dalam radius 4 tile terisi), dinding segel '|'
+(padat sampai soket terdekat terisi). Satu soket membuka semua '%' dan '|' terdekat miliknya.
+Desain ulang 3 level (nama boleh baru, hint satu kalimat Inggris):
+- L1: ajarkan banting di '=' -> kepingan -> soket -> jembatan; jarak altar pendek.
+- L2: rute hati-hati (foam, lompatan pendek) setelah membuat kepingan; jatuhan tinggi = boros.
+- L3: anggaran ketat; urutan soket penting.
+Aturan: soket wajib x shardCost + jatuhan wajib >= 50, sisa ruang salah 15-25 sebelum 79. Tidak ada
+softlock (kepingan tidak bisa salah tempat, R selalu bisa). Setiap level 45-90 detik dan terbaca di 320x180.
+Tulis hitungan anggaran tiap level di komentar di atas config.
+```
+
+## 9. Low-spec + HUD
+File: `render.ts`, `corruption.ts`, `hud.ts`, `effects.ts`, `config.delivery.colors`
+```
+Kerjakan prompt 3 lama (efek per state, label state, Level 1/3, retakan prosedural), plus:
+- HUD: jumlah kepingan (ikon), meter damage dengan zona 50-79, bagian "wasted" ditandai beda warna.
+- Tujuan selalu terlihat di L1: "Break shards off the relic to open the way. Deliver it cracked (50-79)."
+- Gambar relik di tas/punggung kurir (retak per state), batu altar '=', soket kosong/terisi,
+  jembatan '%' (garis putus-putus saat tertutup, padat bergaya glitch saat aktif), segel '|'.
+- effects.ts: dengarkan 'shard:gain' (serpihan + kilat), 'seal:open' (glitch singkat), 'relic:warning'.
+Jembatan dan segel harus terbaca jelas di semua tier resolusi.
+```
+
+## 10. Audio + layar + lore
+File: `systems/audio.ts`, `sounds.ts`, `screens.ts`, `menu.ts`, `config.delivery.texts`
+```
+Kerjakan sisa prompt 5 lama (SFX crack/accept/reject/shatter/glitch, iframe itch, halaman itch), plus:
+- SFX: 'shard' (kepingan lepas), 'socket' (pasang), 'seal' (segel terbuka), peringatan.
+- Lore di layar (Inggris, singkat): relik adalah jangkar dunia; segel hanya terbuka oleh kepingannya;
+  altar membaca relik lewat retakan. Hook judul menunggu keputusan tim (usulan: "To save the relic,
+  you must break it.").
+- Fail karena hancur: "The relic shattered. The world collapsed." Ending: relik diterima dalam
+  keadaan retak, dunia tetap sedikit low-spec.
+Teks hint kontrol diganti: "A/D move · SPACE jump · E place shard · R restart · ESC menu".
+```

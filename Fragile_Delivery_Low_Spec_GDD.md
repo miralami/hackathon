@@ -1,3 +1,5 @@
+> **Catatan (Minggu 6 Des 00.00):** desain inti diubah (relik di tas + kepingan + soket). Bagian 3-7 di bawah sudah usang. Acuan terbaru: `RENCANA.md` bagian PIVOT.
+
 **GAME DESIGN DOCUMENT  /  GAME JAM BUILD** 
 
 _GAME JAM 2026  /  CONCEPT DOCUMENT_ 
