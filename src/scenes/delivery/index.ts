@@ -9,7 +9,7 @@ import { particles } from '../../systems/particles'
 import { DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
 import { MenuScene } from '../menu'
-import { canPickUp, getArtifactState, holdAt, makeArtifact, release, stepArtifact } from './artifact'
+import { canPickUp, getArtifactState, holdAt, makeArtifact, outOfView, placeAt, release, stepArtifact } from './artifact'
 import type { Artifact } from './artifact'
 import { bindEffects } from './effects'
 import { drawHud } from './hud'
@@ -22,11 +22,7 @@ import { drawScreen } from './screens'
 import { bindSounds } from './sounds'
 import type { ArtifactState, DeliveryView, Phase } from './types'
 
-/**
- * Pemilik: Lead (#1). Fragile Delivery: antar artefak dengan damage 50-79 ke receiver.
- * Scene ini = state + input + alur level + event. Gambar ada di render/hud/screens,
- * suara di sounds, efek di effects. Scene sendiri dibaca mereka lewat DeliveryView.
- */
+/** Pemilik: Lead (#1). State + input + alur level + event; dibaca render/hud/screens lewat DeliveryView. */
 export class DeliveryScene implements Scene, DeliveryView {
   level!: DeliveryLevel
   levelIndex = 0
@@ -152,10 +148,14 @@ export class DeliveryScene implements Scene, DeliveryView {
       }
     }
 
+    // Keluar layar = kembali ke spawn (damage tetap), supaya tidak ada softlock.
+    const { courier: cs, artifact: as } = this.level
+    if (outOfView(this.courier)) placeAt(this.courier, cs.x, cs.y)
     if (a.held) holdAt(a, this.courier, this.facing)
     else {
       const hit = stepArtifact(a, this.level.map, dt)
       if (hit) events.emit('artifact:impact', { ...hit, damage: a.damage })
+      if (outOfView(a.body)) placeAt(a.body, as.x, as.y)
     }
     this.syncState()
     if (this.artifactState === 'SHATTERED') return this.finish('shattered')
