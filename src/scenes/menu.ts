@@ -3,13 +3,11 @@ import { input } from '../core/input'
 import { rand } from '../core/math'
 import { scenes } from '../core/scene'
 import type { Scene } from '../core/scene'
-import { getHighScore } from '../core/storage'
 import { audio } from '../systems/audio'
 import { pointRect } from '../systems/collision'
 import type { Rect } from '../systems/collision'
 import { ui } from '../systems/ui'
 import { DeliveryScene } from './delivery'
-import { PlatformScene } from './platform'
 
 const BTN_W = 240
 const BTN_H = 52
@@ -45,13 +43,9 @@ export class MenuScene implements Scene {
   update(dt: number): void {
     this.time += dt
     if (input.wasPressed('Enter', 'Space')) this.start()
-    if (input.wasPressed('KeyP')) scenes.fadeTo(new PlatformScene())
     if (!input.mousePressed) return
     const { x, y } = input.pos
-    if (pointRect(x, y, this.platRect())) {
-      audio.sfx('ui')
-      scenes.fadeTo(new PlatformScene())
-    } else if (pointRect(x, y, this.muteRect())) {
+    if (pointRect(x, y, this.muteRect())) {
       audio.toggleMute()
       audio.sfx('ui')
     } else if (pointRect(x, y, this.playRect())) this.start()
@@ -85,21 +79,11 @@ export class MenuScene implements Scene {
       align: 'center',
       baseline: 'middle',
     })
-    ui.text(ctx, `${config.texts.best}: ${getHighScore()}`, w / 2, h * 0.3 + 88, {
-      size: 14,
-      color: p.good,
-      align: 'center',
-      baseline: 'middle',
-    })
 
     const play = this.playRect()
     const mute = this.muteRect()
     const hoverPlay = pointRect(input.pos.x, input.pos.y, play)
     const hoverMute = pointRect(input.pos.x, input.pos.y, mute)
-    const plat = this.platRect()
-    const hoverPlat = pointRect(input.pos.x, input.pos.y, plat)
-    ui.button(ctx, plat.x, plat.y, plat.w, plat.h, config.texts.platformer, hoverPlat, { size: 13 })
-
     ui.button(ctx, play.x, play.y, play.w, play.h, config.texts.play, hoverPlay)
     ui.button(
       ctx,
@@ -112,7 +96,7 @@ export class MenuScene implements Scene {
       { size: 13 },
     )
 
-    ui.text(ctx, config.bank.hint, w / 2, h - 26, {
+    ui.text(ctx, config.texts.menuHint, w / 2, h - 26, {
       size: 12,
       color: p.dim,
       align: 'center',
@@ -131,14 +115,9 @@ export class MenuScene implements Scene {
     return { x: w / 2 - BTN_W / 2, y: h * 0.55, w: BTN_W, h: BTN_H }
   }
 
-  private platRect(): Rect {
-    const play = this.playRect()
-    return { x: config.view.w / 2 - 100, y: play.y + 66, w: 200, h: 40 }
-  }
-
   private muteRect(): Rect {
     const play = this.playRect()
-    return { x: config.view.w / 2 - 100, y: play.y + 116, w: 200, h: 40 }
+    return { x: config.view.w / 2 - 100, y: play.y + 70, w: 200, h: 40 }
   }
 
   private drawBackdrop(ctx: CanvasRenderingContext2D, w: number, h: number): void {
