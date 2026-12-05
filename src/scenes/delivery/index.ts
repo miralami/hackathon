@@ -9,7 +9,7 @@ import { particles } from '../../systems/particles'
 import { DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
 import { MenuScene } from '../menu'
-import { canPickUp, getArtifactState, holdAt, makeArtifact, outOfView, placeAt, release, stepArtifact } from './artifact'
+import { canPickUp, getArtifactState, holdAt, makeArtifact, outOfView, placeAt, release, restingSpawn, stepArtifact } from './artifact'
 import type { Artifact } from './artifact'
 import { bindEffects } from './effects'
 import { drawHud } from './hud'
@@ -69,8 +69,10 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.levelName = def.name
     this.levelHint = def.hint
     this.level = loadLevel(index)
-    this.courier = makePlatformBody(this.level.courier.x, this.level.courier.y, D.courier.w, D.courier.h)
-    this.artifact = makeArtifact(this.level.artifact.x, this.level.artifact.y)
+    const cs = restingSpawn(this.level.courier, D.courier.h)
+    const as = restingSpawn(this.level.artifact, D.artifact.size)
+    this.courier = makePlatformBody(cs.x, cs.y, D.courier.w, D.courier.h)
+    this.artifact = makeArtifact(as.x, as.y)
     this.artifactState = 'PRISTINE'
     this.receiver = makeReceiver(this.level.receiver)
     this.facing = 1
@@ -149,9 +151,10 @@ export class DeliveryScene implements Scene, DeliveryView {
     }
 
     // Keluar layar = kembali ke spawn (damage tetap), supaya tidak ada softlock.
-    const { courier: cs, artifact: as } = this.level
+    const cs = restingSpawn(this.level.courier, this.courier.h)
+    const as = restingSpawn(this.level.artifact, a.body.h)
     if (outOfView(this.courier)) placeAt(this.courier, cs.x, cs.y)
-    if (a.held) holdAt(a, this.courier, this.facing)
+    if (a.held) holdAt(a, this.courier, this.facing, this.level.map)
     else {
       const hit = stepArtifact(a, this.level.map, dt)
       if (hit) events.emit('artifact:impact', { ...hit, damage: a.damage })

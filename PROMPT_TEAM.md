@@ -91,6 +91,8 @@ File: `render.ts`, `corruption.ts` (baru), `hud.ts`, `effects.ts`, `config.deliv
 Tambah efek per state: CHIPPED noise tepi, CRACKED warna dibatasi + retakan layar ringan,
 CRITICAL channel offset + jitter kecil. Semua kosmetik, HUD tetap tajam, tanpa flicker cepat.
 HUD: label state (PRISTINE..CRITICAL), "Level 1/3". Retakan prosedural pada artefak per state.
+Tujuan selalu terlihat (minimal di level 1, misalnya di bawah meter damage): "Crack it to 50-79,
+then leave it in the receiver." Intro hanya 2 detik, jadi tujuan tidak boleh hanya ada di sana.
 Partikel serpihan dan shake per impact di effects.ts (dengarkan 'artifact:impact'; add = 0
 berarti benturan ringan).
 ```
