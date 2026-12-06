@@ -229,6 +229,120 @@ const CRACKED_ASCENT = [
   '################################',
 ] as const
 
+/**
+ * Level 7 Stepping Stones: tiga kepingan dari cekungan '=' (kolom 2-3). s1 (kolom 5) membuka segel kolom 7.
+ * Batu pijakan selebar 1 tile (kolom 11 dan 14) di atas lubang berisi '^'. Mata bawah 'i' (kolom 19, baris 11)
+ * menyapu batu setinggi badan; balok 1 tile di kolom 8 menahan lasernya (awal level aman) sekaligus jadi tempat
+ * berdiri di atas laser: tunggu tembakan selesai, lalu menyeberang dalam jeda ~1,4 dtk. Mata atas (kolom 1, baris 8)
+ * menghukum lompatan tinggi, termasuk saat membanting. Hantu 'g' di atas batu. s2 (kolom 17) membuka segel
+ * kolom 20; s3 (kolom 23) membuka segel kolom 25, lalu altar. Wajib 3 x 25 = 75, ruang salah 24.
+ * Diuji headless: clear dengan menunggu jeda laser; menyeberang tanpa menunggu = relik pecah.
+ */
+const STEPPING_STONES = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#......|............|....|.....#',
+  '#......|............|....|.....#',
+  '#......|.....g......|....|.....#',
+  '#i.....|............|....|.....#',
+  '#......|............|....|..RRR#',
+  '#......|............|....|..RRR#',
+  '#P...o.|#........o.i|..o.|..RRR#',
+  '##..#####..#..#..###############',
+  '##==#####..#..#..###############',
+  '#########..#..#..###############',
+  '#########^^#^^#^^###############',
+  '################################',
+  '################################',
+] as const
+
+/**
+ * Level 8 Rolling Thunder: Stone Shell + Watching Dark sekaligus. Dua kepingan (cekungan '=' kolom 2-3), s1 (kolom 5)
+ * membuka jembatan '%' kolom 7-14. Balok di kolom 15 menahan laser mata bawah (kolom 24) supaya jembatan aman dan jadi
+ * tempat menunggu; di aula kura-kura 't' berguling, dua hantu 'g' menerjang, mata atas (kolom 1, baris 8) menghukum
+ * lompatan tinggi. s2 (kolom 21) membuka segel kolom 25, lalu altar. Wajib 2 x 25 = 50, ruang salah 49.
+ */
+const ROLLING_THUNDER = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#........................|.....#',
+  '#.....................g..|.....#',
+  '#.............g..........|.....#',
+  '#i.......................|.....#',
+  '#........................|..RRR#',
+  '#........................|..RRR#',
+  '#P...o.........#.t...o..i|..RRR#',
+  '##..###%%%%%%%%#################',
+  '##==###........#################',
+  '########.......#################',
+  '########.......#################',
+  '########^^^^^^^#################',
+  '################################',
+] as const
+
+/**
+ * Level 9 Second Wind (`abilities`, musuh): tiga tingkat, dipisah tebing 5 tile (hanya double jump). Dua kepingan
+ * dari cekungan '=' bawah (kolom 4-5); skeleton 'e' berpatroli di lantai bawah. Mata (kolom 1, baris 11) menyapu
+ * tebing pertama, mata kedua (kolom 20, baris 6) menyapu tebing kedua: tunggu jeda sebelum double jump. Hantu 'g'
+ * di udara. s1 (kolom 16) membuka segel kolom 18, s2 (kolom 22) membuka segel kolom 24, lalu altar.
+ * Wajib 2 x 25 = 50, ruang salah 49.
+ */
+const SECOND_WIND = [
+  '################################',
+  '################################',
+  '#.................|.....|...RRR#',
+  '#.........g.......|.....|...RRR#',
+  '#.................|...o.|...RRR#',
+  '#.................|..###########',
+  '#.................|.i###########',
+  '#.................|..###########',
+  '#.................|..###########',
+  '#...............o.|..###########',
+  '#..............#################',
+  '#i.............#################',
+  '#..............#################',
+  '#..............#################',
+  '#P.......e.....#################',
+  '####..##########################',
+  '####==##########################',
+  '################################',
+] as const
+
+/**
+ * Level 10 Last Delivery (`abilities`, musuh): ujian akhir. Tiga kepingan (cekungan '=' kolom 3-4), mata (kolom 1,
+ * baris 8) menghukum lompatan saat membanting dan di ruang tengah. s1 (kolom 6) membuka segel kolom 8; skeleton 'e'
+ * (lempar F lalu pungut), hantu 'g'. Tebing 5 tile (kolom 16) hanya dengan double jump. s2 (kolom 18) membuka segel
+ * kolom 20 dan laser mata kanan (kolom 30, baris 6) langsung menyapu jalan atas setinggi badan: pasang saat jeda,
+ * berlindung di atas balok kolom 22, lalu s3 (kolom 25) membuka trapdoor kolom 27-28. Turun ke ruang altar ber-demon
+ * (semburan + bola api). Wajib 3 x 25 = 75, ruang salah 24. Diuji headless: clear 75; tanpa menunggu laser = pecah.
+ */
+const LAST_DELIVERY = [
+  '################################',
+  '################################',
+  '#.......|...........|..........#',
+  '#.......|...g.......|..........#',
+  '#.......|...........|..........#',
+  '#.......|...........|..........#',
+  '#.......|.........o.|.#..o....i#',
+  '#.......|.......###########||###',
+  '#i......|.......###########..###',
+  '#.......|.......###########..###',
+  '#.......|.......###########..###',
+  '#P....o.|...e...##.............#',
+  '###..#############.........#####',
+  '###==#############.RRR.........#',
+  '##################.RRR.........#',
+  '##################.RRR...d.....#',
+  '################################',
+  '################################',
+] as const
+
 export const config = {
   title: 'FRAGILE DELIVERY',
   subtitle: 'To save the relic, you must break it.',
@@ -445,6 +559,10 @@ export const config = {
       { name: 'Stone Shell', hint: 'A stone turtle rolls at anything ahead of it. Jump when it shivers into its shell. Thrown shards bounce off.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
       { name: 'Watching Dark', hint: 'Eyes in the walls fire across the hall. Hop the low beam, never jump into the high one. A ghost hunts you.', goal: '', slamHint: false, abilities: false, enemies: true, rows: WATCHING_DARK },
       { name: 'Cracked Ascent', hint: 'Too high to jump. Slam a shard loose: a cracked relic lets you jump again in mid-air.', goal: '', slamHint: false, abilities: true, enemies: false, rows: CRACKED_ASCENT },
+      { name: 'Stepping Stones', hint: 'Single stones over red crystals. A low beam sweeps the stones, a high one punishes big jumps: wait it out, then hop.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STEPPING_STONES },
+      { name: 'Rolling Thunder', hint: 'A rolling shell, two hunting ghosts and two eyes at once. Jump the roll and the low beam, throw shards (F) at the ghosts.', goal: '', slamHint: false, abilities: false, enemies: true, rows: ROLLING_THUNDER },
+      { name: 'Second Wind', hint: 'Fell the skeleton, then double jump up two walls. An eye watches each climb: jump between its beams.', goal: '', slamHint: false, abilities: true, enemies: true, rows: SECOND_WIND },
+      { name: 'Last Delivery', hint: 'Everything at once. Eyes guard the start and the high road, a ghost hunts, a demon waits below the trapdoor.', goal: '', slamHint: false, abilities: true, enemies: true, rows: LAST_DELIVERY },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {

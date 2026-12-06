@@ -15,13 +15,14 @@ import { loadProgress, rankOf } from './delivery/progress'
 import type { Progress } from './delivery/progress'
 import { MenuScene } from './menu'
 
-/** Grid 2x3 (maks 3 kolom) supaya 6 level tetap lega, bertekstur penuh, dan tidak gepeng. */
+/** Grid 2x3 (maks 3 kolom) supaya 6 level tetap lega, bertekstur penuh, dan tidak gepeng; lebih dari 6 level = 5 kolom x 2 baris (kartu menyempit). */
 const COLS = 3
+const colsFor = (n: number): number => (n > 6 ? Math.ceil(n / 2) : Math.min(COLS, n))
 const CARD_W = 244
 const CARD_H = 140
 const GAP_X = 22
 const GAP_Y = 16
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 export class LevelSelectScene implements Scene {
   private time = 0
@@ -39,8 +40,8 @@ export class LevelSelectScene implements Scene {
     if (input.wasPressed('Escape', 'Backspace')) return this.back()
     if (input.wasPressed('ArrowLeft', 'KeyA')) this.move(-1)
     if (input.wasPressed('ArrowRight', 'KeyD')) this.move(1)
-    if (input.wasPressed('ArrowUp', 'KeyW')) this.move(-COLS)
-    if (input.wasPressed('ArrowDown', 'KeyS')) this.move(COLS)
+    if (input.wasPressed('ArrowUp', 'KeyW')) this.move(-colsFor(config.delivery.levels.length))
+    if (input.wasPressed('ArrowDown', 'KeyS')) this.move(colsFor(config.delivery.levels.length))
     const { x, y } = input.pos
     for (let i = 0; i < n; i++) if (pointRect(x, y, this.cardRect(i)) && this.isOpen(i)) this.selected = i
     if (input.wasPressed('Enter', 'Space')) return this.start(this.selected)
@@ -120,17 +121,18 @@ export class LevelSelectScene implements Scene {
 
   private cardRect(i: number): Rect {
     const n = config.delivery.levels.length
-    const cols = Math.min(COLS, n)
+    const cols = colsFor(n)
+    const cw = Math.min(CARD_W, Math.floor((config.view.w - 80 - (cols - 1) * GAP_X) / cols))
     const rows = Math.ceil(n / cols)
     const col = i % cols
     const row = Math.floor(i / cols)
     const rowCount = row === rows - 1 ? n - row * cols : cols
-    const totalW = rowCount * CARD_W + (rowCount - 1) * GAP_X
+    const totalW = rowCount * cw + (rowCount - 1) * GAP_X
     const startY = rows === 1 ? 175 : 112
     return {
-      x: Math.round(config.view.w / 2 - totalW / 2 + col * (CARD_W + GAP_X)),
+      x: Math.round(config.view.w / 2 - totalW / 2 + col * (cw + GAP_X)),
       y: startY + row * (CARD_H + GAP_Y),
-      w: CARD_W,
+      w: cw,
       h: CARD_H,
     }
   }

@@ -170,7 +170,7 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
 - **Level 4 Stone Shell + kura-kura batu** (`t`, `turtleArt.ts` dari `art/export/turtle.png` 15 frame 16x16, angka `config.delivery.enemies.turtle`): 2 soket (par 50).
   Kura-kura jalan lambat; kurir di depan = gemetar masuk cangkang lalu berguling kencang sampai terhalang, lalu pusing.
   Hanya gulingan yang melukai (`idleSafe`), cangkang kebal lemparan (`armored`, kepingan memantul). Dihindari dengan
-  melompat saat ia gemetar. Level Select menyempitkan kartu bila level lebih dari 3.
+  melompat saat ia gemetar. Level Select: satu baris sampai 6 level, dua baris di atasnya.
 - **Level 5 Watching Dark + hantu + mata** (`spirits.ts`, gambar `spiritArt.ts` dari `art/export/ghost.png` dan
   `eye.png`, angka `config.delivery.enemies.ghost|eye`): 2 soket. Hantu `g` menembus dinding, mengejar, beraura lalu
   menerjang. Mata `i` menempel diam menghadap sisi terbuka; siklus diam -> cincin merah + garis bidik -> laser lurus
@@ -189,9 +189,18 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
 - **3 ending** (prompt 16): `v.run.ending` (`run.ts`, total waste sejak L1; ambang `config.delivery.run.endings`,
   MENDED <= 15, SCARRED <= 60, DUST di atasnya). Layar `drawEnding` di `screens.ts`: relik sesuai nasib + slams/waste/scars
   dari `v.run`; teks di `config.delivery.texts.endings`. Run dari L2/L3 (latihan, `ending` null) memakai ending lama.
-- 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
-  trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
+- 10 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
+  trapdoor, altar di bawah titik mulai), L4 Stone Shell, L5 Watching Dark, L6 Cracked Ascent, lalu
+  lalu L7-L10 yang menggabungkan laser mata dengan musuh (lebih sulit dari L1-L6): L7 Stepping Stones (3 soket, batu
+  pijakan di atas `^` + mata bawah/atas + hantu), L8 Rolling Thunder (L4 + L5: kura-kura, dua hantu, dua mata),
+  L9 Second Wind (`abilities`: skeleton + dua tebing double jump yang masing-masing disapu laser + hantu),
+  L10 Last Delivery (`abilities`: semua musuh, dua mata, trapdoor ke ruang altar ber-demon).
+  **Aturan laser rendah:** melompati laser setinggi badan butuh waktu hampir sempurna (lompatan hanya ~0,1 dtk lebih
+  lama dari tembakan), jadi setiap laser rendah wajib punya tempat aman: balok 1 tile yang menahan laser dan bisa
+  dinaiki (L7 kolom 8, L8 kolom 15, L10 kolom 22). Pemain menunggu tembakan selesai lalu bergerak dalam jedanya.
+  Semuanya kepingan + soket dan sudah diuji selesai lewat simulasi headless; tanpa menunggu jeda laser relik pecah
   (level tutorial lama dibuang).
+  Level Select memakai dua baris kartu ringkas (tanpa pembatas) bila level lebih dari 6; angka Romawi sampai XII.
   Di bawah setiap jembatan `%` wajib hazard `^`. Hazard itu harus **4 tile di bawah lantai** (pantulan `^` ~3,7 tile, jadi
   tidak sampai tepi seberang dan jembatan tidak bisa dilewati tanpa soket), dengan pijakan 2 tile di bawah lantai di
   sisi asal supaya kurir yang jatuh bisa naik kembali. Jembatan **minimal 8 tile**: lompat jalan menjangkau 6 tile dan
