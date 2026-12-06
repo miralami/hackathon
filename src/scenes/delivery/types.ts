@@ -1,6 +1,7 @@
 import type { PlatformBody } from '../../systems/platformer'
 import type { AbilityState } from './abilities'
 import type { Relic } from './artifact'
+import type { EchoState } from './echo'
 import type { Enemy } from './enemies'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
@@ -58,6 +59,8 @@ export interface DeliveryView {
   readonly abilities: Readonly<AbilityState>
   /** Pivot 2: musuh di level (enemies.ts). */
   readonly enemies: readonly Enemy[]
+  /** Pivot 2: Echo dari damage terbuang (echo.ts). */
+  readonly echo: Readonly<EchoState>
   /** Kepingan yang dilempar (F) dan belum dipungut (throw.ts). */
   readonly loose: readonly LooseShard[]
   /** Pivot 2: par level, scar awal, waste run, dan ending (run.ts). */

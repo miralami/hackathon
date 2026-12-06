@@ -37,6 +37,8 @@ export interface GameEvents {
   /** Musuh (enemies.ts). add = damage terbuang dari sentuhan (0 saat kurir masih kebal). */
   'enemy:hit': { kind: string; add: number; x: number; y: number }
   'enemy:kill': { kind: string; x: number; y: number }
+  /** Echo (echo.ts): hantu muncul dari damage terbuang. count = Echo ke-n di level ini. */
+  'enemy:echo': { x: number; y: number; count: number }
   /** Aba-aba serangan (spirits.ts / enemies.ts / throw.ts) untuk suara musuh. */
   'enemy:cue': { kind: string; cue: 'charge' | 'fire' | 'dash' | 'bounce' | 'crash' | 'boom'; x: number; y: number }
   /** Level selesai dalam run (run.ts). scar = dibawa ke level berikutnya, waste = total run sejauh ini. */

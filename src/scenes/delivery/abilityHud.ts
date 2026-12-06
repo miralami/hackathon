@@ -8,7 +8,7 @@ import type { DeliveryView } from './types'
  * Pemilik: Lead (#1). HUD Pivot 2, digambar index.ts tepat setelah drawHud (hud.ts tidak diubah):
  * - meter: bagian scar bawaan (kiri, berarsir), penanda target = scar + par, tanda ambang kemampuan;
  * - baris kemampuan (terbuka/terkunci) di bawah panel relik, hanya di level `abilities: true`;
- * - pemberitahuan saat kemampuan terbuka (AbilityState.notice, diatur abilities.ts).
+ * - pemberitahuan saat kemampuan terbuka (AbilityState.notice, diatur abilities.ts) dan saat Echo muncul (echo.ts).
  * Hanya teks dan bentuk; tidak ada logika (timer ada di abilities.ts).
  */
 
@@ -22,6 +22,7 @@ const SHOWN: readonly AbilityId[] = ['doubleJump', 'dash']
 
 export function drawAbilityHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   drawMeterMarks(ctx, v)
+  if (v.phase === 'play' && v.echo.noticeT > 0) drawEchoNotice(ctx, v.echo.noticeT)
   if (!v.abilities.enabled) return
   drawAbilityRow(ctx, v)
   if (v.phase === 'play' && v.abilities.notice && v.abilities.noticeT > 0) drawNotice(ctx, v.abilities.notice, v.abilities.noticeT)
@@ -95,4 +96,17 @@ function drawNotice(ctx: CanvasRenderingContext2D, id: AbilityId, left: number):
   frame(ctx, w / 2 - mw / 2, 214, mw, 32, 0.92, UI.gold)
   ctx.restore()
   ui.text(ctx, msg, w / 2, 231, { size: 16, weight: 'bold', color: UI.goldHi, align: 'center', alpha: a })
+}
+
+/** Echo muncul (echo.ts): banner merah di bawah banner kemampuan. */
+function drawEchoNotice(ctx: CanvasRenderingContext2D, left: number): void {
+  const msg = config.delivery.texts.echoNotice
+  const { w } = config.view
+  const a = Math.min(1, left / 0.4)
+  const mw = ui.measure(ctx, msg, 15, 'bold') + 48
+  ctx.save()
+  ctx.globalAlpha = a
+  frame(ctx, w / 2 - mw / 2, 254, mw, 30, 0.92, UI.danger)
+  ctx.restore()
+  ui.text(ctx, msg, w / 2, 270, { size: 15, weight: 'bold', color: UI.danger, align: 'center', alpha: a })
 }
