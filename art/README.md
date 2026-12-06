@@ -38,7 +38,7 @@ Pitch keluaran = kelipatan bulat pitch asli Gemini supaya kepadatan piksel semua
 
 | File | Frame | Isi |
 |---|---|---|
-| `courier_full.png` | 16 x 54x48, kaki di (27, 46) | idle0-3, run0-3 (run3 = pose berdiri, tidak dipakai), jump0-3, land, place, hurt, stumble |
+| `courier_full.png` (cadangan; kurir yang dipakai `courier.png`) | 16 x 54x48, kaki di (27, 46) | idle0-3, run0-3 (run3 = pose berdiri, tidak dipakai), jump0-3, land, place, hurt, stumble |
 | `relic_states.png` | 6 x 50x74 | relik bercawan: pristine, berkilau, chipped, cracked, critical, shattered |
 | `relic_crystal.png` | 5 x 22x20 | kristal saja (punggung kurir): pristine, berkilau, chipped, cracked, critical |
 | `level_objects.png` | rapat, rect di atlas | ground, roots, brick, altarstone `=`, moss `~`, redcrystal `^`, bridge, bridge_ghost, seal_closed, seal_open, socket_empty, socket_filled, oneway, fragile, spring, mover, shard, hangmoss |
