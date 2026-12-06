@@ -4,21 +4,24 @@ import { tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { ReceiverState } from './receiver'
 import portalUrl from '../../../art/export/portal.png'
+import socketUrl from '../../../art/export/stone_socket.png'
 import wallUrl from '../../../art/export/rune_wall.png'
 
 /**
- * Pemilik: Art (#4). Segel dan altar gambar tim.
+ * Pemilik: Art (#4). Segel, soket, dan altar gambar tim (Piskel).
  * rune_wall.png (32x256): tutup 0-15, badan rune 16-247 (diulang sesuai panjang), alas 248-255. Satu deret segel
  * '|' digambar sebagai satu tiang utuh dari tile pertamanya; deret mendatar (trapdoor) diputar 90 derajat.
  * Segel terbuka ':' = tiang yang sama, transparan. portal.png: 8 frame 32x48 berputar, digambar 2x rata bawah zona
  * altar dengan cahaya warna keadaan (diam ungu, scan biru, terima hijau, tolak merah).
+ * stone_socket.png: 10 frame 32x32 digambar 2x rata bawah tile: kosong 0/1 berdenyut (tanda masukkan), terisi =
+ * pemasangan 2-5 sekali sejak pertama terlihat terisi, lalu aktif 6-9 berulang.
  */
 function load(url: string): HTMLImageElement {
   const img = new Image()
   img.src = url
   return img
 }
-const IMG = { wall: load(wallUrl), portal: load(portalUrl) }
+const IMG = { wall: load(wallUrl), portal: load(portalUrl), socket: load(socketUrl) }
 const ready = (img: HTMLImageElement): boolean => img.complete && img.naturalWidth > 0
 const CAP = 16
 const BASE = 8
@@ -75,5 +78,26 @@ export function drawPortalArt(g: CanvasRenderingContext2D, r: ReceiverState, t: 
   g.imageSmoothingEnabled = false
   g.drawImage(IMG.portal, f * 32, 0, 32, 48, cx - 32, bottom - 96, 64, 96)
   if (i > 1) draw.glow(g, cx, bottom - 52, 30, LIGHT[i]!, 0.35)
+  return true
+}
+
+/** Waktu (detik level) soket pertama kali terlihat terisi, per peta; peta baru tiap level/ulang. */
+const filledAt = new WeakMap<TileMap, Map<number, number>>()
+
+export function drawStoneSocket(g: CanvasRenderingContext2D, map: TileMap, ch: string, x: number, y: number, s: number, t: number): boolean {
+  const T = config.delivery.tiles
+  if ((ch !== T.socket && ch !== T.socketFilled) || !ready(IMG.socket)) return false
+  let f = Math.floor(t / 0.6) % 2
+  if (ch === T.socketFilled) {
+    let seen = filledAt.get(map)
+    if (!seen) filledAt.set(map, (seen = new Map()))
+    const key = Math.round(y / s) * map.cols + Math.round(x / s)
+    if (!seen.has(key)) seen.set(key, t)
+    const age = t - seen.get(key)!
+    f = age < 0.4 ? 2 + Math.floor(age / 0.1) : 6 + (Math.floor((age - 0.4) / 0.15) % 4)
+    draw.glow(g, x + s / 2, y + s - 22, 30, config.delivery.colors.shard, 0.3)
+  }
+  g.imageSmoothingEnabled = false
+  g.drawImage(IMG.socket, f * 32, 0, 32, 32, Math.round(x + s / 2 - 32), Math.round(y + s - 64), 64, 64)
   return true
 }
