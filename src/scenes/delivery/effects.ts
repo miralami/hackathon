@@ -15,12 +15,19 @@ export function bindEffects(): () => void {
   const offs: Array<() => void> = [
     // Retak tidak sengaja (level bersoket) = terbuang: serpihan merah kusam, shake, "WASTED +N".
     // Di tutorial retak adalah progres: serpihan kaca + "CRACK +N". Benturan ringan: debu kecil.
-    events.on('artifact:impact', ({ add, x, y, wasted }) => {
+    events.on('artifact:impact', ({ add, x, y, wasted, kind }) => {
       if (add <= 0) {
         particles.burst({ x, y, count: 3, color: p.dim, speed: 60, angle: -Math.PI / 2, spread: 2, life: 0.25, size: 2 })
         return
       }
       const T = config.delivery.texts
+      // Guncangan sprint (berulang): serpihan kecil + teks, shake ringan supaya tidak melelahkan.
+      if (kind === 'jostle') {
+        particles.burst({ x, y: y - 20, count: 4, color: c.wasted, speed: 80, angle: -Math.PI / 2, spread: 2, life: 0.35, size: 2, gravity: 500 })
+        juice.shake(1.2)
+        juice.text(x, y - 36, `${wasted ? T.wasted : T.crack} +${add}`, c.wasted)
+        return
+      }
       if (wasted) {
         particles.burst({ x, y, count: 6 + add, color: c.wasted, speed: 120, angle: -Math.PI / 2, spread: 2.4, life: 0.45, size: 3, gravity: 700 })
         particles.burst({ x, y, count: 8, color: p.dim, speed: 50, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 2, drag: 3 })

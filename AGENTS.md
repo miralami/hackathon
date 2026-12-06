@@ -88,14 +88,15 @@ src/
 - **Global update**: `particles`, `tweens`, `juice`, `warpGrid`, `postfx` di-update `main.ts`.
   Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
 - **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
-- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash), E (twist), M (mute), 1..5 (demo
+- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery), E (twist), M (mute), 1..5 (demo
   modifier), G/Esc (platformer), H (dev: hitbox).
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
 
 Game yang dikumpulkan. Menu MULAI -> `DeliveryScene`. **Pivot Minggu 00.00:** relik selalu di tas,
-kepingan dari batu altar `=`, soket `o` membuka jembatan `%` dan segel `|`, altar tetap 50-79
-(lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
+kepingan dari batu altar `=` (`shardCost` 25), soket `o` membuka jembatan `%` dan segel `|`. **Altar menerima relik
+apa pun yang belum hancur** (aturan 50-79 dihapus, 6 Des). Shift = sprint di tanah, tiap 0,5 dtk +2 retak terbuang
+(`sprint.ts`). (lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
 `PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
 
 **Pivot 2 (rencana, belum dikerjakan; lihat `RENCANA.md` bagian PIVOT 2):** retak memberi kemampuan

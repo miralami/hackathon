@@ -63,7 +63,7 @@ function drawClear(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const top = h / 2 - ph / 2
   goldText(ctx, t.clear, w / 2, top + 46, 46)
   divider(ctx, w / 2, top + 82, 340)
-  const margin = config.delivery.accept.max - v.relic.damage
+  const margin = config.delivery.states.shattered - 1 - v.relic.damage
   const stats = shardLevel
     ? `${t.statShards} ${v.sockets.filter((s) => s.filled).length}   ·   ${t.statWasted} ${v.wasted}   ·   ${t.statMargin} ${margin}`
     : `${t.statCracks} ${v.relic.damage}   ·   ${t.statMargin} ${margin}`
