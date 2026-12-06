@@ -82,6 +82,10 @@ export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wast
   const w = 300
   const h = 18
   ui.text(ctx, `${texts.damage}: ${dmg} / 100`, x, y - 19, { size: 17, weight: 'bold', color: UI.parchment })
+  // CRITICAL mengubah aturan (input tertunda, lag.ts): penanda tetap di kiri bawah bar.
+  if (dmg >= config.delivery.states.critical && dmg < config.delivery.states.shattered) {
+    ui.text(ctx, texts.controlsLag, x, y + h + 13, { size: 11, weight: 'bold', color: UI.danger })
+  }
   if (wasted > 0) ui.text(ctx, `${texts.wasted} ${wasted}`, x + w, y + h + 13, { size: 11, weight: "bold", color: colors.wasted, align: "right" })
   // Wadah: tinta + bingkai emas tua.
   ctx.fillStyle = UI.ink

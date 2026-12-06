@@ -2,6 +2,7 @@ import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
 import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt } from './art'
+import { crackJitter, drawCrackFx } from './crackfx'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
 import type { DeliveryView } from './types'
@@ -9,7 +10,7 @@ import type { DeliveryView } from './types'
 /**
  * Pemilik: Low-spec + HUD (#3). Gambar dunia ke canvas offscreen yang ukurannya
  * mengikuti damage (low-spec), lalu perbesar tanpa smoothing. Fisika tidak tersentuh.
- * Relik di punggung kurir digambar di dunia (ikut pecah resolusi), retakan per state.
+ * Relik digambar di dunia (ikut pecah resolusi), retakan per state. Warna/glitch/getaran per state: crackfx.ts.
  */
 export class WorldRenderer {
   private off = document.createElement('canvas')
@@ -26,10 +27,12 @@ export class WorldRenderer {
     if (!g) return
     g.setTransform(tier.w / w, 0, 0, tier.h / h, 0, 0)
     drawWorld(g, v)
+    const j = crackJitter(v.relic.damage, v.time)
     ctx.save()
     ctx.imageSmoothingEnabled = false
-    ctx.drawImage(this.off, 0, 0, w, h)
+    ctx.drawImage(this.off, j.x, j.y, w, h)
     ctx.restore()
+    drawCrackFx(ctx, this.off, v.relic.damage, v.time)
   }
 }
 

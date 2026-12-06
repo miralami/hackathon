@@ -122,6 +122,9 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
+- **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
+  bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.
+  Visual di `crackfx.ts`, angka di `config.delivery.crackFx`.
 - 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
   trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
   (level tutorial lama dibuang).

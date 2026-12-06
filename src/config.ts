@@ -406,6 +406,11 @@ export const config = {
     /** Freeze sesaat saat artefak pecah sebelum layar gagal (detik). */
     shatterFreeze: 0.6,
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
+    /**
+     * Retak mengubah dunia (brief): CRACKED (50+) warna bergeser + glitch sesekali; CRITICAL (80+) lebih kuat,
+     * layar bergetar, dan input gerak tertunda criticalLag detik (aturan, bukan hanya tampilan).
+     */
+    crackFx: { tintColor: '#b48cf0', crackedTint: 0.3, criticalTint: 0.4, crackedEvery: 4, criticalEvery: 1.8, glitchDur: 0.16, criticalLag: 0.12 },
     lowSpec: [
       { min: 80, w: 320, h: 180 },
       { min: 50, w: 480, h: 270 },
@@ -456,7 +461,7 @@ export const config = {
       { title: 'The Breaking Point', icon: 'meter', lines: [
         'At 100 damage the relic shatters and the world collapses.',
         'Take only the shards you need: one slam too many is fatal.',
-        'The more it cracks, the more the world breaks with it.',
+        'The world breaks with it: at 80, even your controls start to lag.',
       ] },
       { title: 'Controls', icon: 'keys', lines: [
         'A/D or arrows: move  ·  SPACE/W: jump (hold for higher)',
@@ -483,6 +488,8 @@ export const config = {
       hint: 'A/D move · SHIFT sprint (cracks) · SPACE jump · E shard · R restart · ESC pause',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
+      criticalLag: 'THE WORLD IS FAILING · CONTROLS LAG',
+      controlsLag: 'CONTROLS LAG',
       enoughShards: 'Enough shards. One more slam shatters the relic.',
       tooCracked: "The relic can't survive what's left. Press R.",
       socketHint: 'Press E to place a shard',
