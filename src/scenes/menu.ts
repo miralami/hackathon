@@ -8,7 +8,7 @@ import { pointRect } from '../systems/collision'
 import type { Rect } from '../systems/collision'
 import { draw } from '../systems/draw'
 import * as fx from '../systems/fantasy'
-import { divider, frame, goldText, scroll, UI, vine } from '../systems/fantasy'
+import { divider, frame, goldText, UI } from '../systems/fantasy'
 import { screenBorder } from '../systems/fantasyDeco'
 import { ui } from '../systems/ui'
 import { drawBackgroundArt, drawRelicIcon } from './delivery/art'
@@ -103,42 +103,36 @@ export class MenuScene implements Scene {
     this.drawMotes(ctx, w, h)
     screenBorder(ctx, w, h, t)
 
-    // Kristal relik di puncak judul.
-    const ry = 58 + Math.sin(t * 1.6) * 4
-    draw.glow(ctx, w / 2, ry, 60, UI.gem, 0.4 + 0.1 * Math.sin(t * 2.2))
-    drawRelicIcon(ctx, w / 2, ry, 1, t)
+    // Kristal relik kanonis (ungu-mutiara berurat emas) melayang di puncak judul.
+    const ry = 66 + Math.sin(t * 1.6) * 4
+    draw.glow(ctx, w / 2, ry, 58, '#c9b4ff', 0.42 + 0.1 * Math.sin(t * 2.2))
+    drawRelicIcon(ctx, w / 2, ry, 1.35, t)
 
-    // Plakat kayu di belakang judul.
-    frame(ctx, w / 2 - 230, 88, 460, 120, 0.78)
-    vine(ctx, w / 2 - 220, w / 2 - 60, 90, 3, t, 2)
-    vine(ctx, w / 2 + 60, w / 2 + 220, 90, 6, t, 2)
+    // Plakat kayu-batu berlumut di belakang judul (di-tile tajam, tanpa sulur kotak hijau prosedural).
+    frame(ctx, w / 2 - 236, 98, 472, 134, 0.92)
     const [first, ...rest] = config.title.split(' ')
-    goldText(ctx, first ?? config.title, w / 2, 122, 60)
-    goldText(ctx, rest.join(' '), w / 2, 180, 60)
-    divider(ctx, w / 2, 218, 420)
-    ui.text(ctx, config.subtitle.toUpperCase(), w / 2, 240, { size: 15, weight: 'bold', color: UI.parchment, align: 'center' })
+    goldText(ctx, first ?? config.title, w / 2, 140, 56)
+    goldText(ctx, rest.join(' '), w / 2, 194, 52)
+    divider(ctx, w / 2, 246, 360)
+    ui.text(ctx, config.subtitle.toUpperCase(), w / 2, 272, { size: 14, weight: 'bold', color: UI.parchment, align: 'center' })
 
-    scroll(ctx, w / 2 - 320, 262, 640, 50)
-    config.lore.forEach((line, i) => {
-      ui.text(ctx, line, w / 2, 278 + i * 19, { size: 13, color: UI.scrollInk, align: 'center', outline: false })
-    })
-
+    // Ruang napas hutan gelap di antara judul dan tombol (lore lengkap ada di Almanac).
     const labels = [config.texts.play, config.texts.levels, config.texts.almanac, audio.muted ? config.texts.muteOff : config.texts.muteOn]
     const sizes = [24, 18, 18, 15]
     this.rects().forEach((r, i) => fx.button(ctx, r.x, r.y, r.w, r.h, labels[i]!, this.focus === i, sizes[i], t))
 
-    ui.text(ctx, config.texts.menuHint, w / 2, h - 56, { size: 13, color: UI.muted, align: 'center', alpha: 0.9 })
-    ui.text(ctx, config.texts.credits, w / 2, h - 38, { size: 11, color: UI.muted, align: 'center', alpha: 0.75 })
+    ui.text(ctx, config.texts.menuHint, w / 2, h - 54, { size: 12, color: UI.muted, align: 'center', alpha: 0.9 })
+    ui.text(ctx, config.texts.credits, w / 2, h - 36, { size: 10, color: UI.muted, align: 'center', alpha: 0.72 })
   }
 
-  /** PLAY, lalu LEVELS + ALMANAC berdampingan, lalu SOUND. */
+  /** PLAY, lalu LEVELS + ALMANAC berdampingan, lalu SOUND (struktur klasik tetap). */
   private rects(): Rect[] {
     const cx = config.view.w / 2
     return [
-      { x: cx - BTN_W / 2, y: 326, w: BTN_W, h: BTN_H },
-      { x: cx - 205, y: 384, w: 190, h: 38 },
-      { x: cx + 15, y: 384, w: 190, h: 38 },
-      { x: cx - 85, y: 434, w: 170, h: 32 },
+      { x: cx - BTN_W / 2, y: 312, w: BTN_W, h: BTN_H },
+      { x: cx - 208, y: 372, w: 194, h: 40 },
+      { x: cx + 14, y: 372, w: 194, h: 40 },
+      { x: cx - 90, y: 424, w: 180, h: 34 },
     ]
   }
 

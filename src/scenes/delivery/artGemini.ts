@@ -235,17 +235,16 @@ export function gIcon(g: CanvasRenderingContext2D, name: string, x: number, y: n
   return gSprite(g, 'icons', 'i_' + name, x, y + f.rect[3]! / 2)
 }
 
-/** Ikon halaman almanac. False = biarkan almanac.ts menggambar versi prosedural. */
+/** Ikon halaman almanac: memakai crystal_relic.png (relicArt.ts) untuk relik, bukan relic_states biru. */
 export function gAlmanacIcon(g: CanvasRenderingContext2D, icon: string, x: number, y: number, t: number): boolean {
   const bob = Math.sin(t * 2) * 3
-  // Relik: relic.png (relicArt.ts), relic_states hanya cadangan.
-  if (icon === 'relic') return drawRelicPng(g, x, y + bob, -1, t, 3) || gRelicState(g, x, y + bob, -1, t)
+  if (icon === 'relic') return drawRelicPng(g, x, y + bob, -1, t, 3)
   if (icon === 'shard') {
     draw.glow(g, x, y + bob, 44, config.delivery.colors.shard, 0.35)
     return gSprite(g, 'level_objects', 'o_socket_filled', x, y + 30 + bob, false, 2)
   }
-  if (icon === 'crack') return drawRelicPng(g, x, y, 3, t, 3) || gRelicState(g, x, y, 3, t)
-  if (icon === 'meter') return drawRelicPng(g, x, y + bob, 4, t, 3) || gRelicState(g, x, y + bob, 4, t)
+  if (icon === 'crack') return drawRelicPng(g, x, y, 3, t, 3)
+  if (icon === 'meter') return drawRelicPng(g, x, y + bob, 4, t, 3)
   if (icon === 'keys') return gSprite(g, 'courier_full', 'c_' + COURIER[cycle([4, 5, 6], 0.12, t)], x, y + 46, false, 2)
   return false
 }

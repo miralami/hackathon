@@ -40,13 +40,13 @@ export class PauseScene implements Scene {
   render(ctx: CanvasRenderingContext2D): void {
     const { w, h } = config.view
     const t = this.time
-    veil(ctx, w, h, 0.6)
-    frame(ctx, w / 2 - 170, 96, 340, 340, 0.95)
-    goldText(ctx, config.texts.paused, w / 2, 140, 40)
-    divider(ctx, w / 2, 172, 260)
+    veil(ctx, w, h, 0.72)
+    frame(ctx, w / 2 - 178, 76, 356, 384, 0.97)
+    goldText(ctx, config.texts.paused, w / 2, 124, 38)
+    divider(ctx, w / 2, 158, 250)
     const labels = this.labels()
-    this.rects().forEach((r, i) => fx.button(ctx, r.x, r.y, r.w, r.h, labels[i]!, this.focus === i, i === 0 ? 20 : 16, t))
-    ui.text(ctx, config.texts.pauseHint, w / 2, 416, { size: 12, color: UI.muted, align: 'center' })
+    this.rects().forEach((r, i) => fx.button(ctx, r.x, r.y, r.w, r.h, labels[i]!, this.focus === i, i === 0 ? 19 : 15, t))
+    ui.text(ctx, config.texts.pauseHint, w / 2, 428, { size: 12, color: UI.muted, align: 'center' })
   }
 
   private labels(): string[] {
@@ -77,6 +77,6 @@ export class PauseScene implements Scene {
 
   private rects(): Rect[] {
     const cx = config.view.w / 2
-    return [0, 1, 2, 3].map((i) => ({ x: cx - 115, y: 192 + i * 52, w: 230, h: 40 }))
+    return [0, 1, 2, 3].map((i) => ({ x: cx - 120, y: 184 + i * 56, w: 240, h: 42 }))
   }
 }

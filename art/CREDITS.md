@@ -12,6 +12,7 @@ Daftar aset yang dipakai:
 - `skeleton.png`, `demon.png`, `fireball.png`, `turtle.png`, `ghost.png`, `eye.png` — musuh.
 - `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` — latar tiga lapis.
 - `forest_sheet.png` — panel, tombol, pembatas, dan dekorasi UI.
+- `ui_overgrown.png` — panel kayu-batu 9-slice, HUD Relic Vessel berakar, gulungan perkamen, segel ritual, dan ikon kemampuan (skrip Aseprite `art/tools/ui_overgrown_gen.lua`).
 
 Teks, efek partikel, dan hiasan prosedural digambar lewat kode (`src/systems/fantasy.ts`, `src/scenes/delivery/artfx.ts`). Kredit audio ada di `public/sfx/CREDITS.md`.
 

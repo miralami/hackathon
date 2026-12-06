@@ -1,5 +1,6 @@
 import { FONT_STACK } from './ui'
 import * as uiArt from './uiArt'
+import { drawScrollArt } from './uiOvergrown'
 
 /**
  * Gaya UI fantasi Fragile Delivery (serasi dengan hutan High Forest): panel kayu gelap berbingkai
@@ -121,8 +122,9 @@ export function vine(ctx: CanvasRenderingContext2D, x0: number, x1: number, y: n
   ctx.restore()
 }
 
-/** Gulungan perkamen (tujuan level): badan krem, ujung tergulung cokelat. Teks pakai UI.scrollInk. */
+/** Gulungan perkamen (Almanac): memakai aset perkamen bertekstur (uiOvergrown) dulu, fallback prosedural. */
 export function scroll(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, alpha = 0.96): void {
+  if (drawScrollArt(ctx, x, y, w, h, alpha)) return
   x = R(x); y = R(y); w = R(w); h = R(h)
   ctx.save()
   ctx.globalAlpha = alpha

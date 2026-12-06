@@ -1,157 +1,215 @@
 import { config } from '../../config'
-import { gIcon } from './artGemini'
-import { diamond, frame, goldText, scroll, UI } from '../../systems/fantasy'
+import { draw } from '../../systems/draw'
+import { diamond, frame, goldText, UI } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
+import {
+  drawHudBarArt, drawMossCanopy, drawPlaqueArt, drawSquareStone, drawUiSprite, HUD_BAR_GEO, overgrownReady,
+} from '../../systems/uiOvergrown'
+import { drawRelicFrame, relicFrameFor } from './art'
 import { getArtifactState } from './artifact'
 import { resultColor, resultText } from './receiver'
 import type { DeliveryView } from './types'
 
+/** Geometri HUD bar kiri-atas (dipakai bersama oleh abilityHud.ts agar tanda par/scar/ambang presisi). */
+export const HUD_X = 12
+export const HUD_Y = 8
+export const HUD_BAR = {
+  x: HUD_X + HUD_BAR_GEO.bar[0],
+  y: HUD_Y + HUD_BAR_GEO.bar[1],
+  w: HUD_BAR_GEO.bar[2],
+  h: HUD_BAR_GEO.bar[3],
+}
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+
 /**
- * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
- * Kiri atas: meter relik (bagian terbuang beda warna, label state di dalam bar), kepingan + soket.
- * Kanan atas: LEVEL n/N. Gaya panel fantasi (systems/fantasy). Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik
- * (dan "cukup kepingan" saat dekat batu altar). Dekat soket: prompt E.
+ * HUD Gameplay "Chaos But Proper": bertekstur batu, akar, dan lumut yang menyatu dengan hutan,
+ * tanpa kotak teks programmer (DAMAGE/SHARDS/SOCKETS), tanpa scroll tujuan permanen, dan tanpa bar footer.
+ * Disembunyikan saat layar ritual clear/fail/ending aktif agar tidak bentrok dengan overlay.
  */
 export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
+  if (v.phase === 'clear' || v.phase === 'fail' || v.phase === 'ending') return
   const { texts } = config.delivery
-  const { w, h } = config.view
+  const { w } = config.view
   const def = config.delivery.levels[v.levelIndex]
 
-  // Kiri atas: panel relik (meter + state, lalu kepingan/soket).
-  const shardRow = v.sockets.length > 0
-  frame(ctx, 14, 12, 352, shardRow ? 110 : 80, 0.88)
-  drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 30, 50)
-  gIcon(ctx, 'relic_life', 330, 26)
-  if (shardRow) drawShards(ctx, v, 30, 102)
+  // Kanopi lumut tipis di pojok atas agar HUD menyatu dengan rimbunan pohon
+  drawMossCanopy(ctx, 0, -6, 330, 0.9, 0.55)
+  drawMossCanopy(ctx, w - 210, -6, 210, 0.9, 0.5, true)
 
-  // Kanan atas: level.
-  frame(ctx, w - 194, 12, 180, 58, 0.88)
-  goldText(ctx, `${texts.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w - 104, 33, 18)
-  ui.text(ctx, v.levelName.toUpperCase(), w - 104, 54, { size: 12, weight: 'bold', color: UI.parchment, align: 'center' })
-
-  // Tengah atas: tujuan (dipecah per kalimat supaya muat di antara panel).
-  if (def?.goal) {
-    const lines = def.goal.split(/(?<=\.) /)
-    scroll(ctx, 396, 16, w - 194 - 396 - 30, 18 + lines.length * 17)
-    lines.forEach((line, i) => ui.text(ctx, line.toUpperCase(), (384 + w - 212) / 2, 32 + i * 17, { size: 12, weight: 'bold', color: UI.scrollInk, align: 'center', outline: false }))
+  // Kiri atas: Relic Cradle + bilah fraktur berakar (atau fallback meter bila gambar belum termuat)
+  if (overgrownReady()) {
+    drawOvergrownVesselHud(ctx, v)
+  } else {
+    frame(ctx, 14, 12, 340, v.sockets.length ? 104 : 76, 0.9)
+    drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 28, 44)
   }
+
+  // Kanan atas: plakat kayu berlumut mungil (I · ALTAR STONE)
+  const num = NUMERALS[v.levelIndex] ?? String(v.levelIndex + 1)
+  const title = v.levelName.toUpperCase()
+  const pw = Math.max(166, Math.min(236, Math.ceil(ui.measure(ctx, `${num}  ·  ${title}`, 13, 'bold')) + 48))
+  const px = w - pw - 12
+  if (!drawPlaqueArt(ctx, px, 10, pw, 44, 0.96)) frame(ctx, px, 10, pw, 44, 0.9)
+  goldText(ctx, `${num}  ·  ${title}`, px + pw / 2, 33, 13, false)
 
   if (v.phase === 'play') {
     drawSocketPrompt(ctx, v)
     if (def?.slamHint && v.shards === 0 && v.sockets.every((s) => !s.filled)) drawSlamHint(ctx, v)
     if (v.warning) {
       const warn = v.sockets.length ? texts.noRelic : texts.tooCracked
-      const ww = ui.measure(ctx, warn, 18, 'bold') + 48
-      frame(ctx, w / 2 - ww / 2, 172, ww, 34, 0.92, UI.danger)
-      ui.text(ctx, warn, w / 2, 190, { size: 18, weight: 'bold', color: UI.danger, align: 'center' })
+      drawBannerPlaque(ctx, w / 2, 86, warn, UI.danger)
     } else if (v.enough && nearStone(v, 4)) {
-      // Bukan bahaya langsung: emas, tanpa kilat/guncangan. Banting lagi tetap menghancurkan relik.
-      const ww = ui.measure(ctx, texts.enoughShards, 16, 'bold') + 48
-      frame(ctx, w / 2 - ww / 2, 172, ww, 32, 0.92, UI.gold)
-      ui.text(ctx, texts.enoughShards, w / 2, 189, { size: 16, weight: 'bold', color: UI.goldHi, align: 'center' })
+      drawBannerPlaque(ctx, w / 2, 86, texts.enoughShards, UI.goldHi)
     }
   }
 
-  // Pesan altar di tengah, di atas area main.
+  // Pesan altar saat scan / hasil singkat di atas arena
   const r = v.receiver
   const msg = r.scanT > 0 ? texts.scanning : v.phase === 'play' && r.result && r.resultT > 0 ? resultText(r.result) : ''
   if (msg) {
     const col = r.scanT > 0 ? config.delivery.colors.glass : resultColor(r.result!)
-    const mw = ui.measure(ctx, msg, 16, 'bold') + 48
-    frame(ctx, w / 2 - mw / 2, 134, mw, 32, 0.9, col)
-    ui.text(ctx, msg, w / 2, 151, { size: 16, weight: 'bold', color: col, align: 'center' })
-  }
-
-  // Bawah: petunjuk kontrol; memudar setelah hintTime detik main (lantai baris bawah tetap terlihat).
-  const hintA = v.phase === 'play' ? Math.max(0, Math.min(1, config.delivery.hintTime + 1 - v.time)) : 1
-  if (hintA > 0) {
-    frame(ctx, w / 2 - 280, h - 30, 560, 24, 0.85 * hintA)
-    ui.text(ctx, texts.hint, w / 2, h - 18, { size: 12, color: UI.muted, align: 'center', alpha: hintA })
+    drawBannerPlaque(ctx, w / 2, 86, msg, col)
   }
 }
 
-function stateColor(dmg: number): string {
+function drawBannerPlaque(ctx: CanvasRenderingContext2D, cx: number, y: number, msg: string, color: string): void {
+  const mw = Math.ceil(ui.measure(ctx, msg, 14, 'bold')) + 56
+  if (!drawPlaqueArt(ctx, cx - mw / 2, y - 20, mw, 40, 0.94)) frame(ctx, cx - mw / 2, y - 18, mw, 36, 0.92, color)
+  ui.text(ctx, msg, cx, y + 1, { size: 14, weight: 'bold', color, align: 'center' })
+}
+
+function barFillColor(dmg: number): string {
   const { states } = config.delivery
-  return dmg < states.cracked ? UI.gem : dmg < states.critical ? UI.good : UI.danger
+  return dmg < states.cracked ? '#c8b8ff' : dmg < states.critical ? '#f0be50' : UI.danger
 }
 
-/**
- * Angka damage + bar 0-100: bagian kepingan (sengaja) dari kiri, bagian terbuang (tidak sengaja,
- * merah bergaris) dari kanan, penanda di posisi total. (x,y) = kiri-atas bar.
- */
-export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
-  const { texts, colors } = config.delivery
-  const w = 300
-  const h = 18
-  ui.text(ctx, `${texts.damage}: ${dmg} / 100`, x, y - 19, { size: 17, weight: 'bold', color: UI.parchment })
-  // CRITICAL mengubah aturan (input tertunda, lag.ts): penanda tetap di kiri bawah bar.
-  if (dmg >= config.delivery.states.critical && dmg < config.delivery.states.shattered) {
-    ui.text(ctx, texts.controlsLag, x, y + h + 13, { size: 11, weight: 'bold', color: UI.danger })
+/** Wadah Relik bundar + bilah fraktur 4-notch berakar + deretan shard & soket menggantung (tanpa teks label). */
+function drawOvergrownVesselHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
+  const dmg = v.relic.damage
+  const wasted = v.relic.wasted
+  const isCrit = dmg >= config.delivery.states.critical && dmg < config.delivery.states.shattered
+  const [vx, vy, vr] = HUD_BAR_GEO.vessel
+  const vcx = HUD_X + vx
+  const vcy = HUD_Y + vy
+
+  // 1. Latar gelap di balik rongga Vessel & track bar
+  ctx.save()
+  ctx.fillStyle = '#140e12'
+  ctx.beginPath()
+  ctx.arc(vcx, vcy, vr + 2, 0, Math.PI * 2)
+  ctx.fill()
+  ctx.fillRect(HUD_BAR.x, HUD_BAR.y, HUD_BAR.w, HUD_BAR.h)
+
+  // 2. Isi retakan disengaja (kiri) + terbuang (kanan menjalar ke kiri)
+  const planned = Math.max(0, dmg - wasted)
+  const pw = (HUD_BAR.w * Math.min(100, planned)) / 100
+  if (pw > 0) {
+    ctx.fillStyle = barFillColor(dmg)
+    ctx.fillRect(HUD_BAR.x, HUD_BAR.y, pw, HUD_BAR.h)
+    ctx.fillStyle = 'rgba(255,255,255,0.32)'
+    ctx.fillRect(HUD_BAR.x, HUD_BAR.y, pw, 4)
+    ctx.fillStyle = 'rgba(0,0,0,0.28)'
+    ctx.fillRect(HUD_BAR.x, HUD_BAR.y + HUD_BAR.h - 4, pw, 4)
   }
-  if (wasted > 0) ui.text(ctx, `${texts.wasted} ${wasted}`, x + w, y + h + 13, { size: 11, weight: "bold", color: colors.wasted, align: "right" })
-  // Wadah: tinta + bingkai emas tua.
+  const ww = (HUD_BAR.w * Math.min(wasted, 100 - planned)) / 100
+  if (ww > 0) {
+    const wx = HUD_BAR.x + HUD_BAR.w - ww
+    ctx.fillStyle = config.delivery.colors.wasted
+    ctx.fillRect(wx, HUD_BAR.y, ww, HUD_BAR.h)
+    ctx.fillStyle = 'rgba(24, 8, 12, 0.55)'
+    for (let sx = wx + 2; sx < wx + ww; sx += 6) ctx.fillRect(sx, HUD_BAR.y, 2, HUD_BAR.h)
+  }
+  ctx.restore()
+
+  // 3. Bingkai batu-akar hud_bar di atas isi (notch batu otomatis membagi 4 segmen!)
+  drawHudBarArt(ctx, HUD_X, HUD_Y)
+
+  // 4. Relik kanonis (relic.png ungu-mutiara berurat emas) hidup & retak di tengah Vessel
+  const glowCol = isCrit ? UI.danger : '#c9b4ff'
+  draw.glow(ctx, vcx, vcy, 28, glowCol, isCrit ? 0.5 + 0.2 * Math.sin(v.time * 8) : 0.34)
+  drawRelicFrame(ctx, vcx, vcy, relicFrameFor(dmg, v.time), 1.65, v.time)
+
+  // 5. Angka kecil di bibir bawah Vessel (tanpa kata DAMAGE)
+  ctx.save()
+  ctx.fillStyle = '#1b120c'
+  ctx.fillRect(vcx - 15, vcy + vr - 2, 30, 15)
+  ctx.strokeStyle = isCrit ? UI.danger : UI.goldDark
+  ctx.lineWidth = 1.5
+  ctx.strokeRect(vcx - 15, vcy + vr - 2, 30, 15)
+  ctx.restore()
+  ui.text(ctx, String(dmg), vcx, vcy + vr + 6, {
+    size: 11, weight: 'bold', color: isCrit ? '#ff9999' : UI.goldHi, align: 'center',
+  })
+
+  // 6. Baris ikon menggantung di bawah bilah: kepingan + soket (tanpa teks SHARDS/SOCKETS)
+  const rowY = HUD_Y + HUD_BAR_GEO.h + 8
+  if (v.sockets.length > 0) {
+    let cx = HUD_BAR.x + 12
+    const shownShards = Math.max(v.shards, 1)
+    for (let i = 0; i < shownShards; i++) {
+      const has = i < v.shards
+      if (has) draw.glow(ctx, cx, rowY, 16, '#c9b4ff', 0.48)
+      ctx.save()
+      ctx.globalAlpha = has ? 1 : 0.28
+      if (!drawUiSprite(ctx, 'cursor_shard', cx, rowY, 1.05)) {
+        shardIcon(ctx, cx, rowY, 7, config.delivery.colors.shard)
+      }
+      ctx.restore()
+      cx += 22
+    }
+    // Pemisah kayu tipis
+    ctx.fillStyle = 'rgba(138, 90, 30, 0.65)'
+    ctx.fillRect(cx + 2, rowY - 8, 2, 16)
+    cx += 18
+    for (const s of v.sockets) {
+      if (!drawUiSprite(ctx, s.filled ? 'socket_filled' : 'socket_empty', cx, rowY, 0.85)) {
+        ctx.fillStyle = UI.ink
+        diamond(ctx, cx, rowY, 8)
+        ctx.fillStyle = s.filled ? config.delivery.colors.shard : '#2b2038'
+        diamond(ctx, cx, rowY, 5)
+      }
+      cx += 26
+    }
+  }
+
+  // Penanda kritis ringkas (ikon warning prosedural Aseprite + LAG)
+  if (isCrit) {
+    const ly = HUD_Y + HUD_BAR_GEO.h + 32
+    drawUiSprite(ctx, 'icon_warning', HUD_BAR.x + 12, ly, 0.85)
+    ui.text(ctx, config.delivery.texts.controlsLag, HUD_BAR.x + 28, ly + 1, {
+      size: 11, weight: 'bold', color: UI.danger,
+    })
+  }
+}
+
+/** Meter ringkas dipakai cadangan + ilustrasi halaman Almanac ("The Breaking Point"). */
+export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
+  const { colors } = config.delivery
+  const w = 280
+  const h = 16
   ctx.fillStyle = UI.ink
   ctx.fillRect(x - 3, y - 3, w + 6, h + 6)
   ctx.fillStyle = UI.goldDark
   ctx.fillRect(x - 2, y - 2, w + 4, h + 4)
-  ctx.fillStyle = '#120b24'
+  ctx.fillStyle = '#140e18'
   ctx.fillRect(x, y, w, h)
   const planned = Math.max(0, dmg - wasted)
   const pw = (w * planned) / 100
   if (pw > 0) {
-    ctx.fillStyle = stateColor(dmg)
+    ctx.fillStyle = barFillColor(dmg)
     ctx.fillRect(x, y, pw, h)
-    ctx.fillStyle = 'rgba(255,255,255,0.35)'
-    ctx.fillRect(x, y, pw, 4)
-    ctx.fillStyle = 'rgba(0,0,0,0.25)'
-    ctx.fillRect(x, y + h - 4, pw, 4)
   }
-  // Terbuang tumbuh dari kanan (100) ke kiri; bertemu bagian kepingan = pecah.
   const ww = (w * Math.min(wasted, 100 - planned)) / 100
-  const wx = x + w - ww
   if (ww > 0) {
+    const wx = x + w - ww
     ctx.fillStyle = colors.wasted
     ctx.fillRect(wx, y, ww, h)
-    ctx.fillStyle = 'rgba(20, 8, 20, 0.5)'
+    ctx.fillStyle = 'rgba(20, 8, 12, 0.5)'
     for (let sx = wx + 2; sx < wx + ww; sx += 6) ctx.fillRect(sx, y, 2, h)
-    const tx = x + (w * Math.min(dmg, 100)) / 100
-    ctx.fillStyle = UI.parchment
-    ctx.fillRect(tx - 1, y - 5, 2, h + 10)
-    diamond(ctx, tx, y - 7, 4)
   }
-  // Label keadaan di dalam bar (gaya mockup): PRISTINE / CHIPPED / CRACKED / CRITICAL / SHATTERED.
-  ui.text(ctx, getArtifactState(dmg), x + w / 2, y + h / 2 + 1, { size: 13, weight: 'bold', color: '#fff7e0', align: 'center' })
-}
-
-/** Kepingan di tas (berlian kaca) + soket level (permata kosong/terisi). */
-function drawShards(ctx: CanvasRenderingContext2D, v: DeliveryView, x: number, y: number): void {
-  const { texts, colors } = config.delivery
-  ui.text(ctx, texts.shards, x, y, { size: 12, weight: 'bold', color: UI.muted })
-  let cx = x + 66
-  for (let i = 0; i < Math.max(v.shards, 1); i++) {
-    // Ikon kepingan dari icons.png (art/artGemini); cadangan: berlian prosedural.
-    ctx.globalAlpha = i < v.shards ? 1 : 0.35
-    const drawn = gIcon(ctx, 'shard', cx + 4, y)
-    ctx.globalAlpha = 1
-    if (!drawn) {
-      ctx.fillStyle = UI.ink
-      diamond(ctx, cx, y, 9)
-      shardIcon(ctx, cx, y, 7, i < v.shards ? colors.shard : '#3a2a5c')
-    }
-    cx += drawn ? 26 : 18
-  }
-  cx += 12
-  ui.text(ctx, texts.sockets, cx, y, { size: 12, weight: 'bold', color: UI.muted })
-  cx += 76
-  for (const s of v.sockets) {
-    ctx.fillStyle = UI.ink
-    diamond(ctx, cx, y, 8)
-    ctx.fillStyle = UI.gold
-    diamond(ctx, cx, y, 6)
-    ctx.fillStyle = s.filled ? colors.shard : '#24183e'
-    diamond(ctx, cx, y, 3.5)
-    cx += 20
-  }
+  ui.text(ctx, `${getArtifactState(dmg)} · ${dmg}/100`, x + w / 2, y + h / 2 + 1, {
+    size: 11, weight: 'bold', color: '#fff7e0', align: 'center',
+  })
 }
 
 export function shardIcon(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string): void {
@@ -165,23 +223,23 @@ export function shardIcon(ctx: CanvasRenderingContext2D, x: number, y: number, r
   ctx.fill()
 }
 
-/** Prompt di atas soket terdekat: tombol E emas bila ada kepingan, atau cara mendapatkannya. */
+/** Prompt diegetik di atas soket terdekat: batu kotak berlumut [E] + teks singkat hanya bila kosong. */
 function drawSocketPrompt(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const s = v.nearSocket
   if (!s) return
   const { texts, colors } = config.delivery
   const has = v.shards > 0
-  const y = s.y - 56
+  const y = s.y - 54
   if (has) {
-    frame(ctx, s.x - 12, y - 12, 24, 24, 1, colors.shard)
-    goldText(ctx, 'E', s.x, y + 1, 15)
+    if (!drawSquareStone(ctx, s.x - 14, y - 14, 28, 28, 'key', true, v.time)) {
+      frame(ctx, s.x - 13, y - 13, 26, 26, 1, colors.shard)
+    }
+    goldText(ctx, 'E', s.x, y, 15, true)
+  } else {
+    ui.text(ctx, texts.socketEmpty, s.x, y - 6, { size: 12, color: UI.parchment, align: 'center' })
   }
-  ui.text(ctx, has ? texts.socketHint : texts.socketEmpty, s.x, y - 24, {
-    size: 13, color: has ? colors.shard : UI.parchment, align: 'center',
-  })
 }
 
-/** Kurir dalam jarak `tiles` tile dari batu altar '=' mana pun (peringatan banting hanya relevan di sana). */
 function nearStone(v: DeliveryView, tiles: number): boolean {
   const m = v.level.map
   const cx = (v.courier.x + v.courier.w / 2) / m.size
@@ -192,30 +250,24 @@ function nearStone(v: DeliveryView, tiles: number): boolean {
   return false
 }
 
-/** L1 sampai kepingan pertama: panah + teks di atas cekungan batu altar. */
 function drawSlamHint(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const m = v.level.map
-  let sx = 0
-  let n = 0
-  let top = Infinity
+  let sx = 0, n = 0, top = Infinity
   for (let i = 0; i < m.tiles.length; i++) {
     if (m.tiles[i] !== '=') continue
-    const r = Math.floor(i / m.cols)
     sx += (i % m.cols) + 0.5
     n++
-    top = Math.min(top, r)
+    top = Math.min(top, Math.floor(i / m.cols))
   }
   if (!n) return
   const x = (sx / n) * m.size
   const y = (top - 2.2) * m.size + Math.sin(v.time * 4) * 4
   const col = config.delivery.colors.plate
-  ui.text(ctx, config.delivery.texts.slamHint, x, y - 40, { size: 14, weight: 'bold', color: col, align: 'center', shadow: col })
-  ui.text(ctx, config.delivery.texts.slamHint2, x, y - 22, { size: 12, color: config.palette.fg, align: 'center' })
+  ui.text(ctx, config.delivery.texts.slamHint, x, y - 34, { size: 13, weight: 'bold', color: col, align: 'center', shadow: col })
+  ui.text(ctx, config.delivery.texts.slamHint2, x, y - 18, { size: 11, color: UI.parchment, align: 'center' })
   ctx.fillStyle = col
   ctx.beginPath()
-  ctx.moveTo(x - 9, y - 6)
-  ctx.lineTo(x + 9, y - 6)
-  ctx.lineTo(x, y + 6)
+  ctx.moveTo(x - 8, y - 5); ctx.lineTo(x + 8, y - 5); ctx.lineTo(x, y + 6)
   ctx.closePath()
   ctx.fill()
 }

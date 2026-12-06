@@ -9,7 +9,7 @@ import { drawBridgeTile, drawPortal } from './artfx'
 import { drawBridgeArt } from './bridgeArt'
 import { drawLayeredBackground } from './backgroundArt'
 import { bindShardAltar, drawPortalArt, drawRuneSeal, drawShardAltar, drawStoneSocket } from './runeArt'
-import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
+import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gRelic, gRelicState } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
@@ -160,7 +160,6 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
   }
   if (drawRuneSeal(g, map, ch, x, y, s)) return true
   if (drawShardAltar(g, ch, x, y, s, t)) return true
-  if (gTile(g, map, ch, x, y, s, t)) return true
   if (drawBridgeTile(g, map, ch, x, y, s, t)) return true
   const i = tileIndex(map, ch, Math.round(x / s), Math.round(y / s))
   if (i < 0) return false
@@ -242,7 +241,7 @@ export function drawDecorArt(g: CanvasRenderingContext2D, map: TileMap, avoid: R
   let list = decorCache.get(map)
   if (!list) decorCache.set(map, (list = placeDecor(map, avoid)))
   for (const d of list) {
-    if (d.i === 200) gHangMoss(g, d.x, d.y)
+    if (d.i === 200) continue
     else if (d.i >= 100) gForestDecor(g, d.i - 100, d.x, d.y, d.flip)
     else frame(g, IMG.decor, d.i, 64, 64, d.x - 32, d.y - 64, d.flip)
   }
@@ -288,6 +287,17 @@ export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, fac
   return true
 }
 
+/** Potret kurir Piskel tim (dipakai halaman Almanac Controls, bebas aset AI Gemini). */
+export function drawCourierPortrait(g: CanvasRenderingContext2D, cx: number, cy: number, t: number): boolean {
+  if (!ready(IMG.courier)) return false
+  const ph = Math.floor(t / 0.14) % 4
+  const i = ph < 2 ? 2 : 3
+  const s = 4
+  g.imageSmoothingEnabled = false
+  g.drawImage(IMG.courier, i * 16, 0, 16, 16, Math.round(cx - 8 * s), Math.round(cy - 8 * s + (ph % 2) * 2), 16 * s, 16 * s)
+  return true
+}
+
 /**
  * Posisi pusat relik: di depan dada, atau di atas kepala di antara kedua tangan saat naik melompat
  * (frame kurir 8-9: tangan di kolom 2-3 dan 13-14, baris 0-1 sprite 16x16 yang digambar 2x).
@@ -312,16 +322,42 @@ export function relicHold(b: PlatformBody, facing: number, t: number): { x: numb
   return { x: Math.round(chestX + (headX - chestX) * k), y: Math.round(chestY + (headY - chestY) * k) }
 }
 
-// ---- relik dipegang kurir: crystal_relic.png 16x16 1x (relicArt.ts); relic.png lama lalu Gemini sebagai cadangan ----
+// ---- relik kanonis: crystal_relic.png 16x16 gambar tim (relicArt.ts), lalu relic.png 24x24 sebagai cadangan ----
+export function relicFrameFor(dmg: number, t = 0): number {
+  const s = config.delivery.states
+  if (dmg >= s.shattered) return 5
+  if (dmg >= s.critical) return 4
+  if (dmg >= s.cracked) return 3
+  if (dmg >= s.chipped) return 2
+  return pick([0, 1], [1.2, 0.15], t)
+}
+
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
   const p = relicHold(b, facing, t)
   const s = config.delivery.states
   const state = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : 0
   if (drawRelicSprite(g, p.x, p.y, state, t, 1)) return true
   if (!ready(IMG.relic)) return gRelic(g, p.x, p.y, dmg, t)
-  const i = state > 0 ? state : pick([0, 1], [1.2, 0.15], t)
-  frame(g, IMG.relic, i, 24, 24, p.x - 12, p.y - 12)
+  frame(g, IMG.relic, relicFrameFor(dmg, t), 24, 24, p.x - 12, p.y - 12)
   return true
+}
+
+/** Gambar frame relik kanonis (0-5; -1 = utuh berkilau) memakai crystal_relic.png gambar tim dulu. */
+export function drawRelicFrame(g: CanvasRenderingContext2D, cx: number, cy: number, f: number, scale = 2, t = 0): boolean {
+  if (drawRelicPng(g, cx, cy, f, t, scale)) return true
+  if (f < 0 && ready(IMG.relicBig)) {
+    const size = Math.round(48 * scale)
+    g.imageSmoothingEnabled = false
+    g.drawImage(IMG.relicBig, Math.round(cx - size / 2), Math.round(cy - size / 2), size, size)
+    return true
+  }
+  if (ready(IMG.relic)) {
+    const idx = f < 0 ? pick([0, 1], [1.2, 0.15], t) : Math.max(0, Math.min(5, f))
+    const s = Math.max(1, Math.round(scale))
+    frame(g, IMG.relic, idx, 24, 24, cx - 12 * s, cy - 12 * s, false, s)
+    return true
+  }
+  return gRelicState(g, cx, cy, f, t, Math.max(1, Math.round(scale)))
 }
 
 // ---- altar (132x104; idle 0, scan 1, accept 2, reject 3) ----
@@ -344,13 +380,14 @@ export function drawAltarArt(g: CanvasRenderingContext2D, r: ReceiverState, t: n
 }
 const ALTAR_LIGHT = ['#b48cf0', '#8fd3ff', '#9be15d', '#ff6b5b']
 
-/** Relik besar (layar judul): frame pristine berkilau, skala bebas (bilangan bulat disarankan). */
+/** Relik besar (layar judul): crystal_relic.png gambar tim, fallback relic_big.png. */
 export function drawRelicIcon(g: CanvasRenderingContext2D, cx: number, cy: number, scale: number, t: number): boolean {
   if (drawRelicPng(g, cx, cy, -1, t, scale * 2)) return true
-  if (gRelicState(g, cx, cy, -1, t, Math.max(1, Math.round(scale)))) return true
-  if (!ready(IMG.relicBig)) return false
-  const size = 48 * scale
-  g.imageSmoothingEnabled = false
-  g.drawImage(IMG.relicBig, Math.round(cx - size / 2), Math.round(cy - size / 2), size, size)
-  return true
+  if (ready(IMG.relicBig)) {
+    const size = Math.round(48 * scale)
+    g.imageSmoothingEnabled = false
+    g.drawImage(IMG.relicBig, Math.round(cx - size / 2), Math.round(cy - size / 2), size, size)
+    return true
+  }
+  return gRelicState(g, cx, cy, -1, t, Math.max(1, Math.round(scale)))
 }

@@ -1,0 +1,35 @@
+{
+  "image": "ui_overgrown.png",
+  "size": [
+    512,
+    329
+  ],
+  "note": "Digenerate prosedural oleh skrip Aseprite art/tools/ui_overgrown_gen.lua (tanpa menempel gambar AI). Bisa dibuka & dipoles di art/export/ui_overgrown.aseprite.",
+  "frames": {
+    "hud_bar": {
+      "rect": [4, 4, 309, 68],
+      "vessel": [36, 36, 24],
+      "bar": [63, 28, 226, 18]
+    },
+    "stage_plaque": { "rect": [317, 4, 107, 43], "slice3": [22, 22] },
+    "bark_panel": { "rect": [4, 76, 101, 100], "slice": [22, 22, 22, 22] },
+    "scroll": { "rect": [109, 76, 174, 93], "slice": [38, 22, 38, 22] },
+    "socket_empty": { "rect": [287, 76, 28, 27] },
+    "socket_filled": { "rect": [319, 76, 28, 29] },
+    "ability_frame": { "rect": [351, 76, 28, 27] },
+    "keycap_stone": { "rect": [383, 76, 22, 23] },
+    "arrow_left": { "rect": [409, 76, 21, 23] },
+    "arrow_right": { "rect": [434, 76, 22, 23] },
+    "cursor_shard": { "rect": [460, 76, 15, 17] },
+    "root_border_h": { "rect": [4, 180, 135, 24] },
+    "hanging_moss": { "rect": [143, 180, 136, 33] },
+    "seal_gold": { "rect": [283, 180, 51, 52] },
+    "seal_rune": { "rect": [338, 180, 47, 47] },
+    "seal_stone": { "rect": [389, 180, 46, 47] },
+    "shrine_pedestal": { "rect": [439, 180, 54, 63] },
+    "thorn_corner": { "rect": [4, 247, 71, 78] },
+    "icon_double_jump": { "rect": [84, 256, 24, 24] },
+    "icon_dash": { "rect": [114, 256, 24, 24] },
+    "icon_warning": { "rect": [144, 256, 24, 24] }
+  }
+}

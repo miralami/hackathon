@@ -10,13 +10,13 @@ import * as fx from '../systems/fantasy'
 import { divider, goldText, scroll, UI } from '../systems/fantasy'
 import { ui } from '../systems/ui'
 import { drawBackdrop } from './backdrop'
-import { drawRelicIcon } from './delivery/art'
-import { gAlmanacIcon } from './delivery/artGemini'
+import { drawCourierPortrait, drawRelicFrame } from './delivery/art'
 import { drawDamageMeter, shardIcon } from './delivery/hud'
+import { drawUiSprite } from '../systems/uiOvergrown'
 import { MenuScene } from './menu'
 
-const SCROLL: Rect = { x: 120, y: 112, w: 720, h: 244 }
-const TEXT_X = 300
+const SCROLL: Rect = { x: 126, y: 116, w: 708, h: 238 }
+const TEXT_X = 312
 
 /** Pemilik: Lead (#1). The Almanac: aturan permainan per halaman (teks di config.delivery.almanac). */
 export class AlmanacScene implements Scene {
@@ -45,11 +45,11 @@ export class AlmanacScene implements Scene {
     divider(ctx, w / 2, 94, 420)
 
     scroll(ctx, SCROLL.x, SCROLL.y, SCROLL.w, SCROLL.h)
-    this.drawIcon(ctx, p.icon, SCROLL.x + 96, SCROLL.y + SCROLL.h / 2 - 6, t)
+    this.drawIcon(ctx, p.icon, SCROLL.x + 98, SCROLL.y + SCROLL.h / 2 - 4, t)
     const ink = { color: UI.scrollInk, outline: false } as const
-    ui.text(ctx, p.title.toUpperCase(), TEXT_X, SCROLL.y + 44, { ...ink, size: 24, weight: 'bold' })
-    p.lines.forEach((line, i) => ui.text(ctx, line, TEXT_X, SCROLL.y + 92 + i * 30, { ...ink, size: 15 }))
-    if (p.icon === 'meter') drawDamageMeter(ctx, 75, 6, TEXT_X, SCROLL.y + 200)
+    ui.text(ctx, p.title.toUpperCase(), TEXT_X, SCROLL.y + 44, { ...ink, size: 23, weight: 'bold' })
+    p.lines.forEach((line, i) => ui.text(ctx, line, TEXT_X, SCROLL.y + 88 + i * 29, { ...ink, size: 15 }))
+    if (p.icon === 'meter') drawDamageMeter(ctx, 75, 6, TEXT_X, SCROLL.y + 188)
 
     const hover = (r: Rect): boolean => pointRect(input.pos.x, input.pos.y, r)
     const prev = this.arrowRect(-1)
@@ -59,31 +59,30 @@ export class AlmanacScene implements Scene {
     goldText(ctx, `${this.page + 1} / ${pages.length}`, w / 2, prev.y + prev.h / 2, 20)
     const back = this.backRect()
     fx.button(ctx, back.x, back.y, back.w, back.h, config.texts.back, hover(back), 18, t)
-    ui.text(ctx, config.texts.almanacHint, w / 2, h - 46, { size: 13, color: UI.muted, align: 'center', alpha: 0.9 })
+    ui.text(ctx, config.texts.almanacHint, w / 2, h - 38, { size: 12, color: UI.muted, align: 'center', alpha: 0.9 })
   }
 
-  /** Gambar kecil per halaman; jatuh ke kepingan prosedural bila sprite belum termuat. */
+  /** Gambar kecil per halaman: 100% aset tim (crystal_relic, courier) + skrip Aseprite (ui_overgrown). */
   private drawIcon(ctx: CanvasRenderingContext2D, icon: string, x: number, y: number, t: number): void {
-    if (gAlmanacIcon(ctx, icon, x, y, t)) return
     const c = config.delivery.colors
     const bob = Math.sin(t * 2) * 3
     if (icon === 'relic') {
-      draw.glow(ctx, x, y + bob, 50, UI.gem, 0.35)
-      if (!drawRelicIcon(ctx, x, y + bob, 1.4, t)) shardIcon(ctx, x, y + bob, 26, c.shard)
+      draw.glow(ctx, x, y + bob, 48, '#c9b4ff', 0.38)
+      if (!drawRelicFrame(ctx, x, y + bob, -1, 3, t)) shardIcon(ctx, x, y + bob, 26, c.shard)
     } else if (icon === 'shard') {
-      draw.glow(ctx, x, y + bob, 44, c.shard, 0.4)
-      shardIcon(ctx, x - 16, y + 8 + bob, 16, c.shard)
-      shardIcon(ctx, x + 14, y - 6 + bob, 22, c.shard)
+      draw.glow(ctx, x, y + bob, 44, '#c9b4ff', 0.38)
+      if (!drawUiSprite(ctx, 'socket_filled', x, y + bob, 2.2)) {
+        shardIcon(ctx, x - 16, y + 8 + bob, 16, c.shard)
+        shardIcon(ctx, x + 14, y - 6 + bob, 22, c.shard)
+      }
     } else if (icon === 'crack') {
-      draw.glow(ctx, x, y, 44, c.wasted, 0.3)
-      shardIcon(ctx, x, y, 26, c.wasted)
-      ctx.fillStyle = UI.ink
-      ctx.fillRect(x - 2, y - 18, 3, 14)
-      ctx.fillRect(x - 8, y - 4, 10, 3)
-      ctx.fillRect(x + 1, y + 2, 3, 12)
+      draw.glow(ctx, x, y, 44, '#c9b4ff', 0.34)
+      if (!drawRelicFrame(ctx, x, y, 3, 3, t)) shardIcon(ctx, x, y, 26, c.wasted)
     } else if (icon === 'meter') {
-      draw.glow(ctx, x, y + bob, 46, UI.danger, 0.3)
-      shardIcon(ctx, x, y + bob, 26, UI.danger)
+      draw.glow(ctx, x, y + bob, 46, UI.danger, 0.36)
+      if (!drawRelicFrame(ctx, x, y + bob, 4, 3, t)) shardIcon(ctx, x, y + bob, 26, UI.danger)
+    } else if (icon === 'keys') {
+      if (!drawCourierPortrait(ctx, x, y + 4, t)) goldText(ctx, 'E', x, y, 46)
     } else {
       goldText(ctx, 'E', x, y, 46)
     }
@@ -102,11 +101,11 @@ export class AlmanacScene implements Scene {
   }
 
   private arrowRect(dir: number): Rect {
-    const w = 56
-    return { x: config.view.w / 2 + (dir < 0 ? -130 - w : 130), y: 368, w, h: 38 }
+    const s = 40
+    return { x: config.view.w / 2 + (dir < 0 ? -96 - s : 96), y: 372, w: s, h: s }
   }
 
   private backRect(): Rect {
-    return { x: config.view.w / 2 - 90, y: 424, w: 180, h: 42 }
+    return { x: config.view.w / 2 - 90, y: 426, w: 180, h: 42 }
   }
 }

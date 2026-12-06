@@ -20,9 +20,15 @@ export function hangingVine(ctx: CanvasRenderingContext2D, x: number, y0: number
   ctx.restore()
 }
 
-/** Bingkai layar penuh (layar judul): garis tepi tipis, ornamen sudut, sulur di atas. */
+/** Bingkai layar penuh (layar menu/levels/almanac): akar berdaun + ornamen sudut + lumut menjuntai lebat. */
 export function screenBorder(ctx: CanvasRenderingContext2D, w: number, h: number, t = 0): void {
   const b = 12
+  // Tirai lumut menjuntai panjang di sisi kiri/kanan (lebih rimbun seperti referensi)
+  hangingVine(ctx, b + 2, b + 24, 185, 3, t, 2)
+  hangingVine(ctx, w - b - 24, b + 24, 210, 5, t, 2)
+  hangingVine(ctx, b + 40, b + 16, 105, 8, t, 2)
+  hangingVine(ctx, w - b - 62, b + 16, 120, 2, t, 2)
+  if (uiArt.screenBorderArt(ctx, w, h)) return
   ctx.save()
   ctx.fillStyle = UI.ink
   ctx.fillRect(0, 0, w, b + 2); ctx.fillRect(0, h - b - 2, w, b + 2); ctx.fillRect(0, 0, b + 2, h); ctx.fillRect(w - b - 2, 0, b + 2, h)
@@ -31,12 +37,6 @@ export function screenBorder(ctx: CanvasRenderingContext2D, w: number, h: number
   ctx.fillStyle = UI.gold
   ctx.fillRect(b, b, w - 2 * b, 2); ctx.fillRect(b, h - b - 2, w - 2 * b, 2); ctx.fillRect(b, b, 2, h - 2 * b); ctx.fillRect(w - b - 2, b, 2, h - 2 * b)
   ctx.restore()
-  hangingVine(ctx, b + 6, b + 40, 150, 3, t)
-  hangingVine(ctx, w - b - 10, b + 40, 190, 5, t)
-  hangingVine(ctx, b + 30, b + 30, 70, 8, t)
-  hangingVine(ctx, w - b - 36, b + 30, 90, 2, t)
-  // Ornamen sudut dari forest_sheet.png; bila belum termuat, siku + daun + permata prosedural.
-  if (uiArt.screenBorderArt(ctx, w, h)) return
   vine(ctx, 40, w * 0.4, b + 2, 1, t, 2)
   vine(ctx, w * 0.6, w - 40, b + 2, 4, t, 2)
   vine(ctx, 40, w * 0.33, h - b - 2, 7, t, 2)
