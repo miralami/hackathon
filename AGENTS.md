@@ -136,6 +136,9 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   di dinding/tepi (jembatan tertutup = tepi), angkat pedang 0,45 dtk lalu tusuk; kena = +6 terbuang, terlempar, kurir
   berkedip kebal 1 dtk. Tidak bisa diinjak; dihindari dengan melompatinya (dash prompt 12 akan membunuhnya).
   Angka di `config.delivery.enemies.skeleton`; efek/suara lewat `enemy:hit|kill`.
+- **Musuh demon** (`d`, `art/export/demon.png`, susunan frame sama): L3, menjaga soket terakhir dan trapdoor. Sama
+  dengan skeleton tetapi lebih cepat dan menyembur api 40 px tanpa maju (`config.delivery.enemies.demon`). Musuh
+  tidak pernah menginjak segel lantai `|` (trapdoor), supaya tidak jatuh ke terowongan setinggi 2 tile.
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.

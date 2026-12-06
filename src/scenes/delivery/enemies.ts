@@ -1,19 +1,20 @@
 import { config } from '../../config'
 import type { PlatformBody } from '../../systems/platformer'
-import { isSolid } from '../../systems/tilemap'
+import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import { hurt } from './artifact'
 import type { Relic } from './artifact'
 
 /**
  * Pemilik: Lead (#1). PIVOT 2: musuh (RENCANA bagian PIVOT 2, sistem musuh).
- * Patroller = skeleton (angka di config.delivery.enemies.skeleton, gambar di enemyArt.ts):
- * bolak-balik, berbalik di dinding/tepi (jembatan tertutup = tepi), angkat pedang lalu tusuk bila kurir di depan.
+ * Patroller = skeleton (L2) dan demon (L3); angka di config.delivery.enemies.skeleton|demon, gambar di enemyArt.ts.
+ * Bolak-balik, berbalik di dinding/tepi (jembatan tertutup dan segel lantai '|' = tepi), ancang-ancang lalu
+ * menyerang bila kurir di depan: skeleton menusuk sambil maju, demon menyembur api lebih jauh tanpa maju.
  * Sentuhan atau tusukan: +touchAdd terbuang lewat hurt(), kurir terlempar, skeleton tidak bisa mengenai lagi
  * selama `invuln` dtk. Tidak bisa diinjak; dash (prompt 12) membunuhnya.
  * Belum: Drifter, Sentinel, Echo (prompt 13).
  */
-export type EnemyKind = 'patroller' | 'drifter' | 'sentinel'
+export type EnemyKind = 'patroller' | 'demon' | 'drifter' | 'sentinel'
 
 /** walk -> (kurir di depan) windup -> thrust -> recover -> walk; turn = jeda sebelum berbalik; dead = rubuh. */
 export type EnemyMode = 'walk' | 'turn' | 'windup' | 'thrust' | 'recover' | 'dead'
@@ -51,13 +52,29 @@ interface Box { x: number; y: number; w: number; h: number }
 
 const overlap = (a: Box, b: Box): boolean => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
 
+/** Angka musuh yang berpatroli (lihat komentar config.delivery.enemies.skeleton). */
+export interface PatrolTuning {
+  w: number; h: number; speed: number; turnPause: number; sight: number; turnNear: number; lunge: number
+  windup: number; thrust: number; recover: number; cool: number; reach: number; knockX: number; knockY: number
+}
+
+/** Angka per jenis musuh yang berpatroli. */
+export function tuneOf(kind: EnemyKind): PatrolTuning {
+  const E = config.delivery.enemies
+  return kind === 'demon' ? E.demon : E.skeleton
+}
+
 /** Musuh awal level dari titik spawn (karakter config.delivery.enemies.chars), berdiri di lantai tile-nya. */
 export function spawnEnemies(map: TileMap, enabled: boolean): Enemy[] {
   if (!enabled) return []
-  const E = config.delivery.enemies
-  const S = E.skeleton
-  return (map.spawns[E.chars.patroller] ?? []).map((p) => ({
-    kind: 'patroller' as const,
+  const C = config.delivery.enemies.chars
+  return [...spawnKind(map, 'patroller', C.patroller), ...spawnKind(map, 'demon', C.demon)]
+}
+
+function spawnKind(map: TileMap, kind: EnemyKind, ch: string): Enemy[] {
+  const S = tuneOf(kind)
+  return (map.spawns[ch] ?? []).map((p) => ({
+    kind,
     x: p.x - S.w / 2,
     y: p.y + map.size / 2 - S.h,
     w: S.w,
@@ -85,15 +102,17 @@ function setMode(e: Enemy, mode: EnemyMode): void {
   e.t = 0
 }
 
-/** Dinding di depan atau tidak ada lantai di depan kaki. */
+/** Dinding di depan, tidak ada lantai di depan kaki, atau lantai di depan adalah segel (trapdoor tidak diinjak). */
 function blocked(e: Enemy, map: TileMap): boolean {
   const s = map.size
   const c = Math.floor((e.dir > 0 ? e.x + e.w + 1 : e.x - 1) / s)
-  return isSolid(map, c, Math.floor((e.y + e.h / 2) / s)) || !isSolid(map, c, Math.floor((e.y + e.h + 1) / s))
+  const below = Math.floor((e.y + e.h + 1) / s)
+  if (isSolid(map, c, Math.floor((e.y + e.h / 2) / s))) return true
+  return !isSolid(map, c, below) || tileAt(map, c, below) === config.delivery.tiles.seal
 }
 
 function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing: boolean, dt: number): EnemyEvent | null {
-  const S = config.delivery.enemies.skeleton
+  const S = tuneOf(e.kind)
   e.t += dt
   e.cool = Math.max(0, e.cool - dt)
   e.hitCool = Math.max(0, e.hitCool - dt)
@@ -124,7 +143,7 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
 /** Badan skeleton, atau ujung pedang saat menusuk, mengenai kurir. */
 function touch(e: Enemy, b: PlatformBody, relic: Relic, dashing: boolean, dx: number): EnemyEvent | null {
   const E = config.delivery.enemies
-  const S = E.skeleton
+  const S = tuneOf(e.kind)
   if (e.hitCool > 0) return null
   const blade = e.mode === 'thrust' && overlap({ x: e.dir > 0 ? e.x + e.w : e.x - S.reach, y: e.y + 8, w: S.reach, h: 12 }, b)
   if (!blade && !overlap(e, b)) return null

@@ -129,7 +129,7 @@ const THE_WAY_DOWN = [
   '#...........|..................#',
   '#...........|..................#',
   '#...........|..................#',
-  '#P........o.|..o...........o...#',
+  '#P........o.|..o.........d.o...#',
   '######...########%%%%%%%%####||#',
   '#.....===########........###...#',
   '#.....############.......###...#',
@@ -353,7 +353,7 @@ export const config = {
     levels: [
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'A skeleton guards the far side. Its sword cracks the relic: jump over it between thrusts.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
-      { name: 'The Way Down', hint: 'The last seal is in the floor. Step into the drop gently: jumping down cracks the relic.', goal: '', slamHint: false, abilities: false, enemies: false, rows: THE_WAY_DOWN },
+      { name: 'The Way Down', hint: 'A demon guards the trapdoor. Dodge its fire, then step into the drop gently.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -454,7 +454,7 @@ export const config = {
      */
     enemies: {
       touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3,
-      chars: { patroller: 'e', drifter: 'f', sentinel: 's' },
+      chars: { patroller: 'e', demon: 'd', drifter: 'f', sentinel: 's' },
       /**
        * Patroller = skeleton (art/export/skeleton.png, 12 frame 16x16 digambar 2x). Bolak-balik, berbalik di dinding
        * atau tepi (jembatan tertutup = tepi). Kurir di depan dalam `sight` px: angkat pedang `windup` dtk (peringatan),
@@ -464,6 +464,14 @@ export const config = {
       skeleton: {
         w: 18, h: 28, speed: 42, turnPause: 0.5, sight: 56, turnNear: 50, lunge: 80,
         windup: 0.45, thrust: 0.22, recover: 0.4, cool: 0.9, reach: 30, knockX: 240, knockY: 330,
+      },
+      /**
+       * Demon (L3, art/export/demon.png, susunan frame sama dengan skeleton): lebih cepat, membuka mulut lebih lama,
+       * lalu menyembur api `reach` px di depan badan tanpa maju (lunge 0). Angka sama arti dengan skeleton.
+       */
+      demon: {
+        w: 18, h: 28, speed: 56, turnPause: 0.4, sight: 56, turnNear: 50, lunge: 0,
+        windup: 0.55, thrust: 0.4, recover: 0.45, cool: 1.1, reach: 40, knockX: 240, knockY: 330,
       },
     },
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */

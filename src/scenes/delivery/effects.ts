@@ -73,9 +73,9 @@ export function bindEffects(): () => void {
         juice.text(config.view.w / 2, 230, config.delivery.texts.criticalLag, p.danger)
       }
     }),
-    // Tusukan/sentuhan skeleton: serpihan tulang + retak terbuang, kilat merah, "WASTED +N".
-    events.on('enemy:hit', ({ add, x, y }) => {
-      particles.burst({ x, y, count: 10, color: '#e8e0cc', speed: 160, angle: -Math.PI / 2, spread: 2.6, life: 0.4, size: 2, gravity: 600 })
+    // Serangan musuh: serpihan tulang (skeleton) atau bara api (demon) + retak terbuang, kilat merah, "WASTED +N".
+    events.on('enemy:hit', ({ add, x, y, kind }) => {
+      particles.burst({ x, y, count: 10, color: kind === 'demon' ? '#ff9a2e' : '#e8e0cc', speed: 160, angle: -Math.PI / 2, spread: 2.6, life: 0.4, size: 2, gravity: 600 })
       particles.burst({ x, y, count: 6 + add, color: c.wasted, speed: 120, angle: -Math.PI / 2, spread: 2.4, life: 0.45, size: 3, gravity: 700 })
       juice.shake(5)
       juice.flash(p.danger, 0.12, 0.22)
