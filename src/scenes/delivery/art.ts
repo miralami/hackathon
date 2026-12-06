@@ -212,10 +212,25 @@ export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, fac
 /**
  * Posisi pusat relik: di depan dada, atau di atas kepala di antara kedua tangan saat naik melompat
  * (frame kurir 8-9: tangan di kolom 2-3 dan 13-14, baris 0-1 sprite 16x16 yang digambar 2x).
+ * Perpindahan dada <-> kepala dihaluskan (animasi visual saja, maju dari selisih `t`; dipanggil sekali per frame).
  */
+const LIFT_UP = 0.1
+const LIFT_DOWN = 0.12
+let lift = 0
+let liftT = -1
+
 export function relicHold(b: PlatformBody, facing: number, t: number): { x: number; y: number } {
-  if (!b.onGround && b.vy < 0) return { x: b.x + b.w / 2 + facing, y: b.y + b.h - 32 - 4 }
-  return { x: b.x + b.w / 2 + facing * 12, y: b.y + 9 + Math.round(Math.sin(t * 4) * 0.6) }
+  const up = !b.onGround && b.vy < 0
+  const dt = liftT < 0 ? 0 : Math.min(Math.max(t - liftT, 0), 0.1)
+  liftT = t
+  lift = up ? Math.min(1, lift + dt / LIFT_UP) : Math.max(0, lift - dt / LIFT_DOWN)
+  const k = lift * lift * (3 - 2 * lift)
+  const cx = b.x + b.w / 2
+  const chestX = cx + facing * 12
+  const chestY = b.y + 9 + Math.sin(t * 4) * 0.6 * (1 - k)
+  const headX = cx + facing
+  const headY = b.y + b.h - 32 - 4
+  return { x: Math.round(chestX + (headX - chestX) * k), y: Math.round(chestY + (headY - chestY) * k) }
 }
 
 // ---- relik dipegang kurir (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
