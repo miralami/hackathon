@@ -3,6 +3,7 @@ import type { Relic } from './artifact'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
 import type { Socket } from './seals'
+import type { RunTally } from './run'
 
 /** Pemilik: Lead (#1). Kontrak data antara index.ts dan render/hud/screens. */
 
@@ -50,4 +51,6 @@ export interface DeliveryView {
   readonly enough: boolean
   /** Soket kosong dalam jangkauan E, atau null. */
   readonly nearSocket: Socket | null
+  /** Terbuang per level dalam run ini (layar ending). */
+  readonly run: RunTally
 }

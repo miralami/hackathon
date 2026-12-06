@@ -2,6 +2,7 @@ import { config } from '../../config'
 import { gRelicState } from './artGemini'
 import { bannerText, divider, frame, goldText, UI, veil } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
+import { endingOf, runTotal } from './run'
 import type { DeliveryView } from './types'
 
 /**
@@ -17,7 +18,7 @@ export function drawScreen(ctx: CanvasRenderingContext2D, v: DeliveryView): void
     case 'fail':
       return drawBanner(ctx, v, config.delivery.texts.fail, UI.danger, config.delivery.texts.retry, v.failReason)
     case 'ending':
-      return drawBanner(ctx, v, config.delivery.texts.ending, UI.gold, config.delivery.texts.toMenu, config.delivery.texts.endingLine)
+      return drawEnding(ctx, v)
     default:
       return
   }
@@ -106,4 +107,38 @@ function drawBanner(
   if (reason) ui.text(ctx, reason, w / 2, top + 116, { size: 16, color: UI.parchment, align: 'center' })
   ui.text(ctx, hint, w / 2, top + (reason ? 156 : 118), { size: 14, color: UI.muted, align: 'center' })
   ctx.restore()
+}
+
+const TONE: Record<string, string> = { gold: UI.gold, gem: UI.gem, dust: '#c0846f' }
+
+/**
+ * Ending dari total damage terbuang seluruh level (run.ts): MENDED / SCARRED / DUST.
+ * Relik di atas panel menunjukkan nasibnya; rincian per level muncul bertahap, lalu total.
+ */
+function drawEnding(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
+  const { w, h } = config.view
+  const t = config.delivery.texts
+  const total = runTotal(v.run)
+  const end = endingOf(total)
+  const color = TONE[end.tone] ?? UI.gold
+  const step = (delay: number): number => Math.min(1, Math.max(0, (v.phaseT - delay) * 2.5))
+  dim(ctx, 0.7 * step(0))
+  ctx.save()
+  ctx.globalAlpha = step(0)
+  const ph = 270
+  const top = h / 2 - ph / 2 + 30
+  frame(ctx, w / 2 - 340, top, 680, ph, 0.95, color)
+  gRelicState(ctx, w / 2, top - 92, end.relic, v.time, 2)
+  ctx.restore()
+  if (end.tone === 'gold') goldText(ctx, end.name, w / 2, top + 50, 50, true, step(0.4))
+  else bannerText(ctx, end.name, w / 2, top + 50, 50, color, step(0.4))
+  ctx.save()
+  ctx.globalAlpha = step(0.4)
+  divider(ctx, w / 2, top + 88, 320)
+  ctx.restore()
+  ui.text(ctx, end.line, w / 2, top + 118, { size: 16, color: UI.parchment, align: 'center', alpha: step(0.8) })
+  const parts = v.run.wasted.map((x, i) => `${t.runLevel}${i + 1} ${x ?? '-'}${v.run.fromBest[i] ? ' ' + t.fromBest : ''}`)
+  ui.text(ctx, `${t.statWasted}:  ${parts.join('   ·   ')}`, w / 2, top + 160, { size: 15, color: UI.muted, align: 'center', alpha: step(1.2) })
+  ui.text(ctx, `${t.runTotal} ${total}`, w / 2, top + 196, { size: 22, color, align: 'center', weight: 'bold', alpha: step(1.6) })
+  ui.text(ctx, t.toMenu, w / 2, top + 238, { size: 14, color: UI.muted, align: 'center', alpha: step(2.2) })
 }

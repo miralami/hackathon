@@ -458,6 +458,11 @@ export const config = {
         'crack the relic for nothing. That damage is wasted.',
         'Less waste, better rank: Perfect Fracture, Clean Break, Rough Delivery.',
       ] },
+      { title: 'Three Endings', icon: 'relic', lines: [
+        'Careless cracks follow you to the end of the road.',
+        'All your wasted damage, added up, decides what the last altar receives:',
+        'a mended relic, a scarred one, or only dust.',
+      ] },
       { title: 'The Breaking Point', icon: 'meter', lines: [
         'At 100 damage the relic shatters and the world collapses.',
         'Take only the shards you need: one slam too many is fatal.',
@@ -479,8 +484,10 @@ export const config = {
       levelLabel: 'LEVEL',
       clear: 'RELIC ACCEPTED',
       fail: 'SHATTERED',
-      ending: 'THE WORLD HOLDS',
-      endingLine: 'The relic rests on the altar, cracked but whole. The world stays a little broken.',
+      /** Layar ending: rincian waste per level dalam satu run (run.ts). */
+      runLevel: 'L',
+      runTotal: 'TOTAL WASTED',
+      fromBest: '(best)',
       next: 'Press Enter for the next altar',
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',
@@ -508,6 +515,15 @@ export const config = {
         { maxWasted: 0, name: 'PERFECT FRACTURE', line: 'Every crack was on purpose.' },
         { maxWasted: 10, name: 'CLEAN BREAK', line: 'Almost every crack was on purpose.' },
         { maxWasted: 999, name: 'ROUGH DELIVERY', line: 'Fewer careless cracks, cleaner fracture. Press R to try again.' },
+      ],
+      /**
+       * Tiga ending dari total damage terbuang semua level (RENCANA.md Pivot 2). tone: gold | gem | dust;
+       * relic: frame relic_states di layar ending (-1 = utuh berkilau, 5 = pecah). Ambang disetel saat playtest.
+       */
+      endings: [
+        { maxWasted: 10, name: 'MENDED', line: 'The cracks seal into gold seams. The relic is whole again.', tone: 'gold', relic: -1 },
+        { maxWasted: 35, name: 'SCARRED', line: 'It holds, but the scars stay. So does the world.', tone: 'gem', relic: 3 },
+        { maxWasted: 9999, name: 'DUST', line: 'The altar receives only dust. The world forgets what it was.', tone: 'dust', relic: 5 },
       ],
       slamHint: 'JUMP IN HARD',
       slamHint2: 'Hold SPACE to jump higher',

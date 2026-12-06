@@ -24,6 +24,8 @@ import { findSockets, openSocket, socketNear } from './seals'
 import type { Socket } from './seals'
 import { InputLag, readMoveInput } from './lag'
 import { bindProgress } from './progress'
+import { bindRun, createRun } from './run'
+import type { RunTally } from './run'
 import { bindSounds } from './sounds'
 import { sprintTuning, stepJostle } from './sprint'
 import type { ArtifactState, DeliveryView, Phase } from './types'
@@ -55,8 +57,12 @@ export class DeliveryScene implements Scene, DeliveryView {
   /** CRITICAL = input gerak tertunda (retak mengubah aturan, lag.ts). */
   private lag = new InputLag()
 
+  /** Catatan terbuang per level untuk ending; bertahan antar level (tidak di-reset di load). */
+  readonly run: RunTally
+
   constructor(levelIndex = 0) {
     this.load(levelIndex)
+    this.run = createRun(levelIndex)
   }
 
   get shards(): number { return this.relic.shards }
@@ -65,7 +71,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   enter(): void {
     juice.reset()
     particles.clear()
-    this.unbind = [bindSounds(), bindEffects(), bindArt(), bindProgress()]
+    this.unbind = [bindSounds(), bindEffects(), bindArt(), bindProgress(), bindRun(this.run)]
     events.emit('level:start', { index: this.levelIndex, name: this.levelName })
   }
 

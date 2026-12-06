@@ -130,6 +130,9 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.
   Visual di `crackfx.ts`, angka di `config.delivery.crackFx`.
+- **3 ending** dari total damage terbuang semua level dalam satu run (`run.ts`, `config.delivery.texts.endings`):
+  MENDED <= 10, SCARRED <= 35, DUST lebih dari itu. Run yang dimulai dari Level Selection memakai skor terbaik tersimpan untuk
+  level sebelumnya. Layar ending di `screens.ts` (`drawEnding`).
 - 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
   trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
   (level tutorial lama dibuang).
