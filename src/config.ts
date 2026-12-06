@@ -110,7 +110,7 @@ const THIN_MARGIN = [
  * Level 3 The Way Down: segel terakhir ada di LANTAI (trapdoor '|' horizontal, kolom 29-30) dan altar ada
  * tepat di bawah titik mulai. Tiga kepingan dari cekungan '=' (kolom 6-8). s1 (kolom 10) segel kolom 12,
  * s2 (kolom 15) jembatan '%' kolom 17-24, s3 (kolom 27) trapdoor. Turun pelan aman (jatuh 3 tile ke pijakan
- * shaft, lalu 5 tile ke terowongan); lompat turun dari pijakan = +12. Terowongan rendah (2 tile) kembali ke
+ * shaft, lalu 5 tile ke terowongan); lompat masuk trapdoor dari atas = +12. Terowongan rendah (2 tile) kembali ke
  * kiri: menggoda untuk sprint (+2 tiap 0,5 dtk).
  * Lubang di bawah jembatan sengaja 4 tile dalam: pantulan '^' tidak sampai tepi kanan (jembatan tidak bisa
  * dilompati dengan memantul), dan pijakan kolom 17 selalu membawa kurir kembali ke kiri.
@@ -349,8 +349,11 @@ export const config = {
         { speed: 890, add: 25 },
         { speed: 800, add: 12 },
       ],
-      /** Menabrak dinding saat di udara dengan |vx| >= wallSpeed. */
-      wallSpeed: 250,
+      /**
+       * Menabrak dinding saat di udara dengan |vx| >= wallSpeed. Di atas kecepatan jalan (260), jadi hanya
+       * momentum sprint/lemparan yang dihitung ceroboh; turun pelan ke shaft sempit tidak kena.
+       */
+      wallSpeed: 280,
       wallAdd: 3,
       /** Menyentuh '^': damage tetap + terpental (lebih tinggi dari lompatan: ~3.7 tile, selalu bisa keluar). */
       hazardAdd: 10,
@@ -381,6 +384,8 @@ export const config = {
     messageTime: 2.5,
     /** Lama layar intro level (detik, bisa dilewati). */
     introTime: 2,
+    /** Detik waktu main sebelum bar petunjuk kontrol memudar (1 dtk), supaya lantai bawah tidak tertutup. */
+    hintTime: 6,
     /** Freeze sesaat saat artefak pecah sebelum layar gagal (detik). */
     shatterFreeze: 0.6,
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
