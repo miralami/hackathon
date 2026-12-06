@@ -1,9 +1,12 @@
 import { FONT_STACK } from './ui'
+import * as uiArt from './uiArt'
 
 /**
  * Gaya UI fantasi Fragile Delivery (serasi dengan hutan High Forest): panel kayu gelap berbingkai
  * emas dengan ornamen sudut berdaun, gulungan perkamen untuk tujuan, tombol batu berlumut, sulur.
- * Semua prosedural (tanpa file gambar). Sudut tajam dan garis 2px supaya serasi dengan pixel-art.
+ * Panel/tombol/divider memakai aset pixel-art (uiArt.ts, forest_sheet.png) bila sudah termuat;
+ * gambar prosedural di bawah tetap dipakai sebagai cadangan. Sulur, perkamen, dan teks tetap
+ * prosedural. Sudut tajam dan garis 2px supaya serasi dengan pixel-art.
  */
 export const UI = {
   ink: '#140c08',
@@ -36,6 +39,7 @@ export function h01(a: number, b: number): number {
 
 /** Panel kayu gelap: tepi tinta, serat kayu, bingkai emas ganda, ornamen sudut emas + daun. */
 export function frame(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, alpha = 0.92, gem: string = UI.gem): void {
+  if (uiArt.frameArt(ctx, x, y, w, h, alpha, gem)) return
   x = R(x); y = R(y); w = R(w); h = R(h)
   ctx.save()
   ctx.globalAlpha = alpha
@@ -146,6 +150,7 @@ export function scroll(ctx: CanvasRenderingContext2D, x: number, y: number, w: n
 
 /** Tombol batu berlumut berbingkai emas; hover = lebih terang + panah emas bergoyang. */
 export function button(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, label: string, hovered: boolean, size = 20, t = 0): void {
+  if (uiArt.buttonArt(ctx, x, y, w, h, label, hovered, size, t)) return
   x = R(x); y = R(y)
   ctx.save()
   ctx.fillStyle = UI.ink
@@ -216,6 +221,7 @@ export function bannerText(ctx: CanvasRenderingContext2D, str: string, x: number
 
 /** Garis hias emas dengan permata di tengah dan daun di ujung. */
 export function divider(ctx: CanvasRenderingContext2D, cx: number, y: number, w: number, alpha = 1): void {
+  if (uiArt.dividerArt(ctx, cx, y, w, alpha)) return
   ctx.save()
   ctx.globalAlpha = alpha
   ctx.fillStyle = UI.ink

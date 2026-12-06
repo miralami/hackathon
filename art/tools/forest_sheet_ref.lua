@@ -1135,7 +1135,7 @@ pedestal(280, 214, true)
 redCrystals(360, 214)
 portal(440, 216)
 
-cornerOrnament(2, 212, 82, 266)
+cornerOrnament(2, 222, 82, 268)
 stonePanel(92, 228, 198, 262)
 woodPanel(214, 222, 334, 264)
 vineBorder(344, 476, 248)
