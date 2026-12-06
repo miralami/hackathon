@@ -65,20 +65,23 @@ export class LevelSelectScene implements Scene {
     const lift = sel ? Math.sin(this.time * 3) * 2 - 4 : 0
     frame(ctx, r.x, r.y + lift, r.w, r.h, open ? 0.92 : 0.55, sel ? UI.goldHi : UI.gem)
     const y = r.y + lift
+    // Ukuran teks menyusut bila kartu sempit (banyak level) supaya tidak keluar kartu.
+    const fit = (str: string, size: number, weight: 'normal' | 'bold' = 'normal'): number =>
+      Math.min(size, Math.floor((size * (r.w - 20)) / Math.max(1, ui.measure(ctx, str, size, weight))))
     goldText(ctx, NUMERALS[i] ?? String(i + 1), cx, y + 50, 48, sel, open ? 1 : 0.4)
-    ui.text(ctx, name.toUpperCase(), cx, y + 100, { size: 18, weight: 'bold', color: open ? UI.parchment : UI.muted, align: 'center' })
+    ui.text(ctx, name.toUpperCase(), cx, y + 100, { size: fit(name.toUpperCase(), 18, 'bold'), weight: 'bold', color: open ? UI.parchment : UI.muted, align: 'center' })
     divider(ctx, cx, y + 122, r.w - 60, open ? 1 : 0.4)
     if (!open) {
       bannerText(ctx, config.texts.locked, cx, y + 152, 22, UI.muted)
-      ui.text(ctx, config.texts.lockedLine, cx, y + 180, { size: 12, color: UI.muted, align: 'center' })
+      ui.text(ctx, config.texts.lockedLine, cx, y + 180, { size: fit(config.texts.lockedLine, 12), color: UI.muted, align: 'center' })
       return
     }
     const best = this.progress.best[i]
     if (best == null) {
-      ui.text(ctx, config.texts.notDelivered, cx, y + 156, { size: 14, color: UI.muted, align: 'center' })
+      ui.text(ctx, config.texts.notDelivered, cx, y + 156, { size: fit(config.texts.notDelivered, 14), color: UI.muted, align: 'center' })
     } else {
       const rank = rankOf(best)
-      bannerText(ctx, rank.name, cx, y + 152, 20, best === 0 ? UI.goldHi : best <= 10 ? UI.gem : UI.muted)
+      bannerText(ctx, rank.name, cx, y + 152, fit(rank.name, 20, 'bold'), best === 0 ? UI.goldHi : best <= 10 ? UI.gem : UI.muted)
       ui.text(ctx, `${config.texts.bestWasted} ${best}`, cx, y + 180, { size: 13, color: UI.parchment, align: 'center' })
     }
   }

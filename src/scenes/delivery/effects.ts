@@ -100,5 +100,7 @@ export function bindEffects(): () => void {
 
 /** Warna serpihan musuh: bara (demon), batu berlumut (kura-kura), tulang (skeleton). */
 function debrisColor(kind: string): string {
+  if (kind === 'ghost') return '#b89cff'
+  if (kind === 'eye') return '#ff3b5c'
   return kind === 'demon' ? '#ff9a2e' : kind === 'turtle' ? '#7d8b6e' : '#e8e0cc'
 }

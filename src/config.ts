@@ -172,6 +172,34 @@ const STONE_SHELL = [
   '################################',
 ] as const
 
+/**
+ * Level 5 Watching Dark: dua kepingan (cekungan '=' kolom 2-3), s1 (kolom 5) membuka jembatan '%' kolom 7-14,
+ * s2 (kolom 21) membuka segel '|' kolom 25, lalu altar. Dua mata 'i' menembakkan laser bergantian sepanjang
+ * aula sampai tile padat pertama: mata atas (kolom 1, baris 8) setinggi lompatan penuh, jadi lompat tinggi
+ * (termasuk membanting batu altar) harus menunggu jedanya; mata bawah (kolom 24, baris 11) menyapu lantai sampai
+ * titik mulai, jadi dilompati pendek. Hantu 'g' menembus dinding dan menerjang. Wajib 2 x 25 = 50, ruang salah 49.
+ */
+const WATCHING_DARK = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#........................|.....#',
+  '#........................|.....#',
+  '#..................g.....|.....#',
+  '#i.......................|.....#',
+  '#........................|..RRR#',
+  '#........................|..RRR#',
+  '#P...o...............o..i|..RRR#',
+  '##..###%%%%%%%%#################',
+  '##==###........#################',
+  '########.......#################',
+  '########.......#################',
+  '########^^^^^^^#################',
+  '################################',
+] as const
+
 export const config = {
   title: 'FRAGILE DELIVERY',
   subtitle: 'To save the relic, you must break it.',
@@ -386,6 +414,7 @@ export const config = {
       { name: 'Thin Margin', hint: 'A skeleton guards the far side. Jump over it, or throw a shard (F) to fell it and pick the shard up again.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
       { name: 'The Way Down', hint: 'A skeleton guards the trapdoor: fell it with a thrown shard (F). Below, a demon guards the altar. Hop its fire.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
       { name: 'Stone Shell', hint: 'A stone turtle rolls at anything ahead of it. Jump when it shivers into its shell. Thrown shards bounce off.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
+      { name: 'Watching Dark', hint: 'Eyes in the walls fire across the hall. Hop the low beam, never jump into the high one. A ghost hunts you.', goal: '', slamHint: false, abilities: false, enemies: true, rows: WATCHING_DARK },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -486,7 +515,7 @@ export const config = {
      */
     enemies: {
       touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3,
-      chars: { patroller: 'e', demon: 'd', turtle: 't', drifter: 'f', sentinel: 's' },
+      chars: { patroller: 'e', demon: 'd', turtle: 't', ghost: 'g', eye: 'i', drifter: 'f', sentinel: 's' },
       /**
        * Patroller = skeleton (art/export/skeleton.png, 12 frame 16x16 digambar 2x). Bolak-balik, berbalik di dinding
        * atau tepi (jembatan tertutup = tepi). Kurir di depan dalam `sight` px: angkat pedang `windup` dtk (peringatan),
@@ -520,6 +549,18 @@ export const config = {
         w: 28, h: 24, speed: 24, turnPause: 0.8, sight: 210, turnNear: 60, lunge: 320, armored: true, idleSafe: true,
         windup: 0.6, thrust: 3, recover: 0.9, cool: 1, reach: 0, knockX: 240, knockY: 330,
       },
+      /**
+       * Hantu (L5, art/export/ghost.png 12 frame 16x16): menembus dinding, mengejar `speed` px/dtk bila kurir dalam
+       * `wake` px; dalam `sight` px beraura `charge` dtk lalu menerjang `dash` px/dtk selama `dashTime`, pulih
+       * `recover`, jeda `cool`. Sentuhan = +touchAdd. Rubuh oleh lemparan kepingan.
+       */
+      ghost: { w: 20, h: 22, speed: 46, wake: 340, sight: 120, charge: 0.55, dash: 330, dashTime: 0.45, recover: 0.6, cool: 1.4 },
+      /**
+       * Mata (L5, art/export/eye.png 9 frame 16x16): diam `idle` dtk, cincin merah + garis bidik `charge` dtk,
+       * laser `fire` dtk setebal 2 x `half` px lurus sampai tile padat pertama. Mata ke-n mulai n x `stagger` dtk
+       * kemudian. Hanya laser yang melukai (+touchAdd). Rubuh oleh lemparan kepingan.
+       */
+      eye: { w: 24, h: 28, idle: 2, charge: 0.8, fire: 0.55, half: 5, stagger: 1.4 },
       fireball: { range: 270, cast: 0.5, speed: 190, life: 3, boom: 0.32, cool: 2.4 },
     },
     /**

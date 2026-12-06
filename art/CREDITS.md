@@ -76,6 +76,8 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | `demon.png` (musuh demon L3, 12 frame 16x16: diam, jalan, semburan api, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `fireball.png` (bola api demon, 8 frame 8x8: terbang, ledak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `turtle.png` (kura-kura batu L4, 15 frame 16x16: diam, jalan, masuk cangkang, berguling, keluar, kilat, retak, puing) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
+| `ghost.png` (hantu L5, 12 frame 16x16: melayang, aura, menerjang, kilat, memudar) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
+| `eye.png` (mata laser L5, 9 frame 16x16: diam, cincin peringatan, laser, kilat, retak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 
 ## Teks kredit untuk halaman itch.io / layar game
 

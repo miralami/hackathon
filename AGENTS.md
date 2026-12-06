@@ -148,6 +148,11 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   Kura-kura jalan lambat; kurir di depan = gemetar masuk cangkang lalu berguling kencang sampai terhalang, lalu pusing.
   Hanya gulingan yang melukai (`idleSafe`), cangkang kebal lemparan (`armored`, kepingan memantul). Dihindari dengan
   melompat saat ia gemetar. Level Select menyempitkan kartu bila level lebih dari 3.
+- **Level 5 Watching Dark + hantu + mata** (`spirits.ts`, gambar `spiritArt.ts` dari `art/export/ghost.png` dan
+  `eye.png`, angka `config.delivery.enemies.ghost|eye`): 2 soket. Hantu `g` menembus dinding, mengejar, beraura lalu
+  menerjang. Mata `i` menempel diam menghadap sisi terbuka; siklus diam -> cincin merah + garis bidik -> laser lurus
+  sampai tile padat pertama (seluruh aula; segel tertutup menahannya). Hanya laser yang melukai; mata bergantian
+  (`stagger`). Keduanya rubuh oleh lemparan. Mata atas menghukum lompat tinggi, mata bawah dilompati pendek.
 - **Lempar kepingan (F, `throw.ts`, gambar `shardArt.ts`, angka `config.delivery.throw`)**: kepingan dari tas terbang
   ke arah hadap dengan gravitasi dan merubuhkan musuh yang dikenainya (`killEnemy`). Kepingan tidak hilang: ia
   jatuh/tergeletak dan dipungut lagi dengan menyentuhnya (setelah 0,35 dtk), jadi tidak pernah memaksa banting ke-4.
