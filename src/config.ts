@@ -200,6 +200,35 @@ const WATCHING_DARK = [
   '################################',
 ] as const
 
+/**
+ * Level 6 Cracked Ascent (Pivot 2, `abilities: true`): level pertama dengan kemampuan dari retak.
+ * Kepingan pertama dari cekungan '=' kolom 4-5 (bawah) membawa damage ke 25 = double jump. Satu-satunya jalan
+ * adalah tebing 5 tile di kolom 14 (lompat biasa naik 3 tile, double jump 5, tidak 6). Di atas: s1 (kolom 16)
+ * membuka segel '|' kolom 18, kepingan kedua dari cekungan kolom 20-21 (damage 50 = dash), s2 (kolom 23) membuka
+ * segel kolom 25, lalu altar. Kedua segel setinggi langit-langit (baris 2-7), jadi double jump tidak melewatinya.
+ * Wajib 2 x 25 = 50, ruang salah 49. Diuji headless: clear dengan double jump, tebing tidak terjangkau tanpanya.
+ */
+const CRACKED_ASCENT = [
+  '################################',
+  '################################',
+  '##############....|......|.....#',
+  '##############....|......|.....#',
+  '##############....|......|.....#',
+  '##############....|......|..RRR#',
+  '#.................|......|..RRR#',
+  '#...............o.|....o.|..RRR#',
+  '#.............######..##########',
+  '#.............######==##########',
+  '#.............##################',
+  '#.............##################',
+  '#P............##################',
+  '####..##########################',
+  '####==##########################',
+  '################################',
+  '################################',
+  '################################',
+] as const
+
 export const config = {
   title: 'FRAGILE DELIVERY',
   subtitle: 'To save the relic, you must break it.',
@@ -415,6 +444,7 @@ export const config = {
       { name: 'The Way Down', hint: 'A skeleton guards the trapdoor: fell it with a thrown shard (F). Below, a demon guards the altar. Hop its fire.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
       { name: 'Stone Shell', hint: 'A stone turtle rolls at anything ahead of it. Jump when it shivers into its shell. Thrown shards bounce off.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
       { name: 'Watching Dark', hint: 'Eyes in the walls fire across the hall. Hop the low beam, never jump into the high one. A ghost hunts you.', goal: '', slamHint: false, abilities: false, enemies: true, rows: WATCHING_DARK },
+      { name: 'Cracked Ascent', hint: 'Too high to jump. Slam a shard loose: a cracked relic lets you jump again in mid-air.', goal: '', slamHint: false, abilities: true, enemies: false, rows: CRACKED_ASCENT },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
