@@ -1,9 +1,11 @@
 import { config } from '../../config'
+import { events } from '../../core/events'
 import { draw } from '../../systems/draw'
 import { tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { ReceiverState } from './receiver'
 import portalUrl from '../../../art/export/portal.png'
+import altarStoneUrl from '../../../art/export/shard_altar.png'
 import socketUrl from '../../../art/export/stone_socket.png'
 import wallUrl from '../../../art/export/rune_wall.png'
 
@@ -15,13 +17,15 @@ import wallUrl from '../../../art/export/rune_wall.png'
  * altar dengan cahaya warna keadaan (diam ungu, scan biru, terima hijau, tolak merah).
  * stone_socket.png: 10 frame 32x32 digambar 2x rata bawah tile: kosong 0/1 berdenyut (tanda masukkan), terisi =
  * pemasangan 2-5 sekali sejak pertama terlihat terisi, lalu aktif 6-9 berulang.
+ * shard_altar.png (batu altar '='): 8 frame 32x48 digambar 1x rata bawah tile (alas tugu = permukaan pijakan):
+ * kepingan melayang 0-5, kilat 6 lalu kosong 7 sebentar setelah dibanting ('shard:gain' di dekatnya).
  */
 function load(url: string): HTMLImageElement {
   const img = new Image()
   img.src = url
   return img
 }
-const IMG = { wall: load(wallUrl), portal: load(portalUrl), socket: load(socketUrl) }
+const IMG = { wall: load(wallUrl), portal: load(portalUrl), socket: load(socketUrl), altarStone: load(altarStoneUrl) }
 const ready = (img: HTMLImageElement): boolean => img.complete && img.naturalWidth > 0
 const CAP = 16
 const BASE = 8
@@ -99,5 +103,27 @@ export function drawStoneSocket(g: CanvasRenderingContext2D, map: TileMap, ch: s
   }
   g.imageSmoothingEnabled = false
   g.drawImage(IMG.socket, f * 32, 0, 32, 32, Math.round(x + s / 2 - 32), Math.round(y + s - 64), 64, 64)
+  return true
+}
+
+/** Banting terakhir (posisi dunia + waktu nyata) untuk kilat tugu altar. */
+let slam = { x: -1e9, y: -1e9, at: -1e9 }
+
+/** Dipanggil bindArt: catat banting supaya tugu yang dibanting berkilat lalu kosong sebentar. */
+export function bindShardAltar(): () => void {
+  return events.on('shard:gain', ({ x, y }) => {
+    slam = { x, y, at: performance.now() }
+  })
+}
+
+export function drawShardAltar(g: CanvasRenderingContext2D, ch: string, x: number, y: number, s: number, t: number): boolean {
+  if (ch !== '=' || !ready(IMG.altarStone)) return false
+  const c = Math.round(x / s)
+  let f = (Math.floor(t / 0.13) + c * 2) % 6
+  const since = (performance.now() - slam.at) / 1000
+  // Hanya tugu di bawah kaki kurir saat banting (kaki = tepi atas tile ini).
+  if (Math.floor(slam.x / s) === c && Math.abs(slam.y - y) < s && since < 0.7) f = since < 0.15 ? 6 : 7
+  g.imageSmoothingEnabled = false
+  g.drawImage(IMG.altarStone, f * 32, 0, 32, 48, Math.round(x + s / 2 - 16), Math.round(y + s - 48), 32, 48)
   return true
 }
