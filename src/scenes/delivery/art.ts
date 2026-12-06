@@ -6,6 +6,7 @@ import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
+import { bindGemini, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
@@ -18,8 +19,8 @@ import relicUrl from '../../../art/export/relic.png'
 import tilesUrl from '../../../art/export/tiles.png'
 
 /**
- * Pemilik: Art (#4). Sprite dari paket aset online (kredit: art/CREDITS.md), disusun oleh
- * art/tools/build_online_art.py ke art/export dalam piksel game 1:1 (latar 480x270 digambar 2x).
+ * Pemilik: Art (#4). Urutan sumber per fungsi: sprite Gemini bersih (artGemini.ts, aset AI) ->
+ * paket online (build_online_art.py; kredit art/CREDITS.md) -> gambar prosedural lama.
  * Setiap fungsi mengembalikan false bila gambar belum termuat, supaya pemanggil tetap memakai
  * gambar prosedural lama sebagai cadangan.
  */
@@ -66,8 +67,10 @@ function pick(frames: readonly number[], durs: readonly number[], t: number): nu
 export function bindArt(): () => void {
   const prev = postfx.bloom
   postfx.bloom = false
+  const off = bindGemini()
   return () => {
     postfx.bloom = prev
+    off()
   }
 }
 
@@ -76,6 +79,7 @@ export const tilesReady = (): boolean => ready(IMG.tiles)
 
 // ---- latar ----
 export function drawBackgroundArt(g: CanvasRenderingContext2D): boolean {
+  if (gBackground(g)) return true
   if (!ready(IMG.bg)) return false
   g.imageSmoothingEnabled = false
   g.drawImage(IMG.bg, 0, 0, config.view.w, config.view.h)
@@ -122,6 +126,7 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     frame(g, IMG.socket, f, 48, 48, x + s / 2 - 24, y + s - 48)
     return true
   }
+  if (gTile(g, map, ch, x, y, s, t)) return true
   if (drawBridgeTile(g, map, ch, x, y, s, t)) return true
   const i = tileIndex(map, ch, Math.round(x / s), Math.round(y / s))
   if (i < 0) return false
@@ -136,7 +141,7 @@ const decorCache = new WeakMap<TileMap, Decor[]>()
 /** Karakter objek gameplay; dekorasi menjauh 1 kolom supaya objek tetap terbaca. */
 const BUSY = '=~^oO%&|:'
 /** Indeks decor.png: semua, dan yang pendek (rumput, jamur kecil, batu kecil). */
-const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100, 101, 102, 103]
 const SMALL = [6, 7, 9]
 
 function hash(a: number, b: number): number {
@@ -163,6 +168,14 @@ function placeDecor(map: TileMap, avoid: Rect): Decor[] {
       last = c
       const pool = near(-1) || near(1) ? SMALL : ALL
       out.push({ i: pool[Math.floor(hash(r, c) * pool.length)]!, x: x + Math.round((h - 0.7) * 10), y: r * s + 4, flip: hash(c + 7, r) > 0.5 })
+    }
+  }
+  // Lumut gantung di bawah langit-langit (tile padat dengan udara di bawah), menjauh dari objek.
+  for (let c = 1; c < map.cols - 1; c++) {
+    for (let r = 1; r < map.rows - 2; r++) {
+      if (!isSolid(map, c, r) || isSolid(map, c, r + 1) || hash(c * 3, r) > 0.16) continue
+      if ([0, 1, 2, 3].some((dr) => BUSY.includes(tileAt(map, c, r + 1 + dr)))) continue
+      out.push({ i: 200, x: c * s + s / 2, y: (r + 1) * s, flip: false })
     }
   }
   return out
@@ -194,12 +207,17 @@ export function drawDecorArt(g: CanvasRenderingContext2D, map: TileMap, avoid: R
   if (!ready(IMG.decor)) return
   let list = decorCache.get(map)
   if (!list) decorCache.set(map, (list = placeDecor(map, avoid)))
-  for (const d of list) frame(g, IMG.decor, d.i, 64, 64, d.x - 32, d.y - 64, d.flip)
+  for (const d of list) {
+    if (d.i === 200) gHangMoss(g, d.x, d.y)
+    else if (d.i >= 100) gForestDecor(g, d.i - 100, d.x, d.y, d.flip)
+    else frame(g, IMG.decor, d.i, 64, 64, d.x - 32, d.y - 64, d.flip)
+  }
 }
 
 // ---- kurir (16x16 digambar 2x, menghadap kanan; idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11,
 //      mendarat 12 dan kena 13-14 tersedia tapi belum dipakai) ----
 export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, t: number): boolean {
+  if (gCourier(g, b, facing, t)) return true
   if (!ready(IMG.courier)) return false
   let i: number
   if (!b.onGround) i = b.vy < 0 ? pick([8, 9], [0.1, 0.1], t) : pick([10, 11], [0.12, 0.12], t)
@@ -211,6 +229,7 @@ export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, fac
 
 // ---- relik dipegang di depan kurir, setinggi dada (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
+  if (gRelic(g, b, facing, dmg, t)) return true
   if (!ready(IMG.relic)) return false
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
@@ -222,6 +241,7 @@ export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facin
 
 // ---- altar (132x104; idle 0, scan 1, accept 2, reject 3) ----
 export function drawAltarArt(g: CanvasRenderingContext2D, r: ReceiverState, t: number): boolean {
+  if (gAltar(g, r, t)) return true
   if (!ready(IMG.altar)) return false
   let i = 0
   if (r.scanT > 0) i = 1
@@ -240,6 +260,7 @@ const ALTAR_LIGHT = ['#b48cf0', '#8fd3ff', '#9be15d', '#ff6b5b']
 
 /** Relik besar (layar judul): frame pristine berkilau, skala bebas (bilangan bulat disarankan). */
 export function drawRelicIcon(g: CanvasRenderingContext2D, cx: number, cy: number, scale: number, t: number): boolean {
+  if (gRelicState(g, cx, cy, -1, t, Math.max(1, Math.round(scale)))) return true
   if (!ready(IMG.relicBig)) return false
   const size = 48 * scale
   g.imageSmoothingEnabled = false

@@ -29,3 +29,19 @@ warna asli paket. Item Magic Items (relik, soket, prasasti altar) dan altar mema
 | `relic_big.png` | 48x48 | relik untuk layar judul |
 | `altar.png` | 4 x 132x104 | idle, scan, accept, reject; alas = dasar zona R |
 | `bg_flat.png` | 480x270 | langit + pinus berlapis + pinus besar + batang pohon raksasa + semak, digambar 2x ke 960x540 |
+
+## Sprite Gemini (aset AI) — `python art/tools/clean_raw.py`
+
+Bersihkan `art/raw/raw (1..6).jpg` sesuai `art/raw/cuts.json`; tulis sheet + `gemini_atlas.json` + `art/raw/contact.png`.
+Pitch keluaran = kelipatan bulat pitch asli Gemini supaya kepadatan piksel semua aset sama (1 art px = 1 px layar).
+`python art/tools/clean_raw.py --measure` mengukur pitch tiap raw. Butuh Pillow + numpy (alat saja).
+
+| File | Frame | Isi |
+|---|---|---|
+| `courier_full.png` | 16 x 54x48, kaki di (27, 46) | idle0-3, run0-3 (run3 = pose berdiri, tidak dipakai), jump0-3, land, place, hurt, stumble |
+| `relic_states.png` | 6 x 50x74 | relik bercawan: pristine, berkilau, chipped, cracked, critical, shattered |
+| `relic_crystal.png` | 5 x 22x20 | kristal saja (punggung kurir): pristine, berkilau, chipped, cracked, critical |
+| `level_objects.png` | rapat, rect di atlas | ground, roots, brick, altarstone `=`, moss `~`, redcrystal `^`, bridge, bridge_ghost, seal_closed, seal_open, socket_empty, socket_filled, oneway, fragile, spring, mover, shard, hangmoss |
+| `enemies.png` | 12 x 38x35 | patroller, drifter (Echo), sentinel x 4 frame (belum dipasang) |
+| `icons.png` | 6 x 26x23 | double_jump, dash, wall_cling (belum dipasang), shard, relic_life (HUD), warning |
+| `parallax_far/mid/near.png` | 478x78-81 | latar 3 lapis, digambar 2x (lapis dekat 75% opasitas) |

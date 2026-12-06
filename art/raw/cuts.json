@@ -1,0 +1,763 @@
+{
+ "note": "Daftar potong tulisan tangan untuk art/tools/clean_raw.py. rect = [x, y, w, h] di piksel gambar raw. pitch = piksel gambar per art pixel (diukur dengan --measure dan diperiksa manual); offset grid diukur otomatis per potongan. Pitch keluaran sengaja kelipatan bulat pitch asli (mis. 2x 5.75 = 11.5) supaya kepadatan piksel semua aset sama dengan kurir (1 art px = 1 px layar).",
+ "files": [
+  {
+   "file": "raw (1).jpg",
+   "pitch": 11.6,
+   "cuts": [
+    {
+     "name": "c_idle0",
+     "rect": [
+      14,
+      14,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_idle1",
+     "rect": [
+      478,
+      14,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_idle2",
+     "rect": [
+      942,
+      14,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_idle3",
+     "rect": [
+      1406,
+      14,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_run0",
+     "rect": [
+      14,
+      590,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_run1",
+     "rect": [
+      478,
+      590,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_run2",
+     "rect": [
+      942,
+      590,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_run3",
+     "rect": [
+      1406,
+      590,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_jump0",
+     "rect": [
+      14,
+      1166,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_jump1",
+     "rect": [
+      478,
+      1166,
+      436,
+      548
+     ],
+     "air": true
+    },
+    {
+     "name": "c_jump2",
+     "rect": [
+      942,
+      1166,
+      436,
+      548
+     ],
+     "air": true
+    },
+    {
+     "name": "c_jump3",
+     "rect": [
+      1406,
+      1166,
+      436,
+      548
+     ],
+     "air": true
+    },
+    {
+     "name": "c_land",
+     "rect": [
+      14,
+      1742,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_place",
+     "rect": [
+      478,
+      1742,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_hurt",
+     "rect": [
+      942,
+      1742,
+      436,
+      548
+     ]
+    },
+    {
+     "name": "c_stumble",
+     "rect": [
+      1406,
+      1742,
+      436,
+      548
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw (2).jpg",
+   "pitch": 13.3,
+   "cuts": [
+    {
+     "name": "relic0",
+     "rect": [
+      8,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "relic1",
+     "rect": [
+      696,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "relic2",
+     "rect": [
+      1384,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "relic3",
+     "rect": [
+      2072,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "relic4",
+     "rect": [
+      2760,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "relic5",
+     "rect": [
+      3448,
+      8,
+      672,
+      1008
+     ]
+    },
+    {
+     "name": "crystal0",
+     "rect": [
+      40,
+      40,
+      608,
+      450
+     ],
+     "pitch": 26.6
+    },
+    {
+     "name": "crystal1",
+     "rect": [
+      728,
+      40,
+      608,
+      450
+     ],
+     "pitch": 26.6
+    },
+    {
+     "name": "crystal2",
+     "rect": [
+      1416,
+      40,
+      608,
+      450
+     ],
+     "pitch": 26.6
+    },
+    {
+     "name": "crystal3",
+     "rect": [
+      2104,
+      40,
+      608,
+      450
+     ],
+     "pitch": 26.6
+    },
+    {
+     "name": "crystal4",
+     "rect": [
+      2792,
+      40,
+      608,
+      450
+     ],
+     "pitch": 26.6
+    }
+   ],
+   "dropHue": [
+    240,
+    300
+   ]
+  },
+  {
+   "file": "raw (3).jpg",
+   "pitch": 11.5,
+   "cuts": [
+    {
+     "name": "o_ground",
+     "rect": [
+      80,
+      18,
+      415,
+      415
+     ]
+    },
+    {
+     "name": "o_roots",
+     "rect": [
+      543,
+      18,
+      415,
+      415
+     ]
+    },
+    {
+     "name": "o_brick",
+     "rect": [
+      1018,
+      18,
+      378,
+      415
+     ]
+    },
+    {
+     "name": "o_altarstone",
+     "rect": [
+      1469,
+      0,
+      340,
+      420
+     ]
+    },
+    {
+     "name": "o_moss",
+     "rect": [
+      1856,
+      18,
+      403,
+      415
+     ]
+    },
+    {
+     "name": "o_redcrystal",
+     "rect": [
+      2269,
+      18,
+      441,
+      415
+     ]
+    },
+    {
+     "name": "o_bridge",
+     "rect": [
+      55,
+      493,
+      478,
+      290
+     ]
+    },
+    {
+     "name": "o_bridge_ghost",
+     "rect": [
+      530,
+      493,
+      478,
+      290
+     ]
+    },
+    {
+     "name": "o_seal_closed",
+     "rect": [
+      1031,
+      418,
+      360,
+      428
+     ]
+    },
+    {
+     "name": "o_seal_open",
+     "rect": [
+      1456,
+      418,
+      385,
+      428
+     ]
+    },
+    {
+     "name": "o_socket_empty",
+     "rect": [
+      1919,
+      518,
+      278,
+      328
+     ]
+    },
+    {
+     "name": "o_socket_filled",
+     "rect": [
+      2344,
+      418,
+      278,
+      428
+     ]
+    },
+    {
+     "name": "o_oneway",
+     "rect": [
+      80,
+      980,
+      428,
+      203
+     ]
+    },
+    {
+     "name": "o_fragile",
+     "rect": [
+      580,
+      868,
+      366,
+      465
+     ]
+    },
+    {
+     "name": "o_spring",
+     "rect": [
+      1043,
+      956,
+      328,
+      252
+     ]
+    },
+    {
+     "name": "o_mover",
+     "rect": [
+      1431,
+      956,
+      410,
+      277
+     ]
+    },
+    {
+     "name": "o_shard",
+     "rect": [
+      1956,
+      918,
+      228,
+      265
+     ]
+    },
+    {
+     "name": "o_hangmoss",
+     "rect": [
+      2294,
+      856,
+      398,
+      415
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw (4).jpg",
+   "pitch": 15.0,
+   "cuts": [
+    {
+     "name": "e_patroller0",
+     "rect": [
+      10,
+      10,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_patroller1",
+     "rect": [
+      610,
+      10,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_patroller2",
+     "rect": [
+      1210,
+      10,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_patroller3",
+     "rect": [
+      1810,
+      10,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_drifter0",
+     "rect": [
+      10,
+      607,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_drifter1",
+     "rect": [
+      610,
+      607,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_drifter2",
+     "rect": [
+      1210,
+      607,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_drifter3",
+     "rect": [
+      1810,
+      607,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_sentinel0",
+     "rect": [
+      10,
+      1204,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_sentinel1",
+     "rect": [
+      610,
+      1204,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_sentinel2",
+     "rect": [
+      1210,
+      1204,
+      580,
+      577
+     ]
+    },
+    {
+     "name": "e_sentinel3",
+     "rect": [
+      1810,
+      1204,
+      580,
+      577
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw (5).jpg",
+   "pitch": 30.6,
+   "cuts": [
+    {
+     "name": "i_double_jump",
+     "rect": [
+      20,
+      140,
+      648,
+      620
+     ]
+    },
+    {
+     "name": "i_dash",
+     "rect": [
+      708,
+      140,
+      648,
+      620
+     ]
+    },
+    {
+     "name": "i_wall_cling",
+     "rect": [
+      1396,
+      140,
+      648,
+      620
+     ]
+    },
+    {
+     "name": "i_shard",
+     "rect": [
+      2084,
+      140,
+      648,
+      620
+     ]
+    },
+    {
+     "name": "i_relic_life",
+     "rect": [
+      2772,
+      140,
+      648,
+      620
+     ]
+    },
+    {
+     "name": "i_warning",
+     "rect": [
+      3460,
+      140,
+      648,
+      620
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw (6).jpg",
+   "pitch": 5.75,
+   "cuts": [
+    {
+     "name": "p_far",
+     "rect": [
+      0,
+      30,
+      2752,
+      450
+     ],
+     "noOutline": true
+    },
+    {
+     "name": "p_mid",
+     "rect": [
+      0,
+      533,
+      2752,
+      463
+     ],
+     "noOutline": true
+    },
+    {
+     "name": "p_near",
+     "rect": [
+      0,
+      1046,
+      2752,
+      468
+     ],
+     "noOutline": true
+    }
+   ]
+  }
+ ],
+ "groups": {
+  "courier_full": {
+   "align": "feet",
+   "frames": [
+    "c_idle0",
+    "c_idle1",
+    "c_idle2",
+    "c_idle3",
+    "c_run0",
+    "c_run1",
+    "c_run2",
+    "c_run3",
+    "c_jump0",
+    "c_jump1",
+    "c_jump2",
+    "c_jump3",
+    "c_land",
+    "c_place",
+    "c_hurt",
+    "c_stumble"
+   ]
+  },
+  "relic_states": {
+   "align": "bottom",
+   "frames": [
+    "relic0",
+    "relic1",
+    "relic2",
+    "relic3",
+    "relic4",
+    "relic5"
+   ]
+  },
+  "relic_crystal": {
+   "align": "bottom",
+   "frames": [
+    "crystal0",
+    "crystal1",
+    "crystal2",
+    "crystal3",
+    "crystal4"
+   ]
+  },
+  "level_objects": {
+   "align": "pack",
+   "frames": [
+    "o_ground",
+    "o_roots",
+    "o_brick",
+    "o_altarstone",
+    "o_moss",
+    "o_redcrystal",
+    "o_bridge",
+    "o_bridge_ghost",
+    "o_seal_closed",
+    "o_seal_open",
+    "o_socket_empty",
+    "o_socket_filled",
+    "o_oneway",
+    "o_fragile",
+    "o_spring",
+    "o_mover",
+    "o_shard",
+    "o_hangmoss"
+   ]
+  },
+  "enemies": {
+   "align": "bottom",
+   "frames": [
+    "e_patroller0",
+    "e_patroller1",
+    "e_patroller2",
+    "e_patroller3",
+    "e_drifter0",
+    "e_drifter1",
+    "e_drifter2",
+    "e_drifter3",
+    "e_sentinel0",
+    "e_sentinel1",
+    "e_sentinel2",
+    "e_sentinel3"
+   ]
+  },
+  "icons": {
+   "align": "bottom",
+   "frames": [
+    "i_double_jump",
+    "i_dash",
+    "i_wall_cling",
+    "i_shard",
+    "i_relic_life",
+    "i_warning"
+   ]
+  },
+  "parallax_far": {
+   "align": "none",
+   "frames": [
+    "p_far"
+   ]
+  },
+  "parallax_mid": {
+   "align": "none",
+   "frames": [
+    "p_mid"
+   ]
+  },
+  "parallax_near": {
+   "align": "none",
+   "frames": [
+    "p_near"
+   ]
+  }
+ }
+}

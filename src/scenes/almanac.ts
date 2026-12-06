@@ -11,6 +11,7 @@ import { divider, goldText, scroll, UI } from '../systems/fantasy'
 import { ui } from '../systems/ui'
 import { drawBackdrop } from './backdrop'
 import { drawRelicIcon } from './delivery/art'
+import { gAlmanacIcon } from './delivery/artGemini'
 import { drawDamageMeter, shardIcon } from './delivery/hud'
 import { MenuScene } from './menu'
 
@@ -63,6 +64,7 @@ export class AlmanacScene implements Scene {
 
   /** Gambar kecil per halaman; jatuh ke kepingan prosedural bila sprite belum termuat. */
   private drawIcon(ctx: CanvasRenderingContext2D, icon: string, x: number, y: number, t: number): void {
+    if (gAlmanacIcon(ctx, icon, x, y, t)) return
     const c = config.delivery.colors
     const bob = Math.sin(t * 2) * 3
     if (icon === 'relic') {

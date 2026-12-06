@@ -120,6 +120,11 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   dari `art/export/`, hasil olahan paket online (High Forest oleh Anokolisa + Magic Items oleh
   JedimeisterX), kecuali kurir `courier.png` (digambar tim di Piskel). Kredit wajib dijaga: `art/CREDITS.md` dan baris kredit di layar judul. `render.ts`, `level.ts`,
   `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
+  **Reskin Gemini (aset AI, perlu persetujuan Art #4):** `artGemini.ts` dipanggil lebih dulu oleh tiap
+  fungsi `art.ts`; PNG `courier_full`, `relic_states`, `relic_crystal`, `level_objects`, `enemies`, `icons`,
+  `parallax_far|mid|near` + atlas `art/export/gemini_atlas.json`. Regenerasi: `python art/tools/clean_raw.py`
+  (daftar potong `art/raw/cuts.json`, lembar kontak `art/raw/contact.png`). Musuh dan ikon kemampuan Pivot 2
+  sudah diekspor tetapi belum dipasang (cara pakai di komentar `artGemini.ts`).
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar

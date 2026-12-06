@@ -1,0 +1,1010 @@
+{
+ "note": "Dihasilkan art/tools/clean_raw.py dari art/raw/*.jpg (Gemini, aset AI). Rect [x,y,w,h] per frame.",
+ "palette": {
+  "forestSheet": 297,
+  "extra": 16
+ },
+ "sheets": {
+  "courier_full": {
+   "image": "courier_full.png",
+   "frames": {
+    "c_idle0": {
+     "rect": [
+      0,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_idle1": {
+     "rect": [
+      54,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_idle2": {
+     "rect": [
+      108,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_idle3": {
+     "rect": [
+      162,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_run0": {
+     "rect": [
+      216,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_run1": {
+     "rect": [
+      270,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_run2": {
+     "rect": [
+      324,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_run3": {
+     "rect": [
+      378,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_jump0": {
+     "rect": [
+      432,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_jump1": {
+     "rect": [
+      486,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_jump2": {
+     "rect": [
+      540,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_jump3": {
+     "rect": [
+      594,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_land": {
+     "rect": [
+      648,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_place": {
+     "rect": [
+      702,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_hurt": {
+     "rect": [
+      756,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    },
+    "c_stumble": {
+     "rect": [
+      810,
+      0,
+      54,
+      48
+     ],
+     "anchor": [
+      27,
+      46
+     ],
+     "pitch": 11.6,
+     "raw": "raw (1).jpg"
+    }
+   },
+   "frameSize": [
+    54,
+    48
+   ]
+  },
+  "relic_states": {
+   "image": "relic_states.png",
+   "frames": {
+    "relic0": {
+     "rect": [
+      0,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "relic1": {
+     "rect": [
+      50,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "relic2": {
+     "rect": [
+      100,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "relic3": {
+     "rect": [
+      150,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "relic4": {
+     "rect": [
+      200,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "relic5": {
+     "rect": [
+      250,
+      0,
+      50,
+      74
+     ],
+     "anchor": [
+      25,
+      72
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    }
+   },
+   "frameSize": [
+    50,
+    74
+   ]
+  },
+  "relic_crystal": {
+   "image": "relic_crystal.png",
+   "frames": {
+    "crystal0": {
+     "rect": [
+      0,
+      0,
+      22,
+      20
+     ],
+     "anchor": [
+      11,
+      18
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "crystal1": {
+     "rect": [
+      22,
+      0,
+      22,
+      20
+     ],
+     "anchor": [
+      11,
+      18
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "crystal2": {
+     "rect": [
+      44,
+      0,
+      22,
+      20
+     ],
+     "anchor": [
+      11,
+      18
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "crystal3": {
+     "rect": [
+      66,
+      0,
+      22,
+      20
+     ],
+     "anchor": [
+      11,
+      18
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    },
+    "crystal4": {
+     "rect": [
+      88,
+      0,
+      22,
+      20
+     ],
+     "anchor": [
+      11,
+      18
+     ],
+     "pitch": 13.3,
+     "raw": "raw (2).jpg"
+    }
+   },
+   "frameSize": [
+    22,
+    20
+   ]
+  },
+  "level_objects": {
+   "image": "level_objects.png",
+   "frames": {
+    "o_ground": {
+     "rect": [
+      0,
+      7,
+      33,
+      31
+     ],
+     "anchor": [
+      16,
+      31
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_roots": {
+     "rect": [
+      35,
+      6,
+      34,
+      32
+     ],
+     "anchor": [
+      17,
+      32
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_brick": {
+     "rect": [
+      71,
+      12,
+      29,
+      26
+     ],
+     "anchor": [
+      14,
+      26
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_altarstone": {
+     "rect": [
+      102,
+      5,
+      24,
+      33
+     ],
+     "anchor": [
+      12,
+      33
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_moss": {
+     "rect": [
+      128,
+      11,
+      31,
+      27
+     ],
+     "anchor": [
+      15,
+      27
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_redcrystal": {
+     "rect": [
+      161,
+      11,
+      33,
+      27
+     ],
+     "anchor": [
+      16,
+      27
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_bridge": {
+     "rect": [
+      196,
+      17,
+      38,
+      21
+     ],
+     "anchor": [
+      19,
+      21
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_bridge_ghost": {
+     "rect": [
+      236,
+      15,
+      39,
+      23
+     ],
+     "anchor": [
+      19,
+      23
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_seal_closed": {
+     "rect": [
+      277,
+      5,
+      27,
+      33
+     ],
+     "anchor": [
+      13,
+      33
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_seal_open": {
+     "rect": [
+      306,
+      6,
+      30,
+      32
+     ],
+     "anchor": [
+      15,
+      32
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_socket_empty": {
+     "rect": [
+      338,
+      14,
+      22,
+      24
+     ],
+     "anchor": [
+      11,
+      24
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_socket_filled": {
+     "rect": [
+      362,
+      5,
+      20,
+      33
+     ],
+     "anchor": [
+      10,
+      33
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_oneway": {
+     "rect": [
+      384,
+      24,
+      35,
+      14
+     ],
+     "anchor": [
+      17,
+      14
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_fragile": {
+     "rect": [
+      421,
+      0,
+      29,
+      38
+     ],
+     "anchor": [
+      14,
+      38
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_spring": {
+     "rect": [
+      452,
+      20,
+      25,
+      18
+     ],
+     "anchor": [
+      12,
+      18
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_mover": {
+     "rect": [
+      479,
+      17,
+      33,
+      21
+     ],
+     "anchor": [
+      16,
+      21
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_shard": {
+     "rect": [
+      514,
+      24,
+      9,
+      14
+     ],
+     "anchor": [
+      4,
+      14
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    },
+    "o_hangmoss": {
+     "rect": [
+      525,
+      5,
+      30,
+      33
+     ],
+     "anchor": [
+      15,
+      33
+     ],
+     "pitch": 11.5,
+     "raw": "raw (3).jpg"
+    }
+   }
+  },
+  "enemies": {
+   "image": "enemies.png",
+   "frames": {
+    "e_patroller0": {
+     "rect": [
+      0,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_patroller1": {
+     "rect": [
+      38,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_patroller2": {
+     "rect": [
+      76,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_patroller3": {
+     "rect": [
+      114,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_drifter0": {
+     "rect": [
+      152,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_drifter1": {
+     "rect": [
+      190,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_drifter2": {
+     "rect": [
+      228,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_drifter3": {
+     "rect": [
+      266,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_sentinel0": {
+     "rect": [
+      304,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_sentinel1": {
+     "rect": [
+      342,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_sentinel2": {
+     "rect": [
+      380,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    },
+    "e_sentinel3": {
+     "rect": [
+      418,
+      0,
+      38,
+      35
+     ],
+     "anchor": [
+      19,
+      33
+     ],
+     "pitch": 15.0,
+     "raw": "raw (4).jpg"
+    }
+   },
+   "frameSize": [
+    38,
+    35
+   ]
+  },
+  "icons": {
+   "image": "icons.png",
+   "frames": {
+    "i_double_jump": {
+     "rect": [
+      0,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    },
+    "i_dash": {
+     "rect": [
+      26,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    },
+    "i_wall_cling": {
+     "rect": [
+      52,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    },
+    "i_shard": {
+     "rect": [
+      78,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    },
+    "i_relic_life": {
+     "rect": [
+      104,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    },
+    "i_warning": {
+     "rect": [
+      130,
+      0,
+      26,
+      23
+     ],
+     "anchor": [
+      13,
+      21
+     ],
+     "pitch": 30.6,
+     "raw": "raw (5).jpg"
+    }
+   },
+   "frameSize": [
+    26,
+    23
+   ]
+  },
+  "parallax_far": {
+   "image": "parallax_far.png",
+   "frames": {
+    "p_far": {
+     "rect": [
+      0,
+      0,
+      478,
+      78
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "pitch": 5.75,
+     "raw": "raw (6).jpg"
+    }
+   },
+   "frameSize": [
+    478,
+    78
+   ]
+  },
+  "parallax_mid": {
+   "image": "parallax_mid.png",
+   "frames": {
+    "p_mid": {
+     "rect": [
+      0,
+      0,
+      478,
+      79
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "pitch": 5.75,
+     "raw": "raw (6).jpg"
+    }
+   },
+   "frameSize": [
+    478,
+    79
+   ]
+  },
+  "parallax_near": {
+   "image": "parallax_near.png",
+   "frames": {
+    "p_near": {
+     "rect": [
+      0,
+      0,
+      477,
+      81
+     ],
+     "anchor": [
+      0,
+      0
+     ],
+     "pitch": 5.75,
+     "raw": "raw (6).jpg"
+    }
+   },
+   "frameSize": [
+    477,
+    81
+   ]
+  }
+ }
+}
