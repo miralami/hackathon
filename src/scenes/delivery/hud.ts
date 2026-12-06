@@ -54,9 +54,12 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
     ui.text(ctx, msg, w / 2, 151, { size: 16, weight: 'bold', color: col, align: 'center' })
   }
 
-  // Bawah: petunjuk kontrol.
-  frame(ctx, w / 2 - 280, h - 30, 560, 24, 0.85)
-  ui.text(ctx, texts.hint, w / 2, h - 18, { size: 12, color: UI.muted, align: 'center' })
+  // Bawah: petunjuk kontrol; memudar setelah hintTime detik main (lantai baris bawah tetap terlihat).
+  const hintA = v.phase === 'play' ? Math.max(0, Math.min(1, config.delivery.hintTime + 1 - v.time)) : 1
+  if (hintA > 0) {
+    frame(ctx, w / 2 - 280, h - 30, 560, 24, 0.85 * hintA)
+    ui.text(ctx, texts.hint, w / 2, h - 18, { size: 12, color: UI.muted, align: 'center', alpha: hintA })
+  }
 }
 
 function stateColor(dmg: number): string {
