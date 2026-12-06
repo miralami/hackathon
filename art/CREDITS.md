@@ -79,6 +79,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | `ghost.png` (hantu L5, 12 frame 16x16: melayang, aura, menerjang, kilat, memudar) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `eye.png` (mata laser L5, 9 frame 16x16: diam, cincin peringatan, laser, kilat, retak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `crystals.png` (duri `^` = gugus kristal merah, 2 frame 32x32 berkilau) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
+| `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` (latar 3 lapis yang dipakai; `parallax_*` Gemini dan `bg_flat.png` hanya cadangan) | Tim |
 
 ## Teks kredit untuk halaman itch.io / layar game
 

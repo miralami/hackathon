@@ -6,6 +6,7 @@ import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
+import { drawLayeredBackground } from './backgroundArt'
 import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
@@ -80,6 +81,7 @@ export const tilesReady = (): boolean => ready(IMG.tiles)
 
 // ---- latar ----
 export function drawBackgroundArt(g: CanvasRenderingContext2D): boolean {
+  if (drawLayeredBackground(g)) return true
   if (gBackground(g)) return true
   if (!ready(IMG.bg)) return false
   g.imageSmoothingEnabled = false

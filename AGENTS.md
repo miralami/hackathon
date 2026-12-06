@@ -146,6 +146,8 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
   sudah diekspor tetapi belum dipasang (cara pakai di komentar `artGemini.ts`). **Kurir tetap `courier.png`
   (Piskel, tim)**; frame kembarnya dihidupkan lewat kode di `drawCourierArt` (badan atas naik-turun 1 px saat
   diam/lari, pose mendarat/menaruh/kena dari `courierPose`). `courier_full.png` Gemini hanya cadangan.
+  **Latar** = gambar tim 3 lapis (`backgroundArt.ts`: `forest_bg`, `swamp_bg`, `ferns_fg`, 2x diulang ke samping),
+  dipanggil sebelum parallax Gemini; dipakai juga di menu/backdrop.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - **Musuh skeleton** (Patroller, `enemies.ts` + gambar `enemyArt.ts` dari `art/export/skeleton.png`, 12 frame 16x16):
   karakter `e` di level ber-`enemies: true` (L2 di ujung jembatan, L3 di atas menjaga soket terakhir + trapdoor). Patroli, berbalik
