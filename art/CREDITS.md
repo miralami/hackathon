@@ -74,6 +74,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | `courier.png` (kurir yang dipakai; `courier_full.png` Gemini hanya cadangan) | Tim (Piskel) |
 | `skeleton.png` (musuh skeleton L2, 12 frame 16x16: diam, jalan, tusuk, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `demon.png` (musuh demon L3, 12 frame 16x16: diam, jalan, semburan api, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
+| `fireball.png` (bola api demon, 8 frame 8x8: terbang, ledak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 
 ## Teks kredit untuk halaman itch.io / layar game
 

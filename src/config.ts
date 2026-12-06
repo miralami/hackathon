@@ -473,6 +473,12 @@ export const config = {
         w: 18, h: 28, speed: 56, turnPause: 0.4, sight: 56, turnNear: 50, lunge: 0,
         windup: 0.55, thrust: 0.4, recover: 0.45, cool: 1.1, reach: 40, knockX: 240, knockY: 330,
       },
+      /**
+       * Bola api demon (fireball.ts, art/export/fireball.png 8 frame 8x8 digambar 2x: terbang 0-3, ledak 4-7).
+       * Ditembakkan bila kurir sejajar di depan, lebih jauh dari `sight` demon tetapi dalam `range` px: buka mulut
+       * `cast` dtk lalu terbang `speed` px/dtk (maks `life` dtk), ledakan `boom` dtk, jeda `cool` dtk. Kena = +touchAdd.
+       */
+      fireball: { range: 270, cast: 0.5, speed: 190, life: 3, boom: 0.32, cool: 2.4 },
     },
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     lowSpec: [

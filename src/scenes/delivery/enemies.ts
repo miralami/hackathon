@@ -4,20 +4,26 @@ import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import { hurt } from './artifact'
 import type { Relic } from './artifact'
+import { makeFireball, stepFireball } from './fireball'
+import type { Fireball } from './fireball'
 
 /**
  * Pemilik: Lead (#1). PIVOT 2: musuh (RENCANA bagian PIVOT 2, sistem musuh).
  * Patroller = skeleton (L2) dan demon (L3); angka di config.delivery.enemies.skeleton|demon, gambar di enemyArt.ts.
  * Bolak-balik, berbalik di dinding/tepi (jembatan tertutup dan segel lantai '|' = tepi), ancang-ancang lalu
  * menyerang bila kurir di depan: skeleton menusuk sambil maju, demon menyembur api lebih jauh tanpa maju.
+ * Demon juga menembakkan bola api (fireball.ts) bila kurir sejajar di depan tetapi di luar jangkauan semburan.
  * Sentuhan atau tusukan: +touchAdd terbuang lewat hurt(), kurir terlempar, skeleton tidak bisa mengenai lagi
  * selama `invuln` dtk. Tidak bisa diinjak; dash (prompt 12) membunuhnya.
  * Belum: Drifter, Sentinel, Echo (prompt 13).
  */
 export type EnemyKind = 'patroller' | 'demon' | 'drifter' | 'sentinel'
 
-/** walk -> (kurir di depan) windup -> thrust -> recover -> walk; turn = jeda sebelum berbalik; dead = rubuh. */
-export type EnemyMode = 'walk' | 'turn' | 'windup' | 'thrust' | 'recover' | 'dead'
+/**
+ * walk -> (kurir di depan) windup -> thrust -> recover -> walk; cast = demon membuka mulut lalu menembak bola api;
+ * turn = jeda sebelum berbalik; dead = rubuh.
+ */
+export type EnemyMode = 'walk' | 'turn' | 'windup' | 'thrust' | 'cast' | 'recover' | 'dead'
 
 export interface Enemy {
   kind: EnemyKind
@@ -37,6 +43,9 @@ export interface Enemy {
   cool: number
   /** Sisa waktu kurir kebal terhadap musuh ini setelah kena. */
   hitCool: number
+  /** Bola api demon yang sedang terbang/meledak (maks satu), dan jeda sebelum boleh menembak lagi. */
+  shot: Fireball | null
+  shotCool: number
 }
 
 /** Sentuhan atau bunuh satu frame; index.ts memancarkannya sebagai 'enemy:hit' / 'enemy:kill'. */
@@ -87,6 +96,8 @@ function spawnKind(map: TileMap, kind: EnemyKind, ch: string): Enemy[] {
     t: 0,
     cool: 0,
     hitCool: 0,
+    shot: null,
+    shotCool: 0,
   }))
 }
 
@@ -116,18 +127,28 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
   e.t += dt
   e.cool = Math.max(0, e.cool - dt)
   e.hitCool = Math.max(0, e.hitCool - dt)
-  if (!e.alive) return null
+  e.shotCool = Math.max(0, e.shotCool - dt)
+  const shotHit = stepShot(e, map, b, relic, dt)
+  if (!e.alive) return shotHit
+  const F = config.delivery.enemies.fireball
   const dx = b.x + b.w / 2 - (e.x + e.w / 2)
   const level = Math.abs(b.y + b.h - (e.y + e.h)) < 40
   const ahead = level && Math.sign(dx) === e.dir
+  const canCast = e.kind === 'demon' && !e.shot && e.shotCool === 0 && ahead && Math.abs(dx) < F.range
   if (e.mode === 'walk') {
     if (ahead && e.cool === 0 && Math.abs(dx) < S.sight) setMode(e, 'windup')
+    else if (canCast && Math.abs(dx) >= S.sight) setMode(e, 'cast')
     else if (level && !ahead && Math.abs(dx) < S.turnNear) setMode(e, 'turn')
     else if (blocked(e, map)) setMode(e, 'turn')
     else e.x += e.dir * S.speed * dt
   } else if (e.mode === 'turn' && e.t >= S.turnPause) {
     e.dir = -e.dir
     setMode(e, 'walk')
+  } else if (e.mode === 'cast' && e.t >= F.cast) {
+    // Mulut demon kira-kira 14 px di bawah puncak badan, di depan muka.
+    e.shot = makeFireball(e.x + e.w / 2 + e.dir * 12, e.y + 14, e.dir)
+    e.shotCool = F.cool
+    setMode(e, 'recover')
   } else if (e.mode === 'windup' && e.t >= S.windup) setMode(e, 'thrust')
   else if (e.mode === 'thrust') {
     if (!blocked(e, map)) e.x += e.dir * S.lunge * dt
@@ -137,7 +158,17 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
     e.cool = S.cool
     setMode(e, 'walk')
   }
-  return touch(e, b, relic, dashing, dx)
+  return touch(e, b, relic, dashing, dx) ?? shotHit
+}
+
+/** Gerakkan bola api musuh ini; mengenai kurir = sama seperti sentuhan (dorong searah terbangnya). */
+function stepShot(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dt: number): EnemyEvent | null {
+  if (!e.shot) return null
+  const res = stepFireball(e.shot, map, b, dt)
+  const dir = e.shot.dir
+  if (res === 'gone') e.shot = null
+  if (res !== 'hit' || e.hitCool > 0) return null
+  return strike(e, b, relic, dir)
 }
 
 /** Badan skeleton, atau ujung pedang saat menusuk, mengenai kurir. */
@@ -154,9 +185,17 @@ function touch(e: Enemy, b: PlatformBody, relic: Relic, dashing: boolean, dx: nu
     setMode(e, 'dead')
     return { type: 'kill', kind: e.kind, add: 0, x, y }
   }
+  return strike(e, b, relic, Math.sign(dx) || e.dir)
+}
+
+/** Kurir kena: +touchAdd terbuang, terlempar ke arah `away`, kebal `invuln` dtk terhadap musuh ini. */
+function strike(e: Enemy, b: PlatformBody, relic: Relic, away: number): EnemyEvent {
+  const E = config.delivery.enemies
+  const S = tuneOf(e.kind)
+  const x = b.x + b.w / 2
+  const y = b.y + b.h / 2
   e.hitCool = E.invuln
   const hit = hurt(relic, { kind: 'hazard', speed: 0, add: E.touchAdd, x, y }, true, false)
-  const away = Math.sign(dx) || e.dir
   b.vx = away * S.knockX
   b.vy = -S.knockY
   b.onGround = false
