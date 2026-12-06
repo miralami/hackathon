@@ -119,6 +119,9 @@ const THIN_MARGIN = [
  * Lubang di bawah jembatan sengaja 4 tile dalam: pantulan '^' tidak sampai tepi kanan (jembatan tidak bisa
  * dilompati dengan memantul), dan pijakan kolom 17 selalu membawa kurir kembali ke kiri.
  * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 24. Diuji headless (rute, pantulan, trapdoor).
+ * Musuh: skeleton 'e' menjaga soket terakhir + trapdoor (bisa dirubuhkan dengan kepingan yang dilempar, lalu dipungut).
+ * Demon 'd' menjaga ruang altar di bawah; ia tidak masuk terowongan rendah (enemies.ts), tetapi bola apinya masuk dan
+ * bisa dilompati pendek. Di bawah kurir tidak punya kepingan lagi (ketiganya terpasang), jadi demon hanya dihindari.
  */
 const THE_WAY_DOWN = [
   '################################',
@@ -129,7 +132,7 @@ const THE_WAY_DOWN = [
   '#...........|..................#',
   '#...........|..................#',
   '#...........|..................#',
-  '#P........o.|..o.........d.o...#',
+  '#P........o.|..o.........e.o...#',
   '######...########%%%%%%%%####||#',
   '#.....===########........###...#',
   '#.....############.......###...#',
@@ -137,7 +140,7 @@ const THE_WAY_DOWN = [
   '#.....############^^^^^^^###.###',
   '#RRR..######################.###',
   '#RRR.........................###',
-  '#RRR.........................###',
+  '#RRRd........................###',
   '################################',
 ] as const
 
@@ -353,7 +356,7 @@ export const config = {
     levels: [
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'A skeleton guards the far side. Jump over it, or throw a shard (F) to fell it and pick the shard up again.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
-      { name: 'The Way Down', hint: 'A demon guards the trapdoor. Jump its fire, fell it with a thrown shard (F), then step into the drop gently.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
+      { name: 'The Way Down', hint: 'A skeleton guards the trapdoor: fell it with a thrown shard (F). Below, a demon guards the altar. Hop its fire.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {

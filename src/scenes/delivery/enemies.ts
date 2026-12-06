@@ -1,9 +1,9 @@
 import { config } from '../../config'
 import type { PlatformBody } from '../../systems/platformer'
-import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import { hurt } from './artifact'
 import type { Relic } from './artifact'
+import { blocked, lowCeiling } from './enemyTiles'
 import { makeFireball, stepFireball } from './fireball'
 import type { Fireball } from './fireball'
 
@@ -119,15 +119,6 @@ function setMode(e: Enemy, mode: EnemyMode): void {
   e.t = 0
 }
 
-/** Dinding di depan, tidak ada lantai di depan kaki, atau lantai di depan adalah segel (trapdoor tidak diinjak). */
-function blocked(e: Enemy, map: TileMap): boolean {
-  const s = map.size
-  const c = Math.floor((e.dir > 0 ? e.x + e.w + 1 : e.x - 1) / s)
-  const below = Math.floor((e.y + e.h + 1) / s)
-  if (isSolid(map, c, Math.floor((e.y + e.h / 2) / s))) return true
-  return !isSolid(map, c, below) || tileAt(map, c, below) === config.delivery.tiles.seal
-}
-
 function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing: boolean, dt: number): EnemyEvent | null {
   const S = tuneOf(e.kind)
   e.t += dt
@@ -140,7 +131,7 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
   const dx = b.x + b.w / 2 - (e.x + e.w / 2)
   const level = Math.abs(b.y + b.h - (e.y + e.h)) < 40
   const ahead = level && Math.sign(dx) === e.dir
-  const canCast = e.kind === 'demon' && !e.shot && e.shotCool === 0 && ahead && Math.abs(dx) < F.range
+  const canCast = e.kind === 'demon' && !e.shot && e.shotCool === 0 && ahead && Math.abs(dx) < F.range && !lowCeiling(map, b)
   if (e.mode === 'walk') {
     if (ahead && e.cool === 0 && Math.abs(dx) < S.sight) setMode(e, 'windup')
     else if (canCast && Math.abs(dx) >= S.sight) setMode(e, 'cast')

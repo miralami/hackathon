@@ -132,13 +132,15 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   diam/lari, pose mendarat/menaruh/kena dari `courierPose`). `courier_full.png` Gemini hanya cadangan.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - **Musuh skeleton** (Patroller, `enemies.ts` + gambar `enemyArt.ts` dari `art/export/skeleton.png`, 12 frame 16x16):
-  karakter `e` di level ber-`enemies: true` (sekarang L2, menjaga soket terakhir di ujung jembatan). Patroli, berbalik
+  karakter `e` di level ber-`enemies: true` (L2 di ujung jembatan, L3 di atas menjaga soket terakhir + trapdoor). Patroli, berbalik
   di dinding/tepi (jembatan tertutup = tepi), angkat pedang 0,45 dtk lalu tusuk; kena = +6 terbuang, terlempar, kurir
   berkedip kebal 1 dtk. Tidak bisa diinjak; dihindari dengan melompatinya (dash prompt 12 akan membunuhnya).
   Angka di `config.delivery.enemies.skeleton`; efek/suara lewat `enemy:hit|kill`.
-- **Musuh demon** (`d`, `art/export/demon.png`, susunan frame sama): L3, menjaga soket terakhir dan trapdoor. Sama
-  dengan skeleton tetapi lebih cepat dan menyembur api 40 px tanpa maju (`config.delivery.enemies.demon`). Musuh
-  tidak pernah menginjak segel lantai `|` (trapdoor), supaya tidak jatuh ke terowongan setinggi 2 tile.
+- **Musuh demon** (`d`, `art/export/demon.png`, susunan frame sama): L3, menjaga ruang altar di bawah. Sama dengan
+  skeleton tetapi lebih cepat dan menyembur api 40 px tanpa maju (`config.delivery.enemies.demon`).
+  **Aturan tile musuh (`enemyTiles.ts`):** musuh tidak menginjak segel lantai `|` (trapdoor) dan tidak masuk lorong
+  setinggi 2 tile atau kurang (kurir tidak bisa melompatinya di sana); demon juga tidak membidik kurir yang berada di
+  lorong rendah. Jadi terowongan L3 aman, pertarungan ada di ruang altar (kurir sudah tanpa kepingan: hanya menghindar).
   Demon juga menembakkan **bola api** (`fireball.ts`, gambar `art/export/fireball.png`, angka `config.delivery.enemies.fireball`)
   bila kurir sejajar di depan di luar jangkauan semburan (sampai 270 px): buka mulut 0,5 dtk, bola api lurus 190 px/dtk,
   meledak di tile padat atau kurir (+6), maks satu di layar, jeda 2,4 dtk. Melintasi jembatan tertutup; dihindari dengan melompat.
