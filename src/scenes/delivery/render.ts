@@ -56,13 +56,13 @@ export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, faci
 }
 
 /**
- * Relik di punggung kurir (sisi belakang arah hadap): kristal kaca bercahaya. Retakan
+ * Relik dipegang di depan kurir (sisi arah hadap): kristal kaca bercahaya. Retakan
  * bertambah per state (garis tebal 2px supaya tetap terlihat di 320x180).
  */
 export function drawRelic(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): void {
   const glass = config.delivery.colors.glass
   if (drawRelicArt(ctx, b, facing, dmg, t)) return
-  const x = b.x + b.w / 2 - facing * (b.w / 2 + 5)
+  const x = b.x + b.w / 2 + facing * (b.w / 2 + 3)
   const y = b.y + 9 + Math.sin(t * 4) * 0.6
   const r = 9
   draw.glow(ctx, x, y, 22, glass, 0.35 + Math.min(0.4, dmg / 200))

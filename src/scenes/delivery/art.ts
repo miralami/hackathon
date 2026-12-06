@@ -5,6 +5,7 @@ import { postfx } from '../../systems/postfx'
 import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
+import { drawBridgeTile, drawPortal } from './artfx'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
@@ -121,6 +122,7 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     frame(g, IMG.socket, f, 48, 48, x + s / 2 - 24, y + s - 48)
     return true
   }
+  if (drawBridgeTile(g, map, ch, x, y, s, t)) return true
   const i = tileIndex(map, ch, Math.round(x / s), Math.round(y / s))
   if (i < 0) return false
   g.imageSmoothingEnabled = false
@@ -206,13 +208,13 @@ export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, fac
   return true
 }
 
-// ---- relik di punggung (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
+// ---- relik dipegang di depan kurir, setinggi dada (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
   if (!ready(IMG.relic)) return false
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
-  const cx = b.x + b.w / 2 - facing * 13
-  const cy = b.y + 8 + Math.round(Math.sin(t * 4) * 0.6)
+  const cx = b.x + b.w / 2 + facing * 12
+  const cy = b.y + 9 + Math.round(Math.sin(t * 4) * 0.6)
   frame(g, IMG.relic, i, 24, 24, cx - 12, cy - 12)
   return true
 }
@@ -228,6 +230,8 @@ export function drawAltarArt(g: CanvasRenderingContext2D, r: ReceiverState, t: n
   const x0 = Math.min(z.x + z.w / 2 - 66, z.x + z.w - 132)
   const cx = x0 + 66
   draw.glow(g, cx, z.y + z.h - 30, 46, ALTAR_LIGHT[i]!, i === 0 ? 0.25 + 0.08 * Math.sin(t * 2) : 0.45)
+  // Pusaran portal di celah antar-pilar (sprite: celah x 36-96, y 32-104), di belakang sprite.
+  drawPortal(g, cx, z.y + z.h - 104 + 66, 29, 35, ALTAR_LIGHT[i]!, r.scanT > 0 ? t * 3 : t)
   frame(g, IMG.altar, i, 132, 104, x0, z.y + z.h - 104)
   return true
 }
