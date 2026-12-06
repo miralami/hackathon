@@ -7,7 +7,7 @@ import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
 import { drawLayeredBackground } from './backgroundArt'
-import { drawPortalArt, drawRuneSeal, drawStoneSocket } from './runeArt'
+import { bindShardAltar, drawPortalArt, drawRuneSeal, drawShardAltar, drawStoneSocket } from './runeArt'
 import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
@@ -17,7 +17,7 @@ import crystalsUrl from '../../../art/export/crystals.png'
 import decorUrl from '../../../art/export/decor.png'
 import grassUrl from '../../../art/export/grass_front.png'
 import socketUrl from '../../../art/export/socket.png'
-import { drawRelicPng } from './relicArt'
+import { drawRelicPng, drawRelicSprite } from './relicArt'
 import relicBigUrl from '../../../art/export/relic_big.png'
 import relicUrl from '../../../art/export/relic.png'
 import tilesUrl from '../../../art/export/tiles.png'
@@ -72,9 +72,11 @@ export function bindArt(): () => void {
   const prev = postfx.bloom
   postfx.bloom = false
   const off = bindGemini()
+  const offAltar = bindShardAltar()
   return () => {
     postfx.bloom = prev
     off()
+    offAltar()
   }
 }
 
@@ -154,6 +156,7 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     return true
   }
   if (drawRuneSeal(g, map, ch, x, y, s)) return true
+  if (drawShardAltar(g, ch, x, y, s, t)) return true
   if (gTile(g, map, ch, x, y, s, t)) return true
   if (drawBridgeTile(g, map, ch, x, y, s, t)) return true
   const i = tileIndex(map, ch, Math.round(x / s), Math.round(y / s))
@@ -306,13 +309,14 @@ export function relicHold(b: PlatformBody, facing: number, t: number): { x: numb
   return { x: Math.round(chestX + (headX - chestX) * k), y: Math.round(chestY + (headY - chestY) * k) }
 }
 
-// ---- relik dipegang kurir: art/export/relic.png (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
-// relic.png dipakai lebih dulu; relic_crystal.png Gemini (gRelic) hanya cadangan bila relic.png belum termuat.
+// ---- relik dipegang kurir: crystal_relic.png 16x16 1x (relicArt.ts); relic.png lama lalu Gemini sebagai cadangan ----
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
   const p = relicHold(b, facing, t)
-  if (!ready(IMG.relic)) return gRelic(g, p.x, p.y, dmg, t)
   const s = config.delivery.states
-  const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
+  const state = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : 0
+  if (drawRelicSprite(g, p.x, p.y, state, t, 1)) return true
+  if (!ready(IMG.relic)) return gRelic(g, p.x, p.y, dmg, t)
+  const i = state > 0 ? state : pick([0, 1], [1.2, 0.15], t)
   frame(g, IMG.relic, i, 24, 24, p.x - 12, p.y - 12)
   return true
 }
