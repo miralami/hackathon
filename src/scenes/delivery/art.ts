@@ -11,6 +11,7 @@ import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
 import courierUrl from '../../../art/export/courier.png'
+import crystalsUrl from '../../../art/export/crystals.png'
 import decorUrl from '../../../art/export/decor.png'
 import grassUrl from '../../../art/export/grass_front.png'
 import socketUrl from '../../../art/export/socket.png'
@@ -30,7 +31,7 @@ function load(url: string): HTMLImageElement {
   img.src = url
   return img
 }
-const IMG = { altar: load(altarUrl), bg: load(bgUrl), courier: load(courierUrl), decor: load(decorUrl), grass: load(grassUrl), socket: load(socketUrl), relic: load(relicUrl), relicBig: load(relicBigUrl), tiles: load(tilesUrl) }
+const IMG = { altar: load(altarUrl), bg: load(bgUrl), courier: load(courierUrl), crystals: load(crystalsUrl), decor: load(decorUrl), grass: load(grassUrl), socket: load(socketUrl), relic: load(relicUrl), relicBig: load(relicBigUrl), tiles: load(tilesUrl) }
 const ready = (img: HTMLImageElement): boolean => img.complete && img.naturalWidth > 0
 
 /** Gambar frame ke-i (0-based) dari spritesheet horizontal. */
@@ -124,6 +125,13 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     const f = ch === T.socket ? 0 : 1 + (Math.floor(t * 9) % 9)
     if (f > 0) draw.glow(g, x + s / 2, y + s - 16, 34, config.delivery.colors.shard, 0.35)
     frame(g, IMG.socket, f, 48, 48, x + s / 2 - 24, y + s - 48)
+    return true
+  }
+  if (ch === '^' && ready(IMG.crystals)) {
+    // Duri = gugus kristal merah (crystals.png, 2 frame 32x32 rata bawah): berkilau bergantian per kolom,
+    // kolom ganjil dicerminkan supaya deretan duri tidak seragam.
+    const c = Math.round(x / s)
+    frame(g, IMG.crystals, Math.floor(t * 2 + c * 0.7) % 2, 32, 32, x + s / 2 - 16, y + s - 32, c % 2 === 1)
     return true
   }
   if (gTile(g, map, ch, x, y, s, t)) return true
