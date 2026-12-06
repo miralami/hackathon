@@ -43,8 +43,9 @@ const PLANK_DARK = '#4a2c14'
 const ROPE = '#d8c08a'
 
 /**
- * Jembatan: terbuka '&' = papan kayu tipis + tali; tertutup '%' = bayangan papan glitch yang berkedip.
- * Tile tetap padat setinggi penuh untuk tabrakan; gambarnya hanya bagian atas supaya lubang di bawah terlihat.
+ * Jembatan (cadangan bila bridgeArt.ts belum termuat): terbuka '&' = papan kayu tipis + tali;
+ * tertutup '%' = bayangan papan glitch yang berkedip. Tile tetap padat setinggi penuh untuk tabrakan;
+ * gambarnya hanya bagian atas supaya lubang di bawah terlihat.
  */
 export function drawBridgeTile(g: CanvasRenderingContext2D, map: TileMap, ch: string, x: number, y: number, s: number, t: number): boolean {
   const T = config.delivery.tiles

@@ -312,7 +312,7 @@ export const config = {
     almanacTitle: 'THE ALMANAC',
     almanacHint: 'Left/Right turn page  ·  Esc back',
     /** Kredit aset gambar (lihat art/CREDITS.md). */
-    credits: 'Art: Legacy Fantasy - High Forest by Anokolisa  ·  Pixel Art Assets by JedimeisterX / Pixel-Deck.com',
+    credits: 'All visual assets drawn by the team in Piskel (piskelapp.com)',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
     coins: 'KOIN',
     levelClear: 'LEVEL SELESAI',

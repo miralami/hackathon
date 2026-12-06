@@ -6,6 +6,7 @@ import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
+import { drawBridgeArt } from './bridgeArt'
 import { drawLayeredBackground } from './backgroundArt'
 import { bindShardAltar, drawPortalArt, drawRuneSeal, drawShardAltar, drawStoneSocket } from './runeArt'
 import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
@@ -25,6 +26,7 @@ import tilesUrl from '../../../art/export/tiles.png'
 /**
  * Pemilik: Art (#4). Urutan sumber per fungsi: sprite Gemini bersih (artGemini.ts, aset AI) ->
  * paket online (build_online_art.py; kredit art/CREDITS.md) -> gambar prosedural lama.
+ * Jembatan memakai PNG tim (bridgeArt.ts) lebih dulu dari keduanya.
  * Setiap fungsi mengembalikan false bila gambar belum termuat, supaya pemanggil tetap memakai
  * gambar prosedural lama sebagai cadangan.
  */
@@ -131,6 +133,7 @@ function tileIndex(map: TileMap, ch: string, c: number, r: number): number {
 
 /** Tile di (x, y) dunia, ukuran s. False = tidak dikenal / belum termuat. */
 export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: string, x: number, y: number, s: number, t = 0): boolean {
+  if (drawBridgeArt(g, map, ch, x, y, s, t)) return true
   if (!ready(IMG.tiles)) return false
   const T = config.delivery.tiles
   if (drawStoneSocket(g, map, ch, x, y, s, t)) return true
