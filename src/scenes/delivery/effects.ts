@@ -75,7 +75,7 @@ export function bindEffects(): () => void {
     }),
     // Serangan musuh: serpihan tulang (skeleton) atau bara api (demon) + retak terbuang, kilat merah, "WASTED +N".
     events.on('enemy:hit', ({ add, x, y, kind }) => {
-      particles.burst({ x, y, count: 10, color: kind === 'demon' ? '#ff9a2e' : '#e8e0cc', speed: 160, angle: -Math.PI / 2, spread: 2.6, life: 0.4, size: 2, gravity: 600 })
+      particles.burst({ x, y, count: 10, color: debrisColor(kind), speed: 160, angle: -Math.PI / 2, spread: 2.6, life: 0.4, size: 2, gravity: 600 })
       particles.burst({ x, y, count: 6 + add, color: c.wasted, speed: 120, angle: -Math.PI / 2, spread: 2.4, life: 0.45, size: 3, gravity: 700 })
       juice.shake(5)
       juice.flash(p.danger, 0.12, 0.22)
@@ -83,7 +83,7 @@ export function bindEffects(): () => void {
       if (add > 0) juice.text(x, y - 36, `${config.delivery.texts.wasted} +${add}`, c.wasted)
     }),
     events.on('enemy:kill', ({ x, y, kind }) => {
-      particles.burst({ x, y, count: 16, color: kind === 'demon' ? '#ff9a2e' : '#e8e0cc', speed: 200, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 3, gravity: 700 })
+      particles.burst({ x, y, count: 16, color: debrisColor(kind), speed: 200, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 3, gravity: 700 })
       juice.shake(4)
     }),
     // Lempar kepingan (F): kilau kecil di tangan. Pungut lagi: serpihan kaca + "+1 SHARD".
@@ -96,4 +96,9 @@ export function bindEffects(): () => void {
     }),
   ]
   return () => offs.forEach((off) => off())
+}
+
+/** Warna serpihan musuh: bara (demon), batu berlumut (kura-kura), tulang (skeleton). */
+function debrisColor(kind: string): string {
+  return kind === 'demon' ? '#ff9a2e' : kind === 'turtle' ? '#7d8b6e' : '#e8e0cc'
 }

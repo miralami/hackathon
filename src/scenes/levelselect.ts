@@ -14,6 +14,7 @@ import { loadProgress, rankOf } from './delivery/progress'
 import type { Progress } from './delivery/progress'
 import { MenuScene } from './menu'
 
+/** Lebar kartu maksimum; menyempit bila level lebih banyak supaya semua kartu muat di layar. */
 const CARD_W = 250
 const CARD_H = 210
 const GAP = 30
@@ -106,8 +107,9 @@ export class LevelSelectScene implements Scene {
 
   private cardRect(i: number): Rect {
     const n = config.delivery.levels.length
-    const total = n * CARD_W + (n - 1) * GAP
-    return { x: config.view.w / 2 - total / 2 + i * (CARD_W + GAP), y: 140, w: CARD_W, h: CARD_H }
+    const cw = Math.min(CARD_W, Math.floor((config.view.w - 80 - (n - 1) * GAP) / n))
+    const total = n * cw + (n - 1) * GAP
+    return { x: config.view.w / 2 - total / 2 + i * (cw + GAP), y: 140, w: cw, h: CARD_H }
   }
 
   private backRect(): Rect {

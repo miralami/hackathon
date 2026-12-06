@@ -144,6 +144,34 @@ const THE_WAY_DOWN = [
   '################################',
 ] as const
 
+/**
+ * Level 4 Stone Shell: dua kepingan dari cekungan '=' (kolom 2-3). s1 (kolom 5) membuka jembatan '%' kolom 7-14
+ * (8 tile, lubang 4 tile berisi '^', pijakan kolom 7 baris 14). Setelah jembatan: lapangan datar tempat kura-kura
+ * batu 't' berguling ke arah kurir (lompati saat ia gemetar masuk cangkang); cangkangnya kebal kepingan.
+ * s2 (kolom 23) membuka segel '|' kolom 25 setinggi langit-langit, lalu altar. Wajib 2 x 25 = 50, ruang salah 49.
+ * Setelah jembatan terbuka kura-kura bisa berguling melintasinya sampai tepi cekungan awal.
+ */
+const STONE_SHELL = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#........................|.....#',
+  '#........................|.....#',
+  '#........................|.....#',
+  '#........................|.....#',
+  '#........................|..RRR#',
+  '#........................|..RRR#',
+  '#P...o.............t...o.|..RRR#',
+  '##..###%%%%%%%%#################',
+  '##==###........#################',
+  '########.......#################',
+  '########.......#################',
+  '########^^^^^^^#################',
+  '################################',
+] as const
+
 export const config = {
   title: 'FRAGILE DELIVERY',
   subtitle: 'To save the relic, you must break it.',
@@ -357,6 +385,7 @@ export const config = {
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'A skeleton guards the far side. Jump over it, or throw a shard (F) to fell it and pick the shard up again.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
       { name: 'The Way Down', hint: 'A skeleton guards the trapdoor: fell it with a thrown shard (F). Below, a demon guards the altar. Hop its fire.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
+      { name: 'Stone Shell', hint: 'A stone turtle rolls at anything ahead of it. Jump when it shivers into its shell. Thrown shards bounce off.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -457,7 +486,7 @@ export const config = {
      */
     enemies: {
       touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3,
-      chars: { patroller: 'e', demon: 'd', drifter: 'f', sentinel: 's' },
+      chars: { patroller: 'e', demon: 'd', turtle: 't', drifter: 'f', sentinel: 's' },
       /**
        * Patroller = skeleton (art/export/skeleton.png, 12 frame 16x16 digambar 2x). Bolak-balik, berbalik di dinding
        * atau tepi (jembatan tertutup = tepi). Kurir di depan dalam `sight` px: angkat pedang `windup` dtk (peringatan),
@@ -481,6 +510,16 @@ export const config = {
        * Ditembakkan bila kurir sejajar di depan, lebih jauh dari `sight` demon tetapi dalam `range` px: buka mulut
        * `cast` dtk lalu terbang `speed` px/dtk (maks `life` dtk), ledakan `boom` dtk, jeda `cool` dtk. Kena = +touchAdd.
        */
+      /**
+       * Kura-kura batu (L4, sprite e_patroller0-3 di enemies.png): jalan lambat; kurir di depan dalam `sight` px =
+       * gemetar masuk cangkang `windup` dtk lalu berguling `lunge` px/dtk sampai terhalang (maks `thrust` dtk),
+       * pusing `recover` dtk. Hanya gulingan yang melukai (+touchAdd, idleSafe: sentuhan saat jalan/pusing aman,
+       * supaya kurir tidak terjepit di dinding). Cangkang kebal lemparan (armored): kepingan memantul.
+       */
+      turtle: {
+        w: 30, h: 26, speed: 24, turnPause: 0.8, sight: 210, turnNear: 60, lunge: 320, armored: true, idleSafe: true,
+        windup: 0.6, thrust: 3, recover: 0.9, cool: 1, reach: 0, knockX: 240, knockY: 330,
+      },
       fireball: { range: 270, cast: 0.5, speed: 190, life: 3, boom: 0.32, cool: 2.4 },
     },
     /**

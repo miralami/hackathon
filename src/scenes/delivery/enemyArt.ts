@@ -3,6 +3,7 @@ import { config } from '../../config'
 import { tuneOf } from './enemies'
 import type { Enemy } from './enemies'
 import type { Fireball } from './fireball'
+import { drawTurtle } from './turtleArt'
 import demonUrl from '../../../art/export/demon.png'
 import fireballUrl from '../../../art/export/fireball.png'
 import skeletonUrl from '../../../art/export/skeleton.png'
@@ -44,7 +45,10 @@ function frameOf(e: Enemy, t: number): number {
 }
 
 export function drawEnemies(g: CanvasRenderingContext2D, list: readonly Enemy[], t: number): void {
-  for (const e of list) drawEnemy(g, e, t)
+  for (const e of list) {
+    if (e.kind === 'turtle') drawTurtle(g, e, t)
+    else drawEnemy(g, e, t)
+  }
   for (const e of list) if (e.shot) drawFireball(g, e.shot)
 }
 
