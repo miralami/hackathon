@@ -85,6 +85,10 @@ di angka target, dan efek low-spec hanya kosmetik (risiko yang sudah dicatat GDD
 
 ## PIVOT 2 (Minggu): retak = kemampuan, kerusakan sia-sia = konsekuensi
 
+> **Angka diselaraskan (6 Des):** beberapa angka di bawah ditulis sebelum `shardCost` 25 dan altar < 100.
+> Angka yang dipakai Kontrak 3 ada di `USULAN_PIVOT2.md` (ambang 25/50/75, `scarMax = 99 - par - margin`,
+> par = soket x 25, dash = SHIFT di udara, kemampuan mati di L1-L3). Tugas per pemilik: `PROMPT_TEAM.md` Fase 3.
+
 Temuan setelah playtest L4: konsep mulai terasa (banting di batu altar membuka segel), tetapi
 **merusak relik belum berdampak pada permainan**. Retak 60 terasa sama dengan retak 0 saat bergerak,
 level berikutnya mulai dari nol lagi, dan tidak ada musuh. Platforming juga baru jalan + lompat.

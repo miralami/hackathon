@@ -1,7 +1,9 @@
 # Usulan: angka PIVOT 2 diselaraskan dengan aturan sekarang
 
-Untuk: Lead (sebelum Kontrak 3). Dari: Level. Status: bagian 0 **sudah diperbaiki** (data level + AGENTS);
-bagian 1-5 masih **usulan**, belum ada kode yang diubah. Basis: `main` 3243f09 (setelah PR #22).
+Untuk: Lead (sebelum Kontrak 3). Dari: Level. Basis: `main` 3243f09 (setelah PR #22).
+Status: bagian 0 **sudah diperbaiki** (PR #27). Bagian 1-5 **dipakai Kontrak 3** (6 Des): angkanya ada di
+`config.delivery.abilities|run|enemies`, dan keempat keputusan di bagian 3 memakai usulan di bawah. Gameplay
+kemampuan, scar, dan musuh dikerjakan lewat prompt 12-17 di `PROMPT_TEAM.md`.
 
 Angka bertanda "terukur" diukur dengan fisika game asli (`stepPlatformer` + `DEFAULT_TUNING`,
 `DeliveryScene` dijalankan per frame di browser dev), bukan perkiraan. Cara mengulang ada di bagian 6.
@@ -125,10 +127,10 @@ Akibatnya:
 - Interaksi dengan PR #22: `scarMax` + par = 89, jadi pemain dengan scar maksimum memainkan akhir level di
   CRITICAL (kontrol tertunda 0,12 dtk). Ini sesuai "retak sia-sia menagih", tetapi perlu dirasakan saat playtest.
 
-Keputusan untuk Lead (usul saya dalam kurung):
+Keputusan untuk Lead (usul dalam kurung; dipakai Kontrak 3):
 
-1. Main dari Level Select: scar 0 dan tidak dihitung untuk ending? (Ya. Hanya run dari PLAY yang membawa scar
-   dan dihitung untuk ending.)
+1. Main dari Level Select: scar 0 dan tidak dihitung untuk ending? (Ya, kecuali memilih L1: run yang dimulai dari
+   L1, lewat PLAY atau Level Select, membawa scar dan dihitung untuk ending. Mulai dari level lain = latihan.)
 2. Tekan R: level diulang dari `scarStart` yang sama, bukan dari 0? (Ya.)
 3. Scar >= 25 membuka double jump sejak awal level? (Biarkan. Rakus dapat kekuatan lebih cepat, sesuai "retak
    memberimu kekuatan". Kemampuan tidak pernah hilang dalam satu level, jadi tidak ada softlock.)
