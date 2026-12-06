@@ -28,6 +28,8 @@ export interface PlatformTuning {
   accel: number
   airAccel: number
   friction: number
+  /** Gesekan di udara saat tidak ada input (px/s²); kecil supaya ketukan arah tidak melayang jauh. */
+  airFriction: number
   maxSpeed: number
   jumpSpeed: number
   coyoteTime: number
@@ -42,6 +44,7 @@ export const DEFAULT_TUNING: PlatformTuning = {
   accel: 3200,
   airAccel: 2000,
   friction: 2600,
+  airFriction: 600,
   maxSpeed: 260,
   jumpSpeed: 640,
   coyoteTime: 0.09,
@@ -72,7 +75,7 @@ export function stepPlatformer(
 
   const accel = b.onGround ? t.accel : t.airAccel
   if (inp.x !== 0) b.vx = approach(b.vx, inp.x * t.maxSpeed, accel * dt)
-  else if (b.onGround) b.vx = approach(b.vx, 0, t.friction * dt)
+  else b.vx = approach(b.vx, 0, (b.onGround ? t.friction : t.airFriction) * dt)
 
   b.coyote = b.onGround ? t.coyoteTime : Math.max(0, b.coyote - dt)
   b.jumpBuf = inp.jumpPressed ? t.jumpBuffer : Math.max(0, b.jumpBuf - dt)

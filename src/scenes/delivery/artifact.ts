@@ -156,6 +156,12 @@ export function relicShort(r: Relic, emptySockets: number): boolean {
   return r.damage + shardsNeeded(r, emptySockets) * D.shardCost >= D.states.shattered
 }
 
+/** True bila kepingan sudah cukup untuk soket kosong dan satu banting lagi akan menghancurkan relik. */
+export function slamShatters(r: Relic, emptySockets: number): boolean {
+  const D = config.delivery
+  return emptySockets <= r.shards && r.damage + D.shardCost >= D.states.shattered
+}
+
 /**
  * Titik pusat kotak setinggi h yang alasnya menempel di dasar tile spawn (bukan melayang di
  * tengah tile), supaya level tidak dimulai dengan "benturan" kecil.

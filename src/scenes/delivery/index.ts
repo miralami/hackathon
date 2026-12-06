@@ -10,7 +10,7 @@ import { centerOf, makePlatformBody, stepPlatformer } from '../../systems/platfo
 import type { PlatformBody } from '../../systems/platformer'
 import { MenuScene } from '../menu'
 import { bindArt } from './art'
-import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, stepRelic } from './artifact'
+import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, slamShatters, stepRelic } from './artifact'
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { drawHud } from './hud'
@@ -44,6 +44,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   failReason = ''
   sockets: Socket[] = []
   warning = false
+  enough = false
   nearSocket: Socket | null = null
   private world = new WorldRenderer()
   private unbind: Array<() => void> = []
@@ -184,6 +185,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     const short = relicShort(this.relic, empty)
     if (short && !this.warning) events.emit('relic:warning', { reason: this.sockets.length ? config.delivery.texts.noRelic : config.delivery.texts.tooCracked })
     this.warning = short
+    this.enough = slamShatters(this.relic, empty)
   }
 
   private syncState(): void {

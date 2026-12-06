@@ -7,7 +7,8 @@ import type { DeliveryView } from './types'
 /**
  * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
  * Kiri atas: meter relik (bagian terbuang beda warna), label state, kepingan + soket.
- * Kanan atas: LEVEL n/N. Gaya panel fantasi (systems/fantasy). Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik. Dekat soket: prompt E.
+ * Kanan atas: LEVEL n/N. Gaya panel fantasi (systems/fantasy). Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik
+ * (dan "cukup kepingan" saat dekat batu altar). Dekat soket: prompt E.
  */
 export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const { texts } = config.delivery
@@ -41,6 +42,11 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
       const ww = ui.measure(ctx, warn, 18, 'bold') + 48
       frame(ctx, w / 2 - ww / 2, 172, ww, 34, 0.92, UI.danger)
       ui.text(ctx, warn, w / 2, 190, { size: 18, weight: 'bold', color: UI.danger, align: 'center' })
+    } else if (v.enough && nearStone(v, 4)) {
+      // Bukan bahaya langsung: emas, tanpa kilat/guncangan. Banting lagi tetap menghancurkan relik.
+      const ww = ui.measure(ctx, texts.enoughShards, 16, 'bold') + 48
+      frame(ctx, w / 2 - ww / 2, 172, ww, 32, 0.92, UI.gold)
+      ui.text(ctx, texts.enoughShards, w / 2, 189, { size: 16, weight: 'bold', color: UI.goldHi, align: 'center' })
     }
   }
 
@@ -157,6 +163,17 @@ function drawSocketPrompt(ctx: CanvasRenderingContext2D, v: DeliveryView): void 
   ui.text(ctx, has ? texts.socketHint : texts.socketEmpty, s.x, y - 24, {
     size: 13, color: has ? colors.shard : UI.parchment, align: 'center',
   })
+}
+
+/** Kurir dalam jarak `tiles` tile dari batu altar '=' mana pun (peringatan banting hanya relevan di sana). */
+function nearStone(v: DeliveryView, tiles: number): boolean {
+  const m = v.level.map
+  const cx = (v.courier.x + v.courier.w / 2) / m.size
+  const cy = (v.courier.y + v.courier.h / 2) / m.size
+  for (let i = 0; i < m.tiles.length; i++) {
+    if (m.tiles[i] === '=' && Math.hypot((i % m.cols) + 0.5 - cx, Math.floor(i / m.cols) + 0.5 - cy) <= tiles) return true
+  }
+  return false
 }
 
 /** L1 sampai kepingan pertama: panah + teks di atas cekungan batu altar. */

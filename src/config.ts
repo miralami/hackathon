@@ -440,6 +440,7 @@ export const config = {
       hint: 'A/D move · SHIFT sprint (cracks) · SPACE jump · E shard · R restart',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
+      enoughShards: 'Enough shards. One more slam shatters the relic.',
       tooCracked: "The relic can't survive what's left. Press R.",
       socketHint: 'Press E to place a shard',
       socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
