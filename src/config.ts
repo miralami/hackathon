@@ -47,7 +47,7 @@ export interface EnemyDef {
  * jatuh 6 tile ~12; 7+ tile atau lompat turun >= 4 tile = 25; menyentuh '^' = 10; menabrak dinding di udara = 3.
  * '=' = batu altar (lompat masuk = kepingan, shardCost 25), soket wajib.
  * Aturan: altar menerima relik apa pun yang belum hancur (< 100); ruang salah 15-25 sebelum 99.
- * Hanya 2 level, keduanya memakai kepingan + soket (tutorial First Crack, Soft Landing, Orange Stone dibuang).
+ * 3 level, semuanya memakai kepingan + soket (tutorial First Crack, Soft Landing, Orange Stone dibuang).
  */
 
 /**
@@ -103,6 +103,37 @@ const THIN_MARGIN = [
   '#######..##..##......###########',
   '#######^^##^^##^^^^^^###########',
   '################################',
+  '################################',
+] as const
+
+/**
+ * Level 3 The Way Down: segel terakhir ada di LANTAI (trapdoor '|' horizontal, kolom 29-30) dan altar ada
+ * tepat di bawah titik mulai. Tiga kepingan dari cekungan '=' (kolom 6-8). s1 (kolom 10) segel kolom 12,
+ * s2 (kolom 15) jembatan '%' kolom 17-24, s3 (kolom 27) trapdoor. Turun pelan aman (jatuh 3 tile ke pijakan
+ * shaft, lalu 5 tile ke terowongan); lompat turun dari pijakan = +12. Terowongan rendah (2 tile) kembali ke
+ * kiri: menggoda untuk sprint (+2 tiap 0,5 dtk).
+ * Lubang di bawah jembatan sengaja 4 tile dalam: pantulan '^' tidak sampai tepi kanan (jembatan tidak bisa
+ * dilompati dengan memantul), dan pijakan kolom 17 selalu membawa kurir kembali ke kiri.
+ * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 24. Diuji headless (rute, pantulan, trapdoor).
+ */
+const THE_WAY_DOWN = [
+  '################################',
+  '################################',
+  '################################',
+  '################################',
+  '#...........|..................#',
+  '#...........|..................#',
+  '#...........|..................#',
+  '#...........|..................#',
+  '#P........o.|..o...........o...#',
+  '######...########%%%%%%%%####||#',
+  '#.....===########........###...#',
+  '#.....############.......###...#',
+  '#.....############.......###.###',
+  '#.....############^^^^^^^###.###',
+  '#RRR..######################.###',
+  '#RRR.........................###',
+  '#RRR.........................###',
   '################################',
 ] as const
 
@@ -299,6 +330,7 @@ export const config = {
     levels: [
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, rows: THIN_MARGIN },
+      { name: 'The Way Down', hint: 'The last seal is in the floor. Step into the drop gently: jumping down cracks the relic.', goal: '', slamHint: false, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {

@@ -118,7 +118,8 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
-- 2 level di `config.delivery.levels`: L1 Altar Stone dan L2 Thin Margin, keduanya kepingan + soket
+- 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
+  trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
   (level tutorial lama dibuang).
   Di bawah setiap jembatan `%` wajib hazard `^`.
 - **Level delivery baru/ubah**: Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih. Validator `spacing.ts` (`spacingIssues(rows)`) memberi
