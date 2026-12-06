@@ -3,7 +3,7 @@ import { draw } from '../../systems/draw'
 import type { Rect } from '../../systems/collision'
 import { drawTiles, isSolid, parseLevel } from '../../systems/tilemap'
 import { drawDecorArt, drawTileArt, tilesReady } from './art'
-import { spacingIssues } from './spacing'
+import { floatingIssues, spacingIssues } from './spacing'
 import type { Point, TileMap } from '../../systems/tilemap'
 
 /** Pemilik: Level (#2). Muat level dari config.delivery.levels dan gambar tile-nya. */
@@ -20,7 +20,7 @@ export function levelCount(): number {
 export function loadLevel(index: number): DeliveryLevel {
   const D = config.delivery
   const def = D.levels[Math.max(0, Math.min(index, D.levels.length - 1))]!
-  if (import.meta.env.DEV) for (const issue of spacingIssues(def.rows)) console.warn(`[level ${def.name}] ${issue}`)
+  if (import.meta.env.DEV) for (const issue of [...spacingIssues(def.rows), ...floatingIssues(def.rows)]) console.warn(`[level ${def.name}] ${issue}`)
   // Tile padat tetap tersimpan di peta; soket/jembatan disimpan lewat `keep` (dibaca seals.ts).
   const T = D.tiles
   const map = parseLevel(def.rows, D.tile, D.solid, T.socket + T.bridge)

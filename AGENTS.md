@@ -195,6 +195,9 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
   lompat sprint 7 tile (diukur dengan fisika game), jadi jembatan 6-7 tile bisa dilompati tanpa soket.
 - **Level delivery baru/ubah**: Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih. Validator `spacing.ts` (`spacingIssues(rows)`) memberi
   peringatan konsol saat dev; perbaiki sampai kosong.
+  **Objek harus berdiri di tanah**: soket `o`, dasar kolom segel `|`, dan baris bawah zona `R` wajib di atas tile
+  padat (`#=~^`), bukan lubang/jembatan; soket jangan di pilar selebar 1 tile (idol 48 px). Dicek
+  `floatingIssues(rows)` di `spacing.ts` (peringatan konsol saat dev, trapdoor mendatar dikecualikan).
 
 ## Resep cepat
 

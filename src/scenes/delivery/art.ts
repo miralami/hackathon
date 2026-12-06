@@ -98,6 +98,13 @@ const TILE = {
   bridge_closed: 14, bridge_open: 15, seal_closed: 16, seal_open: 17, seal_plain: 18,
 } as const
 
+/**
+ * Tanah untuk autotile: hanya tile tanah sungguhan. Segel, soket, dan jembatan TIDAK dihitung, supaya
+ * rumput tetap tumbuh di bawah segel/soket dan pilar tidak terpotong jadi tiang batu terpisah.
+ */
+const GROUND = '#=~^'
+const ground = (map: TileMap, c: number, r: number): boolean => GROUND.includes(tileAt(map, c, r))
+
 function tileIndex(map: TileMap, ch: string, c: number, r: number): number {
   const T = config.delivery.tiles
   const special: Record<string, number> = {
@@ -110,13 +117,13 @@ function tileIndex(map: TileMap, ch: string, c: number, r: number): number {
   if (ch === T.seal && r % 2 === 1) return TILE.seal_plain
   if (ch in special) return special[ch]!
   if (ch !== '#') return -1
-  const up = !isSolid(map, c, r - 1)
-  const left = !isSolid(map, c - 1, r)
-  const right = !isSolid(map, c + 1, r)
+  const up = !ground(map, c, r - 1)
+  const left = !ground(map, c - 1, r)
+  const right = !ground(map, c + 1, r)
   if (up) return left && right ? TILE.grass_single : left ? TILE.grass_left : right ? TILE.grass_right : TILE.grass_top
   if (left) return TILE.dirt_left
   if (right) return TILE.dirt_right
-  if (!isSolid(map, c, r + 1)) return TILE.dirt_bottom
+  if (!ground(map, c, r + 1)) return TILE.dirt_bottom
   return (c * 7 + r * 3) % 9 === 0 ? TILE.dirt_alt : TILE.dirt
 }
 
@@ -128,7 +135,14 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     // Soket = ancient idol 48x48 rata bawah tile; kosong frame 0, terisi animasi frame 1-9.
     const f = ch === T.socket ? 0 : 1 + (Math.floor(t * 9) % 9)
     if (f > 0) draw.glow(g, x + s / 2, y + s - 16, 34, config.delivery.colors.shard, 0.35)
-    frame(g, IMG.socket, f, 48, 48, x + s / 2 - 24, y + s - 48)
+    // Idol 48 px lebih lebar dari tile: bila satu sisi bawahnya lubang, geser ke atas pijakan supaya
+    // tidak menggantung (posisi soket untuk gameplay tetap di tile-nya).
+    const c = Math.round(x / s)
+    const r = Math.round(y / s)
+    const solidL = isSolid(map, c - 1, r + 1)
+    const solidR = isSolid(map, c + 1, r + 1)
+    const nudge = solidL === solidR ? 0 : solidR ? 9 : -9
+    frame(g, IMG.socket, f, 48, 48, x + s / 2 - 24 + nudge, y + s - 48)
     return true
   }
   if (ch === '^' && ready(IMG.crystals)) {
@@ -207,7 +221,7 @@ export function drawGrassFront(g: CanvasRenderingContext2D, map: TileMap): void 
   const s = map.size
   for (let r = 1; r < map.rows; r++) {
     for (let c = 0; c < map.cols; c++) {
-      if (tileAt(map, c, r) !== '#' || isSolid(map, c, r - 1)) continue
+      if (tileAt(map, c, r) !== '#' || ground(map, c, r - 1)) continue
       const i = tileIndex(map, '#', c, r)
       if (i > 3) continue
       g.drawImage(IMG.grass, i * 30, 0, 30, 14, c * s, r * s - GRASS_LIFT, s, 14)
