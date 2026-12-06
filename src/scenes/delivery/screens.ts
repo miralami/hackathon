@@ -1,5 +1,6 @@
 import { config } from '../../config'
 import { gRelicState } from './artGemini'
+import { drawRelicPng } from './relicArt'
 import { bannerText, divider, frame, goldText, UI, veil } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
 import type { DeliveryView } from './types'
@@ -102,7 +103,7 @@ function drawBanner(
   const top = h / 2 - ph / 2
   frame(ctx, w / 2 - 340, top, 680, ph, 0.94, color)
   // Layar gagal karena hancur: relik pecah di cawannya (relic_states frame 5) di atas panel.
-  if (color === UI.danger && v.artifactState === 'SHATTERED') gRelicState(ctx, w / 2, top - 30, 5, v.time)
+  if (color === UI.danger && v.artifactState === 'SHATTERED') drawRelicPng(ctx, w / 2, top - 30, 5, v.time, 2) || gRelicState(ctx, w / 2, top - 30, 5, v.time)
   if (color === UI.gold) goldText(ctx, title, w / 2, top + 48, 48)
   else bannerText(ctx, title, w / 2, top + 48, 48, color)
   divider(ctx, w / 2, top + 86, 300)
@@ -132,7 +133,7 @@ function drawEnding(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const ph = 250
   const top = h / 2 - ph / 2 + 40
   frame(ctx, w / 2 - 340, top, 680, ph, 0.95, color)
-  gRelicState(ctx, w / 2, top - 96, end.relic, v.time, 2)
+  drawRelicPng(ctx, w / 2, top - 52, end.relic, v.time, 3) || gRelicState(ctx, w / 2, top - 96, end.relic, v.time, 2)
   ctx.restore()
   if (end.tone === 'gold') goldText(ctx, end.name, w / 2, top + 50, 50, true, step(0.4))
   else bannerText(ctx, end.name, w / 2, top + 50, 50, color, step(0.4))
