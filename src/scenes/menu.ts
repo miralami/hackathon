@@ -12,10 +12,15 @@ import { divider, frame, goldText, scroll, UI, vine } from '../systems/fantasy'
 import { screenBorder } from '../systems/fantasyDeco'
 import { ui } from '../systems/ui'
 import { drawBackgroundArt, drawRelicIcon } from './delivery/art'
+import { AlmanacScene } from './almanac'
 import { DeliveryScene } from './delivery'
+import { LevelSelectScene } from './levelselect'
 
 const BTN_W = 260
-const BTN_H = 52
+const BTN_H = 46
+
+/** Tombol menu: 0 PLAY, 1 LEVELS, 2 ALMANAC, 3 SOUND (urutan fokus keyboard). */
+type Btn = 0 | 1 | 2 | 3
 
 interface Dot {
   x: number
@@ -28,6 +33,8 @@ interface Dot {
 export class MenuScene implements Scene {
   private time = 0
   private dots: Dot[] = []
+  private focus: Btn = 0
+  private lastMouse = { x: -1, y: -1 }
 
   constructor() {
     for (let i = 0; i < 46; i++) {
@@ -47,13 +54,37 @@ export class MenuScene implements Scene {
 
   update(dt: number): void {
     this.time += dt
-    if (input.wasPressed('Enter', 'Space')) this.start()
-    if (!input.mousePressed) return
     const { x, y } = input.pos
-    if (pointRect(x, y, this.muteRect())) {
-      audio.toggleMute()
-      audio.sfx('ui')
-    } else if (pointRect(x, y, this.playRect())) this.start()
+    // Mouse yang bergerak di atas tombol memindahkan fokus; keyboard memindahkan fokus tanpa mouse.
+    const over = this.buttonAt(x, y)
+    if ((x !== this.lastMouse.x || y !== this.lastMouse.y) && over !== null) this.focus = over
+    this.lastMouse = { x, y }
+    if (input.wasPressed('ArrowDown', 'KeyS')) this.moveFocus(this.focus === 0 ? 1 : 3)
+    if (input.wasPressed('ArrowUp', 'KeyW')) this.moveFocus(this.focus === 3 ? 1 : 0)
+    if (input.wasPressed('ArrowLeft', 'KeyA') && this.focus === 2) this.moveFocus(1)
+    if (input.wasPressed('ArrowRight', 'KeyD') && this.focus === 1) this.moveFocus(2)
+    if (input.wasPressed('Enter', 'Space')) this.activate(this.focus)
+    else if (input.mousePressed && over !== null) this.activate(over)
+  }
+
+  private moveFocus(b: Btn): void {
+    if (b === this.focus) return
+    this.focus = b
+    audio.sfx('ui')
+  }
+
+  private activate(b: Btn): void {
+    audio.sfx('ui')
+    if (b === 0) scenes.fadeTo(new DeliveryScene())
+    else if (b === 1) scenes.fadeTo(new LevelSelectScene())
+    else if (b === 2) scenes.fadeTo(new AlmanacScene())
+    else audio.toggleMute()
+  }
+
+  private buttonAt(x: number, y: number): Btn | null {
+    const rects = this.rects()
+    for (let i = 0; i < rects.length; i++) if (pointRect(x, y, rects[i]!)) return i as Btn
+    return null
   }
 
   render(ctx: CanvasRenderingContext2D): void {
@@ -92,28 +123,23 @@ export class MenuScene implements Scene {
       ui.text(ctx, line, w / 2, 278 + i * 19, { size: 13, color: UI.scrollInk, align: 'center', outline: false })
     })
 
-    const play = this.playRect()
-    const mute = this.muteRect()
-    fx.button(ctx, play.x, play.y, play.w, play.h, config.texts.play, pointRect(input.pos.x, input.pos.y, play), 24, t)
-    fx.button(ctx, mute.x, mute.y, mute.w, mute.h, audio.muted ? config.texts.muteOff : config.texts.muteOn, pointRect(input.pos.x, input.pos.y, mute), 15, t)
+    const labels = [config.texts.play, config.texts.levels, config.texts.almanac, audio.muted ? config.texts.muteOff : config.texts.muteOn]
+    const sizes = [24, 18, 18, 15]
+    this.rects().forEach((r, i) => fx.button(ctx, r.x, r.y, r.w, r.h, labels[i]!, this.focus === i, sizes[i], t))
 
     ui.text(ctx, config.texts.menuHint, w / 2, h - 56, { size: 13, color: UI.muted, align: 'center', alpha: 0.9 })
     ui.text(ctx, config.texts.credits, w / 2, h - 38, { size: 11, color: UI.muted, align: 'center', alpha: 0.75 })
   }
 
-  private start(): void {
-    audio.sfx('ui')
-    scenes.fadeTo(new DeliveryScene())
-  }
-
-  private playRect(): Rect {
-    const { w, h } = config.view
-    return { x: w / 2 - BTN_W / 2, y: 336, w: BTN_W, h: BTN_H }
-  }
-
-  private muteRect(): Rect {
-    const play = this.playRect()
-    return { x: config.view.w / 2 - 90, y: play.y + 70, w: 180, h: 40 }
+  /** PLAY, lalu LEVELS + ALMANAC berdampingan, lalu SOUND. */
+  private rects(): Rect[] {
+    const cx = config.view.w / 2
+    return [
+      { x: cx - BTN_W / 2, y: 326, w: BTN_W, h: BTN_H },
+      { x: cx - 205, y: 384, w: 190, h: 38 },
+      { x: cx + 15, y: 384, w: 190, h: 38 },
+      { x: cx - 85, y: 434, w: 170, h: 32 },
+    ]
   }
 
   /** Kunang-kunang emas/teal yang naik pelan sambil bergoyang. */

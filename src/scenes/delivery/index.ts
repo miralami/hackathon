@@ -22,6 +22,7 @@ import { WorldRenderer } from './render'
 import { drawScreen } from './screens'
 import { findSockets, openSocket, socketNear } from './seals'
 import type { Socket } from './seals'
+import { bindProgress } from './progress'
 import { bindSounds } from './sounds'
 import { sprintTuning, stepJostle } from './sprint'
 import type { ArtifactState, DeliveryView, Phase } from './types'
@@ -61,7 +62,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   enter(): void {
     juice.reset()
     particles.clear()
-    this.unbind = [bindSounds(), bindEffects(), bindArt()]
+    this.unbind = [bindSounds(), bindEffects(), bindArt(), bindProgress()]
     events.emit('level:start', { index: this.levelIndex, name: this.levelName })
   }
 
@@ -201,7 +202,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     events.emit('receiver:result', { result })
     if (result === 'accepted') {
       this.setPhase('clear')
-      events.emit('level:clear', { index: this.levelIndex })
+      events.emit('level:clear', { index: this.levelIndex, wasted: this.wasted })
     } else if (result === 'shattered') {
       this.failReason = resultText(result)
       this.setPhase('shatter')

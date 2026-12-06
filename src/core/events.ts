@@ -20,7 +20,7 @@ export interface GameEvents {
   'receiver:scan': { x: number; y: number }
   'receiver:result': { result: 'intact' | 'accepted' | 'damaged' | 'shattered' }
   'level:start': { index: number; name: string }
-  'level:clear': { index: number }
+  'level:clear': { index: number; wasted: number }
   'level:fail': { index: number; reason: string }
   /** Pivot: kepingan relik. shards = jumlah di tas setelah event. */
   'shard:gain': { shards: number; damage: number; x: number; y: number }
