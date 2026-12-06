@@ -9,6 +9,7 @@ import { particles } from '../../systems/particles'
 import { centerOf, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
 import { MenuScene } from '../menu'
+import { PauseScene } from '../pause'
 import { bindArt } from './art'
 import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, slamShatters, stepRelic } from './artifact'
 import type { Relic } from './artifact'
@@ -106,8 +107,8 @@ export class DeliveryScene implements Scene, DeliveryView {
 
   update(dt: number): void {
     this.phaseT += dt
-    if (input.wasPressed('Escape')) {
-      scenes.fadeTo(new MenuScene())
+    if (input.wasPressed('Escape', 'KeyP')) {
+      scenes.push(new PauseScene(() => this.start(this.levelIndex, false)))
       return
     }
     const confirm = input.wasPressed('Enter', 'Space', 'KeyE') || input.mousePressed

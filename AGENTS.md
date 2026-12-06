@@ -36,6 +36,7 @@ src/
     levelselect.ts   pilih level terbuka + peringkat terbaik (progres: delivery/progress.ts, localStorage)
     almanac.ts       aturan permainan per halaman (teks di config.delivery.almanac)
     backdrop.ts      latar layar menu bersama
+    pause.ts         jeda overlay di level delivery (Esc/P): resume, restart, levels, menu
     game/            DEMO arena survival (boleh dihapus/diganti saat tema keluar)
       index.ts       GameScene: orkestrasi update + urutan render
       context.ts     tipe GameCtx / Enemy / Bullet / Gem
@@ -92,7 +93,7 @@ src/
   Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
 - **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
 - **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery), E (twist), M (mute), 1..5 (demo
-  modifier), G/Esc (platformer), H (dev: hitbox).
+  modifier), G/Esc (platformer), Esc/P (pause delivery), H (dev: hitbox).
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
 
