@@ -144,7 +144,7 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   Demon juga menembakkan **bola api** (`fireball.ts`, gambar `art/export/fireball.png`, angka `config.delivery.enemies.fireball`)
   bila kurir sejajar di depan di luar jangkauan semburan (sampai 270 px): buka mulut 0,5 dtk, bola api lurus 190 px/dtk,
   meledak di tile padat atau kurir (+6), maks satu di layar, jeda 2,4 dtk. Melintasi jembatan tertutup; dihindari dengan melompat.
-- **Level 4 Stone Shell + kura-kura batu** (`t`, `turtleArt.ts`, angka `config.delivery.enemies.turtle`): 2 soket (par 50).
+- **Level 4 Stone Shell + kura-kura batu** (`t`, `turtleArt.ts` dari `art/export/turtle.png` 15 frame 16x16, angka `config.delivery.enemies.turtle`): 2 soket (par 50).
   Kura-kura jalan lambat; kurir di depan = gemetar masuk cangkang lalu berguling kencang sampai terhalang, lalu pusing.
   Hanya gulingan yang melukai (`idleSafe`), cangkang kebal lemparan (`armored`, kepingan memantul). Dihindari dengan
   melompat saat ia gemetar. Level Select menyempitkan kartu bila level lebih dari 3.

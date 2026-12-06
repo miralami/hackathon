@@ -511,13 +511,13 @@ export const config = {
        * `cast` dtk lalu terbang `speed` px/dtk (maks `life` dtk), ledakan `boom` dtk, jeda `cool` dtk. Kena = +touchAdd.
        */
       /**
-       * Kura-kura batu (L4, sprite e_patroller0-3 di enemies.png): jalan lambat; kurir di depan dalam `sight` px =
+       * Kura-kura batu (L4, art/export/turtle.png 15 frame 16x16): jalan lambat; kurir di depan dalam `sight` px =
        * gemetar masuk cangkang `windup` dtk lalu berguling `lunge` px/dtk sampai terhalang (maks `thrust` dtk),
        * pusing `recover` dtk. Hanya gulingan yang melukai (+touchAdd, idleSafe: sentuhan saat jalan/pusing aman,
        * supaya kurir tidak terjepit di dinding). Cangkang kebal lemparan (armored): kepingan memantul.
        */
       turtle: {
-        w: 30, h: 26, speed: 24, turnPause: 0.8, sight: 210, turnNear: 60, lunge: 320, armored: true, idleSafe: true,
+        w: 28, h: 24, speed: 24, turnPause: 0.8, sight: 210, turnNear: 60, lunge: 320, armored: true, idleSafe: true,
         windup: 0.6, thrust: 3, recover: 0.9, cool: 1, reach: 0, knockX: 240, knockY: 330,
       },
       fireball: { range: 270, cast: 0.5, speed: 190, life: 3, boom: 0.32, cool: 2.4 },

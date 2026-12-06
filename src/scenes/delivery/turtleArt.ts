@@ -1,52 +1,63 @@
 import { draw } from '../../systems/draw'
-import { gSprite } from './artGemini'
 import { tuneOf } from './enemies'
 import type { Enemy } from './enemies'
+import turtleUrl from '../../../art/export/turtle.png'
 
 /**
- * Pemilik: Art (#4). Kura-kura batu (L4): sprite e_patroller0-3 di enemies.png (38x35, kepala menghadap kanan,
- * hasil bersih raw Gemini, aset AI). Tidak ada frame berguling: saat menyerang sprite diputar seperti batu yang
- * menggelinding; ancang-ancang = gemetar + rune menyala; pulih = bintang pusing. Cadangan: cangkang prosedural.
+ * Pemilik: Art (#4). Kura-kura batu (L4): art/export/turtle.png, 15 frame 16x16 menghadap kanan, digambar 2x
+ * dengan kaki di dasar badan: diam 0-1, jalan 2-5, masuk cangkang 6, berguling 7-10 (rune berputar), keluar
+ * cangkang 11, kilat 12, retak 13, puing 14. Ancang-ancang = gemetar + rune menyala; pulih = bintang pusing.
+ * Cadangan prosedural bila gambar belum termuat.
  */
-const SHELL_R = 17
+const img = new Image()
+img.src = turtleUrl
+const SIZE = 16
+const SCALE = 2
 
-function sprite(g: CanvasRenderingContext2D, frame: number, x: number, y: number, flip: boolean): void {
-  if (gSprite(g, 'enemies', 'e_patroller' + frame, x, y, flip)) return
-  g.fillStyle = '#5b6b5a'
-  g.beginPath()
-  g.ellipse(x, y - 13, 17, 13, 0, Math.PI, 0)
-  g.fill()
-  g.fillRect(x - 17, y - 13, 34, 9)
+function frameOf(e: Enemy, t: number): number {
+  switch (e.mode) {
+    case 'walk':
+      return 2 + (Math.floor(t / 0.16) % 4)
+    case 'turn':
+      return Math.floor(t / 0.5) % 2
+    case 'windup':
+      return 6
+    case 'thrust': {
+      // Rune berputar sesuai jarak tempuh (satu putaran = 4 frame tiap ~keliling cangkang).
+      const dist = e.t * tuneOf(e.kind).lunge
+      return 7 + (Math.floor(dist / 22) % 4)
+    }
+    case 'recover':
+      return e.t < 0.35 ? 11 : 0
+    case 'dead':
+      return e.t < 0.12 ? 12 : e.t < 0.3 ? 13 : 14
+    default:
+      return 0
+  }
 }
 
 export function drawTurtle(g: CanvasRenderingContext2D, e: Enemy, t: number): void {
   const cx = Math.round(e.x + e.w / 2)
   const foot = Math.round(e.y + e.h)
-  const flip = e.dir < 0
-  if (e.mode === 'thrust') {
-    const ang = ((e.t * tuneOf(e.kind).lunge) / SHELL_R) * e.dir
-    g.save()
-    g.translate(cx, foot - SHELL_R)
-    g.rotate(ang)
-    sprite(g, 0, 0, SHELL_R, flip)
-    g.restore()
+  const px = SIZE * SCALE
+  if (e.mode === 'windup') draw.glow(g, cx, foot - 12, 14 + 5 * Math.sin(e.t * 30), '#5ff2ff', 0.75)
+  if (!(img.complete && img.naturalWidth > 0)) {
+    g.fillStyle = '#5b6b5a'
+    g.fillRect(e.x, e.y + 6, e.w, e.h - 6)
     return
   }
-  if (e.mode === 'windup') {
-    draw.glow(g, cx - e.dir * 4, foot - 22, 14 + 5 * Math.sin(e.t * 30), '#5ff2ff', 0.75)
-    sprite(g, 0, cx + Math.round(Math.sin(e.t * 70)), foot, flip)
-    return
-  }
-  const frame = e.mode === 'walk' ? Math.floor(t / 0.18) % 4 : 0
+  const shake = e.mode === 'windup' ? Math.round(Math.sin(e.t * 70)) : 0
   g.save()
-  if (e.mode === 'dead') g.globalAlpha *= 0.5
-  sprite(g, frame, cx, foot, flip)
+  g.imageSmoothingEnabled = false
+  g.translate(cx + shake, foot - px)
+  if (e.dir < 0) g.scale(-1, 1)
+  g.drawImage(img, frameOf(e, t) * SIZE, 0, SIZE, SIZE, -px / 2, 0, px, px)
   g.restore()
-  if (e.mode === 'recover') {
+  if (e.mode === 'recover' && e.t >= 0.35) {
     g.fillStyle = '#ffe27a'
     for (let k = 0; k < 3; k++) {
       const a = e.t * 6 + (k * Math.PI * 2) / 3
-      g.fillRect(Math.round(cx + Math.cos(a) * 10) - 1, Math.round(foot - 34 + Math.sin(a) * 3) - 1, 3, 3)
+      g.fillRect(Math.round(cx + Math.cos(a) * 10) - 1, Math.round(foot - 30 + Math.sin(a) * 3) - 1, 3, 3)
     }
   }
 }
