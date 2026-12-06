@@ -30,6 +30,7 @@
     "thorn_corner": { "rect": [4, 247, 71, 78] },
     "icon_double_jump": { "rect": [84, 256, 24, 24] },
     "icon_dash": { "rect": [114, 256, 24, 24] },
-    "icon_warning": { "rect": [144, 256, 24, 24] }
+    "icon_warning": { "rect": [144, 256, 24, 24] },
+    "icon_shard": { "rect": [174, 256, 20, 24] }
   }
 }

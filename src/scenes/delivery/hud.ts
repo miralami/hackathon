@@ -151,7 +151,7 @@ function drawOvergrownVesselHud(ctx: CanvasRenderingContext2D, v: DeliveryView):
       if (has) draw.glow(ctx, cx, rowY, 16, '#c9b4ff', 0.48)
       ctx.save()
       ctx.globalAlpha = has ? 1 : 0.28
-      if (!drawUiSprite(ctx, 'cursor_shard', cx, rowY, 1.05)) {
+      if (!drawUiSprite(ctx, 'icon_shard', cx, rowY, 0.95)) {
         shardIcon(ctx, cx, rowY, 7, config.delivery.colors.shard)
       }
       ctx.restore()

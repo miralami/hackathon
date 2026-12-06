@@ -462,18 +462,26 @@ local function drawScroll(ox, oy)
   mossCluster(ox + 144, oy + 17, 4, 12, 8, 179)
 end
 
--- ================================================================= 5. SOCKETS, ABILITY FRAME, KEYCAPS, ARROWS, CURSOR
+-- ================================================================= 5. SOCKETS (mini altar/pedestal batu!), ABILITY FRAME, KEYCAPS, ARROWS, CURSOR
 local function drawSocket(ox, oy, filled)
-  local cx, cy = ox + 14, oy + 14
+  local cx = ox + 14
   local o = M()
-  shade(o, mDiamond(cx, cy, 13, 13), R.stone, { base = 3, hi = 1, lo = 1, left = true, noise = 0.18, seed = 181 })
-  local inner = mDiamond(cx, cy, 8, 8)
+  -- Alas & badan patung soket batu mini (mirip stone_socket.png di dunia, bukan belah ketupat)
+  shade(o, mRoundRect(cx - 10, oy + 20, 20, 6, 2), R.stone, { base = 2, hi = 1, lo = 1, left = true, noise = 0.2, seed = 181 })
+  shade(o, mRoundRect(cx - 8, oy + 12, 16, 10, 2), R.stone, { base = 3, hi = 1, lo = 1, left = true, noise = 0.22, seed = 183 })
+  -- Ceruk bundar gelap di tengah batu soket
+  shade(o, mEllipse(cx, oy + 16, 4, 4), R.slate, { base = 1, hi = 0, lo = 1, noise = 0 })
   if filled then
-    shade(o, inner, R.pearl, { base = 3, hi = 2, lo = 1, left = true, grad = true, noise = 0.1, seed = 191 })
-    -- Faset kristal terang kiri atas
-    shade(o, mPoly({ { cx, cy - 7 }, { cx - 6, cy }, { cx, cy - 1 } }), R.pearl, { base = 5, hi = 0, lo = 0, noise = 0 })
+    -- Kristal mutiara menyala terpasang di puncak & ceruk soket
+    shade(o, mEllipse(cx, oy + 16, 3, 3), R.pearl, { base = 4, hi = 1, lo = 0, noise = 0 })
+    local cry = mPoly({
+      { cx, oy + 1 }, { cx + 5, oy + 7 }, { cx + 3, oy + 13 }, { cx - 3, oy + 13 }, { cx - 5, oy + 7 },
+    })
+    shade(o, cry, R.pearl, { base = 3, hi = 2, lo = 1, left = true, grad = true, noise = 0.08, seed = 191 })
+    shade(o, mPoly({ { cx, oy + 2 }, { cx - 4, oy + 7 }, { cx, oy + 8 } }), R.pearl, { base = 5, hi = 0, lo = 0, noise = 0 })
   else
-    shade(o, inner, R.slate, { base = 2, hi = 0, lo = 1, noise = 0.2, seed = 193 })
+    -- Bibir atas batu cekung kosong (menunggu kepingan)
+    shade(o, mRect(cx - 5, oy + 10, 10, 2), R.slate, { base = 1, hi = 0, lo = 0, noise = 0 })
   end
   commit(o)
 end
@@ -699,6 +707,20 @@ local function drawIconWarning(ox, oy)
   commit(o)
 end
 
+-- Kepingan kristal vertikal runcing (murni bentuk shard relik, bukan panah kursor!)
+local function drawIconShard(ox, oy)
+  local cx, cy = ox + 10, oy + 12
+  local o = M()
+  local prism = mPoly({
+    { cx, oy + 2 }, { cx + 6, cy - 2 }, { cx + 4, oy + 18 }, { cx, oy + 22 }, { cx - 4, oy + 18 }, { cx - 6, cy - 2 },
+  })
+  shade(o, prism, R.pearl, { base = 3, hi = 2, lo = 1, left = true, grad = true, noise = 0.06, seed = 421 })
+  -- Faset kilau putih-es kiri atas & tulang tengah
+  shade(o, mPoly({ { cx, oy + 3 }, { cx - 5, cy - 2 }, { cx, cy + 2 } }), R.pearl, { base = 5, hi = 0, lo = 0, noise = 0 })
+  line(o, cx, oy + 4, cx, oy + 20, R.pearl[4], true)
+  commit(o)
+end
+
 -- ================================================================= SUSUN SHEET (512 x 329)
 drawHudBar(4, 4)
 drawStagePlaque(317, 4)
@@ -721,6 +743,7 @@ drawThornCorner(4, 247)
 drawIconDoubleJump(84, 256)
 drawIconDash(114, 256)
 drawIconWarning(144, 256)
+drawIconShard(174, 256)
 
 -- ================================================================= OUTPUT ASEPRITE (+ 21 NAMED SLICES)
 local pc = app.pixelColor
@@ -763,6 +786,7 @@ local SLICES = {
   { "icon_double_jump", 84, 256,  24,  24, nil },
   { "icon_dash",       114, 256,  24,  24, nil },
   { "icon_warning",    144, 256,  24,  24, nil },
+  { "icon_shard",      174, 256,  20,  24, nil },
 }
 for _, s in ipairs(SLICES) do
   local sl = spr:newSlice(Rectangle(s[2], s[3], s[4], s[5]))
