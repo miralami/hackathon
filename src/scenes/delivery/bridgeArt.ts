@@ -17,6 +17,9 @@ const DECK = 17
 const GHOST_FRAMES = 4
 const APPEAR_FRAMES = 6
 const APPEAR_STEP = 0.12
+/** Deck turun 6 px di tengah frame (papan di ujung 1 px lebih tinggi dari DECK). */
+const END_OFFSET = -1
+const SAG = 6
 
 function load(url: string): HTMLImageElement {
   const img = new Image()
@@ -54,4 +57,31 @@ export function drawBridgeArt(g: CanvasRenderingContext2D, map: TileMap, ch: str
   g.imageSmoothingEnabled = false
   g.drawImage(open ? IMG.appear : IMG.ghost, f * FW, 0, FW, FH, Math.round(x), Math.round(y - DECK * scale), Math.round(n * s), Math.round(FH * scale))
   return true
+}
+
+/**
+ * Offset vertikal (px, positif = ke bawah) supaya makhluk di atas jembatan mengikuti lekukan papan.
+ * Diambil dari profil papan sprite: ujung 1 px lebih tinggi, tengah 6 px lebih rendah. Faktor `near`
+ * memudarkan offset saat makhluk melompat, jadi tidak ada loncatan visual saat meninggalkan deck.
+ */
+export function bridgeSag(map: TileMap, x: number, feetY: number): number {
+  const T = config.delivery.tiles
+  const s = map.size
+  const c = Math.floor(x / s)
+  let r = Math.floor(feetY / s)
+  let ch = tileAt(map, c, r)
+  if (ch !== T.bridge && ch !== T.bridgeOpen) {
+    r = Math.floor((feetY + 4) / s)
+    ch = tileAt(map, c, r)
+  }
+  if (ch !== T.bridge && ch !== T.bridgeOpen) return 0
+  const near = 1 - Math.min(1, Math.abs(feetY - r * s) / (s * 0.5))
+  if (near <= 0) return 0
+  let a = c
+  while (tileAt(map, a - 1, r) === ch) a--
+  let b = c
+  while (tileAt(map, b + 1, r) === ch) b++
+  const u = b === a ? 0.5 : Math.min(1, Math.max(0, (x - a * s) / ((b - a + 1) * s)))
+  const arc = 1 - (2 * u - 1) * (2 * u - 1)
+  return (END_OFFSET + SAG * arc) * (s / COL) * near
 }

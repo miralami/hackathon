@@ -2,6 +2,7 @@ import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
 import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt, relicHold } from './art'
+import { bridgeSag } from './bridgeArt'
 import { crackJitter, drawCrackFx } from './crackfx'
 import { drawEnemies } from './enemyArt'
 import { drawLooseShards } from './shardArt'
@@ -43,17 +44,23 @@ function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
     g.fillStyle = config.palette.bg
     g.fillRect(0, 0, config.view.w, config.view.h)
   }
+  const map = v.level.map
   drawLevel(g, v.level, v.time)
   drawReceiver(g, v.receiver, v.time)
-  drawEnemies(g, v.enemies, v.time)
+  drawEnemies(g, v.enemies, v.time, map)
   drawLooseShards(g, v.loose, v.time)
   // Kebal setelah kena musuh: kurir berkedip.
   const blink = v.enemies.some((e) => e.hitCool > 0) && Math.floor(v.time * 14) % 2 === 0
   if (!blink) {
+    // Kurir dan relik ikut lekukan papan jembatan (collision tetap padat per tile).
+    const sag = bridgeSag(map, v.courier.x + v.courier.w / 2, v.courier.y + v.courier.h)
+    g.save()
+    g.translate(0, sag)
     drawCourier(g, v.courier, v.facing, v.time)
     if (v.artifactState !== 'SHATTERED') drawRelic(g, v.courier, v.facing, v.relic.damage, v.time)
+    g.restore()
   }
-  drawGrassFront(g, v.level.map)
+  drawGrassFront(g, map)
 }
 
 /** Kurir: kotak teal dengan "mata" ke arah hadap dan tali tas. */

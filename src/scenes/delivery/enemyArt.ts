@@ -1,5 +1,7 @@
 import { draw } from '../../systems/draw'
 import { config } from '../../config'
+import type { TileMap } from '../../systems/tilemap'
+import { bridgeSag } from './bridgeArt'
 import { tuneOf } from './enemies'
 import type { Enemy } from './enemies'
 import type { Fireball } from './fireball'
@@ -45,12 +47,16 @@ function frameOf(e: Enemy, t: number): number {
   }
 }
 
-export function drawEnemies(g: CanvasRenderingContext2D, list: readonly Enemy[], t: number): void {
+/** `map` opsional: bila diberikan, semua musuh di atas jembatan ikut lekukan papan (gambar saja). */
+export function drawEnemies(g: CanvasRenderingContext2D, list: readonly Enemy[], t: number, map?: TileMap): void {
   for (const e of list) {
+    const sag = map ? bridgeSag(map, e.x + e.w / 2, e.y + e.h) : 0
+    if (sag) { g.save(); g.translate(0, sag) }
     if (e.kind === 'turtle') drawTurtle(g, e, t)
     else if (e.kind === 'ghost') drawGhost(g, e, t)
     else if (e.kind === 'eye') drawEye(g, e, t)
     else drawEnemy(g, e, t)
+    if (sag) g.restore()
   }
   for (const e of list) if (e.shot) drawFireball(g, e.shot)
 }
