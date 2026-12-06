@@ -541,6 +541,11 @@ export const config = {
         'crack the relic for nothing. That damage is wasted.',
         'Less waste, better rank: Perfect Fracture, Clean Break, Rough Delivery.',
       ] },
+      { title: 'Three Endings', icon: 'relic', lines: [
+        'Careless cracks follow you to the end of the road.',
+        'All your wasted damage, added up from Level 1, decides what the last altar',
+        'receives: a mended relic, a scarred one, or only dust.',
+      ] },
       { title: 'The Breaking Point', icon: 'meter', lines: [
         'At 100 damage the relic shatters and the world collapses.',
         'Take only the shards you need: one slam too many is fatal.',
@@ -562,8 +567,23 @@ export const config = {
       levelLabel: 'LEVEL',
       clear: 'RELIC ACCEPTED',
       fail: 'SHATTERED',
+      /** Ending lama: dipakai bila run tidak dihitung (dimulai dari L2/L3 lewat Level Select, run.counted false). */
       ending: 'THE WORLD HOLDS',
       endingLine: 'The relic rests on the altar, cracked but whole. The world stays a little broken.',
+      /**
+       * Tiga ending run (run.ts, ambang di config.delivery.run.endings). tone: gold | gem | dust.
+       * relic = frame relic_states di atas panel (-1 = utuh berkilau, 5 = pecah). Desain layar dari branch
+       * delivery/endings (willsyh), disesuaikan ke Kontrak 3.
+       */
+      endings: {
+        mended: { name: 'MENDED', line: 'The cracks seal into gold seams. The relic is whole again.', tone: 'gold', relic: -1 },
+        scarred: { name: 'SCARRED', line: 'It holds, but the scars stay. So does the world.', tone: 'gem', relic: 3 },
+        dust: { name: 'DUST', line: 'The altar receives only dust. The world forgets what it was.', tone: 'dust', relic: 5 },
+      },
+      /** Statistik layar ending (v.run). */
+      statSlams: 'Slams',
+      statScars: 'Scars carried',
+      practice: 'Practice run. Start from Level 1 to earn an ending.',
       next: 'Press Enter for the next altar',
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',

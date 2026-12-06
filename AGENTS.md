@@ -152,6 +152,9 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.
   Visual di `crackfx.ts`, angka di `config.delivery.crackFx`.
+- **3 ending** (prompt 16): `v.run.ending` (`run.ts`, total waste sejak L1; ambang `config.delivery.run.endings`,
+  MENDED <= 15, SCARRED <= 60, DUST di atasnya). Layar `drawEnding` di `screens.ts`: relik sesuai nasib + slams/waste/scars
+  dari `v.run`; teks di `config.delivery.texts.endings`. Run dari L2/L3 (latihan, `ending` null) memakai ending lama.
 - 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
   trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
   (level tutorial lama dibuang).
