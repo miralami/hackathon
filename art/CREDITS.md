@@ -1,8 +1,10 @@
 # Kredit aset visual
 
-Gambar dunia, relik, altar, dan latar berasal dari dua paket aset online di bawah. **Pengecualian:**
-karakter kurir (`art/export/courier.png`) tidak berasal dari paket ini; sprite itu digambar tim di
-Piskel (piskelapp.com), 15 frame 16x16 (idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11, mendarat 12, kena 13-14).
+Sebagian gambar dunia berasal dari dua paket aset online di bawah. **Digambar tim di Piskel (piskelapp.com):**
+kurir (`courier.png`, 15 frame 16x16: idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11, mendarat 12, kena 13-14),
+semua musuh (`skeleton.png`, `demon.png`, `fireball.png`, `turtle.png`, `ghost.png`, `eye.png`), duri
+(`crystals.png`), segel (`rune_wall.png`), altar (`portal.png`), dan latar (`forest_bg.png`, `swamp_bg.png`,
+`ferns_fg.png`). Rincian per file di tabel di bawah.
 Kurir bertudung lama (skrip Aseprite dengan bantuan AI) sudah diganti pada 6 Des. File di `art/export/` adalah **hasil olahan** (dipotong, disusun ulang, sebagian diwarnai
 ulang) oleh `art/tools/build_online_art.py`; paket aslinya tidak disimpan di repo.
 UI (panel, tombol, pembatas, sudut layar) memakai sheet pixel-art `art/export/forest_sheet.png`
@@ -72,19 +74,20 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | Semua file Gemini di atas | **AI (Gemini)** |
 | `forest_sheet.png` (UI, portal altar, dekor jamur/tiang rune/akar/dolmen) | **Skrip berbantuan AI (Claude)** |
 | `courier.png` (kurir yang dipakai; `courier_full.png` Gemini hanya cadangan) | Tim (Piskel) |
-| `skeleton.png` (musuh skeleton L2, 12 frame 16x16: diam, jalan, tusuk, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `demon.png` (musuh demon L3, 12 frame 16x16: diam, jalan, semburan api, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `fireball.png` (bola api demon, 8 frame 8x8: terbang, ledak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `turtle.png` (kura-kura batu L4, 15 frame 16x16: diam, jalan, masuk cangkang, berguling, keluar, kilat, retak, puing) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `ghost.png` (hantu L5, 12 frame 16x16: melayang, aura, menerjang, kilat, memudar) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `eye.png` (mata laser L5, 9 frame 16x16: diam, cincin peringatan, laser, kilat, retak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `crystals.png` (duri `^` = gugus kristal merah, 2 frame 32x32 berkilau) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
-| `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` (latar 3 lapis yang dipakai; `parallax_*` Gemini dan `bg_flat.png` hanya cadangan) | Tim |
-| `rune_wall.png` (segel `|` = tiang rune 32x256), `portal.png` (altar = portal 8 frame 32x48) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
+| `skeleton.png` (musuh skeleton L2, 12 frame 16x16: diam, jalan, tusuk, rubuh) | Tim (Piskel) |
+| `demon.png` (musuh demon L3, 12 frame 16x16: diam, jalan, semburan api, rubuh) | Tim (Piskel) |
+| `fireball.png` (bola api demon, 8 frame 8x8: terbang, ledak) | Tim (Piskel) |
+| `turtle.png` (kura-kura batu L4, 15 frame 16x16: diam, jalan, masuk cangkang, berguling, keluar, kilat, retak, puing) | Tim (Piskel) |
+| `ghost.png` (hantu L5, 12 frame 16x16: melayang, aura, menerjang, kilat, memudar) | Tim (Piskel) |
+| `eye.png` (mata laser L5, 9 frame 16x16: diam, cincin peringatan, laser, kilat, retak) | Tim (Piskel) |
+| `crystals.png` (duri `^` = gugus kristal merah, 2 frame 32x32 berkilau) | Tim (Piskel) |
+| `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` (latar 3 lapis yang dipakai; `parallax_*` Gemini dan `bg_flat.png` hanya cadangan) | Tim (Piskel) |
+| `rune_wall.png` (segel `|` = tiang rune 32x256), `portal.png` (altar = portal 8 frame 32x48) | Tim (Piskel) |
 
 ## Teks kredit untuk halaman itch.io / layar game
 
 ```
+Courier, enemies, crystals, rune seals, portal, and backgrounds: drawn by the team in Piskel
 Art: "Legacy Fantasy - High Forest" by Anokolisa (anokolisa.itch.io)
 Pixel Art Assets by JedimeisterX / Pixel-Deck.com ("32 Animated Fantasy Magic Items")
 Audio: see public/sfx/CREDITS.md
