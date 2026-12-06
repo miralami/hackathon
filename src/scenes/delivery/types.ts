@@ -1,7 +1,10 @@
 import type { PlatformBody } from '../../systems/platformer'
+import type { AbilityState } from './abilities'
 import type { Relic } from './artifact'
+import type { Enemy } from './enemies'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
+import type { RunState } from './run'
 import type { Socket } from './seals'
 
 /** Pemilik: Lead (#1). Kontrak data antara index.ts dan render/hud/screens. */
@@ -50,4 +53,10 @@ export interface DeliveryView {
   readonly enough: boolean
   /** Soket kosong dalam jangkauan E, atau null. */
   readonly nearSocket: Socket | null
+  /** Pivot 2: kemampuan dari retak (abilities.ts). active kosong di level tanpa kemampuan. */
+  readonly abilities: Readonly<AbilityState>
+  /** Pivot 2: musuh di level (enemies.ts). */
+  readonly enemies: readonly Enemy[]
+  /** Pivot 2: par level, scar awal, waste run, dan ending (run.ts). */
+  readonly run: Readonly<RunState>
 }

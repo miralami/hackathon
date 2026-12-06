@@ -27,6 +27,14 @@ export interface GameEvents {
   'shard:place': { socket: number; x: number; y: number }
   'seal:open': { socket: number }
   'relic:warning': { reason: string }
+  /** Pivot 2 (Kontrak 3). Kemampuan dari retak (abilities.ts); terbuka saat damage >= ambang. */
+  'ability:unlock': { id: 'doubleJump' | 'dash' | 'wallCling' }
+  'ability:use': { id: 'doubleJump' | 'dash' | 'wallCling'; x: number; y: number }
+  /** Musuh (enemies.ts). add = damage terbuang dari sentuhan (0 saat kurir masih kebal). */
+  'enemy:hit': { kind: string; add: number; x: number; y: number }
+  'enemy:kill': { kind: string; x: number; y: number }
+  /** Level selesai dalam run (run.ts). scar = dibawa ke level berikutnya, waste = total run sejauh ini. */
+  'run:scar': { scar: number; waste: number }
   /** Gerak kurir (hanya untuk suara/efek). */
   'courier:jump': { x: number; y: number }
   'courier:step': { x: number; y: number }
