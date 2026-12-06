@@ -139,6 +139,9 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
 - **Musuh demon** (`d`, `art/export/demon.png`, susunan frame sama): L3, menjaga soket terakhir dan trapdoor. Sama
   dengan skeleton tetapi lebih cepat dan menyembur api 40 px tanpa maju (`config.delivery.enemies.demon`). Musuh
   tidak pernah menginjak segel lantai `|` (trapdoor), supaya tidak jatuh ke terowongan setinggi 2 tile.
+  Demon juga menembakkan **bola api** (`fireball.ts`, gambar `art/export/fireball.png`, angka `config.delivery.enemies.fireball`)
+  bila kurir sejajar di depan di luar jangkauan semburan (sampai 270 px): buka mulut 0,5 dtk, bola api lurus 190 px/dtk,
+  meledak di tile padat atau kurir (+6), maks satu di layar, jeda 2,4 dtk. Melintasi jembatan tertutup; dihindari dengan melompat.
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.
