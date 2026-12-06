@@ -8,7 +8,7 @@ import { drawMossCanopy, drawPlaqueArt, drawUiSprite } from '../../systems/uiOve
 import { drawBackgroundArt, drawRelicFrame, relicFrameFor } from './art'
 import type { DeliveryView } from './types'
 
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 const TONE: Record<string, string> = { gold: UI.goldHi, gem: '#c9b4ff', dust: '#c48672' }
 
 /**

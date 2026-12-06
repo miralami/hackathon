@@ -19,7 +19,7 @@ export const HUD_BAR = {
   w: HUD_BAR_GEO.bar[2],
   h: HUD_BAR_GEO.bar[3],
 }
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 
 /**
  * HUD Gameplay "Chaos But Proper": bertekstur batu, akar, dan lumut yang menyatu dengan hutan,
