@@ -16,6 +16,7 @@ import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, rel
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { spawnEnemies, stepEnemies } from './enemies'
+import { makeEcho, stepEcho } from './echo'
 import { drainCues } from './spirits'
 import { ownedShards, stepThrow } from './throw'
 import type { LooseShard } from './throw'
@@ -60,6 +61,7 @@ export class DeliveryScene implements Scene, DeliveryView {
   nearSocket: Socket | null = null
   abilities: AbilityState = makeAbilities(false)
   enemies: Enemy[] = []
+  echo = makeEcho()
   /** Kepingan yang dilempar (F) dan belum dipungut lagi. */
   loose: LooseShard[] = []
   run: RunState
@@ -105,6 +107,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.sockets = findSockets(this.level.map)
     this.abilities = makeAbilities(def.abilities)
     this.enemies = spawnEnemies(this.level.map, def.enemies)
+    this.echo = makeEcho()
     this.loose = []
     // Scar dari level sebelumnya = damage awal relik (bukan terbuang); R mengulang dengan scar yang sama.
     this.relic = { ...makeRelic(), damage: enterLevel(this.run, this.sockets.length, def.enemies) }
@@ -189,6 +192,8 @@ export class DeliveryScene implements Scene, DeliveryView {
     const foe = stepEnemies(this.enemies, this.level.map, b, this.relic, this.abilities.dashT > 0, dt)
     if (foe?.type === 'hit') events.emit('enemy:hit', foe)
     else if (foe) events.emit('enemy:kill', foe)
+    const echo = stepEcho(this.echo, this.levelIndex, this.relic.wasted, this.enemies, this.level.map, b, dt)
+    if (echo) events.emit('enemy:echo', { x: echo.x + echo.w / 2, y: echo.y + echo.h / 2, count: this.echo.spawned })
     const thr = stepThrow(this.loose, this.relic, b, this.facing, input.wasPressed('KeyF'), this.level.map, this.enemies, dt)
     for (const c of drainCues()) events.emit('enemy:cue', c)
     if (thr.thrown) events.emit('shard:throw', thr.thrown)

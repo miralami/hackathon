@@ -121,6 +121,9 @@ scarMax 0: scar baru terasa di level dengan par lebih kecil atau tanpa musuh.
 **L6 Cracked Ascent** (`abilities: true`, tanpa musuh, par 50): banting pertama membuka double jump, satu-satunya jalan
 adalah tebing 5 tile (lompat biasa maks 3), dua segel setinggi langit-langit (double jump/dash tidak melewatinya).
 Level berkemampuan baru: pakai segel setinggi langit-langit atau tebing, jangan jembatan (double jump 10 tile).
+**Echo (`echo.ts`)**: tiap 10 damage terbuang di level itu muncul satu hantu (maks 3), mulai L2 (`enemies.echoFrom`,
+L1 bebas). Memakai musuh `ghost` yang sudah ada (perilaku `spirits.ts`, gambar `spiritArt.ts`), muncul 280 px dari
+kurir dengan jeda 1,2 dtk; dibunuh dash/lemparan dan tidak muncul lagi. Event `enemy:echo`; banner di `abilityHud.ts`.
 **HUD Pivot 2 (`abilityHud.ts`, digambar setelah `drawHud`)**: bagian scar berarsir + "SCAR n" di meter, penanda
 emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya level `abilities: true`), banner
 "... UNLOCKED" 3,5 dtk (`AbilityState.notice`). Layar intro menulis scar bawaan bila ada. `hud.ts` tidak diubah.
