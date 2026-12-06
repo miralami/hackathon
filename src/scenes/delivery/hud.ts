@@ -1,12 +1,13 @@
 import { config } from '../../config'
 import { diamond, frame, goldText, scroll, UI } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
+import { getArtifactState } from './artifact'
 import { resultColor, resultText } from './receiver'
 import type { DeliveryView } from './types'
 
 /**
  * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
- * Kiri atas: meter relik (bagian terbuang beda warna), label state, kepingan + soket.
+ * Kiri atas: meter relik (bagian terbuang beda warna, label state di dalam bar), kepingan + soket.
  * Kanan atas: LEVEL n/N. Gaya panel fantasi (systems/fantasy). Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik
  * (dan "cukup kepingan" saat dekat batu altar). Dekat soket: prompt E.
  */
@@ -17,10 +18,9 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
 
   // Kiri atas: panel relik (meter + state, lalu kepingan/soket).
   const shardRow = v.sockets.length > 0
-  frame(ctx, 14, 12, 352, shardRow ? 104 : 74, 0.88)
-  drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 30, 52)
-  ui.text(ctx, v.artifactState, 352, 33, { size: 13, weight: 'bold', color: stateColor(v.relic.damage), align: 'right' })
-  if (shardRow) drawShards(ctx, v, 30, 96)
+  frame(ctx, 14, 12, 352, shardRow ? 110 : 80, 0.88)
+  drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 30, 50)
+  if (shardRow) drawShards(ctx, v, 30, 102)
 
   // Kanan atas: level.
   frame(ctx, w - 194, 12, 180, 58, 0.88)
@@ -79,8 +79,8 @@ function stateColor(dmg: number): string {
  */
 export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
   const { texts, colors } = config.delivery
-  const w = 260
-  const h = 12
+  const w = 300
+  const h = 18
   ui.text(ctx, `${texts.damage}: ${dmg} / 100`, x, y - 19, { size: 17, weight: 'bold', color: UI.parchment })
   if (wasted > 0) ui.text(ctx, `${texts.wasted} ${wasted}`, x + w, y + h + 13, { size: 11, weight: "bold", color: colors.wasted, align: "right" })
   // Wadah: tinta + bingkai emas tua.
@@ -96,7 +96,9 @@ export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wast
     ctx.fillStyle = stateColor(dmg)
     ctx.fillRect(x, y, pw, h)
     ctx.fillStyle = 'rgba(255,255,255,0.35)'
-    ctx.fillRect(x, y, pw, 3)
+    ctx.fillRect(x, y, pw, 4)
+    ctx.fillStyle = 'rgba(0,0,0,0.25)'
+    ctx.fillRect(x, y + h - 4, pw, 4)
   }
   // Terbuang tumbuh dari kanan (100) ke kiri; bertemu bagian kepingan = pecah.
   const ww = (w * Math.min(wasted, 100 - planned)) / 100
@@ -111,6 +113,8 @@ export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wast
     ctx.fillRect(tx - 1, y - 5, 2, h + 10)
     diamond(ctx, tx, y - 7, 4)
   }
+  // Label keadaan di dalam bar (gaya mockup): PRISTINE / CHIPPED / CRACKED / CRITICAL / SHATTERED.
+  ui.text(ctx, getArtifactState(dmg), x + w / 2, y + h / 2 + 1, { size: 13, weight: 'bold', color: '#fff7e0', align: 'center' })
 }
 
 /** Kepingan di tas (berlian kaca) + soket level (permata kosong/terisi). */

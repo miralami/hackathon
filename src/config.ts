@@ -435,7 +435,7 @@ export const config = {
     /** Halaman The Almanac (menu). icon: gambar kecil di halaman (lihat scenes/almanac.ts). */
     almanac: [
       { title: 'The Relic', icon: 'relic', lines: [
-        'The relic anchors the world. You carry it in your bag.',
+        'The relic anchors the world. You carry it in your hands.',
         "Every seal on the road opens only to the relic's own shards.",
         'To save the relic, you must break it.',
       ] },
