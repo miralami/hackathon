@@ -124,7 +124,9 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   fungsi `art.ts`; PNG `courier_full`, `relic_states`, `relic_crystal`, `level_objects`, `enemies`, `icons`,
   `parallax_far|mid|near` + atlas `art/export/gemini_atlas.json`. Regenerasi: `python art/tools/clean_raw.py`
   (daftar potong `art/raw/cuts.json`, lembar kontak `art/raw/contact.png`). Musuh dan ikon kemampuan Pivot 2
-  sudah diekspor tetapi belum dipasang (cara pakai di komentar `artGemini.ts`).
+  sudah diekspor tetapi belum dipasang (cara pakai di komentar `artGemini.ts`). **Kurir tetap `courier.png`
+  (Piskel, tim)**; frame kembarnya dihidupkan lewat kode di `drawCourierArt` (badan atas naik-turun 1 px saat
+  diam/lari, pose mendarat/menaruh/kena dari `courierPose`). `courier_full.png` Gemini hanya cadangan.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar

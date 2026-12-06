@@ -89,33 +89,41 @@ export function bindGemini(): () => void {
   return () => offs.forEach((off) => off())
 }
 
+/** Status pose dari gerak + event (dipakai kurir Gemini dan kurir Piskel di art.ts). */
+export function courierPose(b: PlatformBody, t: number): { hurt: boolean; place: boolean; land: boolean } {
+  if (anim.pendingPlace) { anim.placeUntil = t + 0.4; anim.pendingPlace = false }
+  if (anim.pendingHurt) { anim.hurtUntil = t + 0.35; anim.pendingHurt = false }
+  if (b.onGround && !anim.wasGround) anim.landUntil = t + 0.12
+  anim.wasGround = b.onGround
+  return { hurt: anim.hurtUntil > t, place: anim.placeUntil > t, land: anim.landUntil > t }
+}
+
 const COURIER = ['idle0', 'idle1', 'idle2', 'idle3', 'run0', 'run1', 'run2', 'run3', 'jump0', 'jump1', 'jump2', 'jump3', 'land', 'place', 'hurt', 'stumble']
 
 /** Kurir courier_full 54x48 (kaki di anchor). Hitbox tidak berubah; pose dari gerak + event. */
 export function gCourier(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, t: number): boolean {
   if (!ok('courier_full')) return false
-  if (anim.pendingPlace) { anim.placeUntil = t + 0.4; anim.pendingPlace = false }
-  if (anim.pendingHurt) { anim.hurtUntil = t + 0.35; anim.pendingHurt = false }
-  if (b.onGround && !anim.wasGround) anim.landUntil = t + 0.1
-  anim.wasGround = b.onGround
+  const pose = courierPose(b, t)
   let i: number
-  if (anim.hurtUntil > t) i = 14
-  else if (anim.placeUntil > t) i = 13
+  if (pose.hurt) i = 14
+  else if (pose.place) i = 13
   else if (!b.onGround) i = b.vy < -260 ? 9 : b.vy < 0 ? 10 : 11
-  else if (anim.landUntil > t) i = 12
+  else if (pose.land) i = 12
   // Siklus lari 3 frame (frame ke-4 baris lari adalah pose berdiri, tidak dipakai).
   else if (Math.abs(b.vx) > 20) i = cycle([4, 5, 6], 0.09, t)
   else i = cycle([0, 1, 2, 3], 0.22, t)
   return gSprite(g, 'courier_full', 'c_' + COURIER[i], b.x + b.w / 2, b.y + b.h, facing < 0)
 }
 
-/** Kristal relik saja (tanpa cawan) di punggung: pristine 0-1 berkilau, chipped 2, cracked 3, critical 4. */
-export function gRelic(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
+/**
+ * Kristal relik saja (tanpa cawan) dengan pusat di (x, y) dari relicHold (art.ts: dipegang di dada,
+ * terangkat ke atas kepala saat melompat). pristine 0-1 berkilau, chipped 2, cracked 3, critical 4.
+ */
+export function gRelic(g: CanvasRenderingContext2D, x: number, y: number, dmg: number, t: number): boolean {
   if (!ok('relic_crystal')) return false
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : (t % 1.4 < 0.15 ? 1 : 0)
-  const bob = R(Math.sin(t * 4) * 0.6)
-  return gSprite(g, 'relic_crystal', 'crystal' + i, b.x + b.w / 2 - facing * 13, b.y + 8 + bob)
+  return gSprite(g, 'relic_crystal', 'crystal' + i, x, y + 10)
 }
 
 /** Relik utuh dengan cawan (layar judul, almanac, layar gagal). frame 0-5; -1 = pristine berkilau. */

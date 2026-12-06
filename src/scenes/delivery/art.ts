@@ -6,7 +6,7 @@ import { isSolid, tileAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
-import { bindGemini, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
+import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
@@ -214,16 +214,43 @@ export function drawDecorArt(g: CanvasRenderingContext2D, map: TileMap, avoid: R
   }
 }
 
-// ---- kurir (16x16 digambar 2x, menghadap kanan; idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11,
-//      mendarat 12 dan kena 13-14 tersedia tapi belum dipakai) ----
+// ---- kurir Piskel (tim, 16x16 digambar 2x, menghadap kanan) ----
+// Frame unik di sheet: idle 0 (0-1 kembar), lari 2 & 3 (2-7 berselang), lompat 8, jatuh 10, mendarat 12,
+// kena 13. Karena banyak frame kembar, gerak ditambah lewat kode tanpa mengubah gambar: badan atas
+// (baris 0-10) turun 1 art px bergantian saat diam dan lari, kaki (baris 11-15) tetap di tanah.
+const COURIER_SPLIT = 11
+
+function courierFrame(g: CanvasRenderingContext2D, i: number, x: number, y: number, flip: boolean, bob: number): void {
+  const S = 2
+  g.imageSmoothingEnabled = false
+  g.save()
+  if (flip) {
+    g.translate(Math.round(x) + 16 * S, 0)
+    g.scale(-1, 1)
+    x = 0
+  } else x = Math.round(x)
+  y = Math.round(y)
+  // kaki dulu, lalu badan atas (bila turun 1 px, menutup baris teratas kaki: tidak ada celah)
+  g.drawImage(IMG.courier, i * 16, COURIER_SPLIT, 16, 16 - COURIER_SPLIT, x, y + COURIER_SPLIT * S, 16 * S, (16 - COURIER_SPLIT) * S)
+  g.drawImage(IMG.courier, i * 16, 0, 16, COURIER_SPLIT, x, y + bob * S, 16 * S, COURIER_SPLIT * S)
+  g.restore()
+}
+
 export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, t: number): boolean {
-  if (gCourier(g, b, facing, t)) return true
-  if (!ready(IMG.courier)) return false
-  let i: number
-  if (!b.onGround) i = b.vy < 0 ? pick([8, 9], [0.1, 0.1], t) : pick([10, 11], [0.12, 0.12], t)
-  else if (Math.abs(b.vx) > 20) i = pick([2, 3, 4, 5, 6, 7], [0.08, 0.08, 0.08, 0.08, 0.08, 0.08], t)
-  else i = pick([0, 1], [0.5, 0.5], t)
-  frame(g, IMG.courier, i, 16, 16, b.x + b.w / 2 - 16, b.y + b.h - 32, facing < 0, 2)
+  if (!ready(IMG.courier)) return gCourier(g, b, facing, t)
+  const pose = courierPose(b, t)
+  let i = 0
+  let bob = 0
+  if (pose.hurt) i = 13
+  else if (pose.place || (b.onGround && pose.land)) i = 12
+  else if (!b.onGround) i = b.vy < 0 ? 8 : 10
+  else if (Math.abs(b.vx) > 20) {
+    // 4 fase dari 2 gambar: kontak (atas), turun (bawah) - langkah berganti tiap 0,09 dtk
+    const ph = Math.floor(t / 0.09) % 4
+    i = ph < 2 ? 2 : 3
+    bob = ph % 2
+  } else bob = Math.floor(t / 0.45) % 2 // napas pelan
+  courierFrame(g, i, b.x + b.w / 2 - 16, b.y + b.h - 32, facing < 0, bob)
   return true
 }
 
@@ -253,11 +280,11 @@ export function relicHold(b: PlatformBody, facing: number, t: number): { x: numb
 
 // ---- relik dipegang kurir (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
-  if (gRelic(g, b, facing, dmg, t)) return true
+  const p = relicHold(b, facing, t)
+  if (gRelic(g, p.x, p.y, dmg, t)) return true
   if (!ready(IMG.relic)) return false
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
-  const p = relicHold(b, facing, t)
   frame(g, IMG.relic, i, 24, 24, p.x - 12, p.y - 12)
   return true
 }

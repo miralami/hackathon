@@ -56,7 +56,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 - **Keluaran (semua aset AI):** `courier_full.png`, `relic_states.png`, `relic_crystal.png`,
   `level_objects.png`, `enemies.png`, `icons.png`, `parallax_far/mid/near.png`, atlas
   `gemini_atlas.json`. Dipasang lewat `src/scenes/delivery/artGemini.ts`.
-- **Dipakai di game:** kurir (semua animasi), kristal relik di punggung, relik bercawan (judul,
+- **Dipakai di game:** kristal relik (dipegang/di atas kepala), relik bercawan (judul,
   almanac, layar gagal), batu altar `=`, lumut `~`, kristal merah `^`, jembatan `%` (terbuka + hantu),
   segel `|` (prasasti rune / pintu terbelah), lumut gantung, latar parallax, ikon kepingan dan nyawa
   relik di HUD, ikon almanac. Musuh dan ikon kemampuan Pivot 2 baru diekspor, belum dipasang.
@@ -71,7 +71,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | Soket ancient idol, `relic.png`/`relic_big.png`/`altar.png` (cadangan) | Paket online: JedimeisterX |
 | Semua file Gemini di atas | **AI (Gemini)** |
 | `forest_sheet.png` (UI, portal altar, dekor jamur/tiang rune/akar/dolmen) | **Skrip berbantuan AI (Claude)** |
-| `courier.png` (cadangan kurir) | Tim |
+| `courier.png` (kurir yang dipakai; `courier_full.png` Gemini hanya cadangan) | Tim (Piskel) |
 
 ## Teks kredit untuk halaman itch.io / layar game
 
