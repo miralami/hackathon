@@ -16,6 +16,7 @@ import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, rel
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { spawnEnemies, stepEnemies } from './enemies'
+import { drainCues } from './spirits'
 import { ownedShards, stepThrow } from './throw'
 import type { LooseShard } from './throw'
 import type { Enemy } from './enemies'
@@ -187,6 +188,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     const foe = stepEnemies(this.enemies, this.level.map, b, this.relic, this.abilities.dashT > 0, dt)
     if (foe?.type === 'hit') events.emit('enemy:hit', foe)
     else if (foe) events.emit('enemy:kill', foe)
+    for (const c of drainCues()) events.emit('enemy:cue', c)
     const thr = stepThrow(this.loose, this.relic, b, this.facing, input.wasPressed('KeyF'), this.level.map, this.enemies, dt)
     if (thr.thrown) events.emit('shard:throw', thr.thrown)
     for (const e of thr.kills) events.emit('enemy:kill', { kind: e.kind, x: e.x + e.w / 2, y: e.y + e.h / 2 })

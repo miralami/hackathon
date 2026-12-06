@@ -13,6 +13,19 @@ import type { Enemy, EnemyEvent } from './enemies'
  * cincin merah + garis bidik `charge` -> laser `fire` dtk lurus sampai tile padat pertama. Hanya laser yang
  * melukai. Mata ke-n mulai terlambat n x `stagger` dtk supaya tidak menembak bersamaan. Keduanya rubuh oleh lemparan.
  */
+export type SpiritCue = 'charge' | 'fire' | 'dash'
+
+/** Aba-aba serangan frame ini; index.ts mengosongkannya lewat drainCues() dan memancarkan 'enemy:cue'. */
+const cues: Array<{ kind: string; cue: SpiritCue; x: number; y: number }> = []
+
+export function drainCues(): Array<{ kind: string; cue: SpiritCue; x: number; y: number }> {
+  return cues.splice(0, cues.length)
+}
+
+function cue(e: Enemy, c: SpiritCue): void {
+  cues.push({ kind: e.kind, cue: c, x: e.x + e.w / 2, y: e.y + e.h / 2 })
+}
+
 export function spawnSpirits(map: TileMap): Enemy[] {
   const E = config.delivery.enemies
   const s = map.size
@@ -44,12 +57,16 @@ function stepGhost(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashin
       e.y += (dy / d) * G.speed * dt
       e.dir = Math.sign(dx) || e.dir
     }
-    if (d < G.sight && e.cool === 0) setMode(e, 'windup')
+    if (d < G.sight && e.cool === 0) {
+      setMode(e, 'windup')
+      cue(e, 'charge')
+    }
   } else if (e.mode === 'windup' && e.t >= G.charge) {
     e.vx = (dx / d) * G.dash
     e.vy = (dy / d) * G.dash
     e.dir = Math.sign(dx) || e.dir
     setMode(e, 'thrust')
+    cue(e, 'dash')
   } else if (e.mode === 'thrust') {
     e.x += e.vx * dt
     e.y += e.vy * dt
@@ -72,8 +89,13 @@ function stepGhost(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashin
 
 function stepEye(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dt: number): EnemyEvent | null {
   const Y = config.delivery.enemies.eye
-  if (e.mode === 'walk' && e.t >= Y.idle) setMode(e, 'windup')
-  else if (e.mode === 'windup' && e.t >= Y.charge) setMode(e, 'thrust')
+  if (e.mode === 'walk' && e.t >= Y.idle) {
+    setMode(e, 'windup')
+    cue(e, 'charge')
+  } else if (e.mode === 'windup' && e.t >= Y.charge) {
+    setMode(e, 'thrust')
+    cue(e, 'fire')
+  }
   else if (e.mode === 'thrust' && e.t >= Y.fire) setMode(e, 'walk')
   if (e.mode !== 'windup' && e.mode !== 'thrust') return null
   e.beamX = beamEnd(e, map)

@@ -36,6 +36,8 @@ export interface GameEvents {
   /** Musuh (enemies.ts). add = damage terbuang dari sentuhan (0 saat kurir masih kebal). */
   'enemy:hit': { kind: string; add: number; x: number; y: number }
   'enemy:kill': { kind: string; x: number; y: number }
+  /** Aba-aba serangan (spirits.ts) untuk suara: mata charge/fire, hantu charge/dash. */
+  'enemy:cue': { kind: string; cue: 'charge' | 'fire' | 'dash'; x: number; y: number }
   /** Level selesai dalam run (run.ts). scar = dibawa ke level berikutnya, waste = total run sejauh ini. */
   'run:scar': { scar: number; waste: number }
   /** Gerak kurir (hanya untuk suara/efek). */

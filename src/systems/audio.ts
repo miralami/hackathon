@@ -27,6 +27,10 @@ export type SfxName =
   | 'clear'
   | 'land'
   | 'step'
+  | 'laserCharge'
+  | 'laserFire'
+  | 'ghostCharge'
+  | 'ghostDash'
 
 const MUTE_KEY = 'muted'
 const BASE = import.meta.env.BASE_URL
@@ -387,6 +391,26 @@ export class AudioSystem {
         this.partials(293 * k, 2, 0.09, 0.1)
         this.partials(587 * k, 1.7, 0.08, 0.3)
         this.choir(k)
+        break
+      // Musuh L5 (hanya sintesis, D minor, sine/triangle): mata mengisi lalu menembak laser; hantu merintih lalu menerjang.
+      case 'laserCharge':
+        this.tone('sine', 293.7 * k, 880 * k, 0.75, 0.045)
+        this.tone('triangle', 146.8 * k, 440 * k, 0.75, 0.03)
+        break
+      case 'laserFire':
+        this.tone('sine', 880 * k, 874 * k, 0.5, 0.06)
+        this.tone('triangle', 440 * k, 446 * k, 0.5, 0.05)
+        this.air(0.45, 0.06, 5200)
+        this.thump(146.8 * k, 0.12, 0.08)
+        break
+      case 'ghostCharge':
+        this.tone('sine', 349.2 * k, 220 * k, 0.55, 0.05)
+        this.tone('sine', 352 * k, 222 * k, 0.55, 0.04)
+        this.air(0.5, 0.035, 1600)
+        break
+      case 'ghostDash':
+        this.air(0.3, 0.1, 2400)
+        this.tone('sine', 587.3 * k, 174.6 * k, 0.3, 0.05)
         break
       // Sisa demo arena: dibiarkan apa adanya.
       case 'shoot':

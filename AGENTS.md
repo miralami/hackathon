@@ -153,6 +153,8 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   menerjang. Mata `i` menempel diam menghadap sisi terbuka; siklus diam -> cincin merah + garis bidik -> laser lurus
   sampai tile padat pertama (seluruh aula; segel tertutup menahannya). Hanya laser yang melukai; mata bergantian
   (`stagger`). Keduanya rubuh oleh lemparan. Mata atas menghukum lompat tinggi, mata bawah dilompati pendek.
+  Suara: `spirits.ts` mengantrekan aba-aba (`drainCues`), `index.ts` memancarkan `enemy:cue {kind, cue}` dan
+  `sounds.ts` memutar sintesis `laserCharge|laserFire|ghostCharge|ghostDash` (D minor, sine/triangle, tanpa sampel).
 - **Lempar kepingan (F, `throw.ts`, gambar `shardArt.ts`, angka `config.delivery.throw`)**: kepingan dari tas terbang
   ke arah hadap dengan gravitasi dan merubuhkan musuh yang dikenainya (`killEnemy`). Kepingan tidak hilang: ia
   jatuh/tergeletak dan dipungut lagi dengan menyentuhnya (setelah 0,35 dtk), jadi tidak pernah memaksa banting ke-4.
