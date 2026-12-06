@@ -92,7 +92,7 @@ src/
 - **Global update**: `particles`, `tweens`, `juice`, `warpGrid`, `postfx` di-update `main.ts`.
   Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
 - **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
-- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery), E (twist), M (mute), 1..5 (demo
+- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery di tanah, dash Pivot 2 di udara), E (twist), M (mute), 1..5 (demo
   modifier), G/Esc (platformer), Esc/P (pause delivery), H (dev: hitbox).
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
@@ -103,11 +103,14 @@ apa pun yang belum hancur** (aturan 50-79 dihapus, 6 Des). Shift = sprint di tan
 (`sprint.ts`). (lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
 `PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
 
-**Pivot 2 (rencana, belum dikerjakan; lihat `RENCANA.md` bagian PIVOT 2):** retak memberi kemampuan
-(damage 20 double jump, 40 dash, 60 wall cling), damage sia-sia menagih lewat Drifter (Echo), scar yang
-dibawa ke level berikutnya, dan tiga ending dari total waste. Musuh (Patroller, Drifter, Sentinel) dan tile
-baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abilities.ts`, `run.ts`,
-`enemies.ts`, `movers.ts`, bukan `index.ts` (sudah melewati batas 200 baris).
+**Pivot 2 (Kontrak 3 sudah masuk, gameplay belum; desain `RENCANA.md` bagian PIVOT 2, angka `USULAN_PIVOT2.md`,
+tugas prompt 12-17 di `PROMPT_TEAM.md`):** retak memberi kemampuan (damage 25 double jump, 50 dash, 75 wall cling;
+hanya di level `abilities: true`, wajib mati di L1-L3), damage sia-sia menagih lewat Drifter (Echo), scar yang
+dibawa ke level berikutnya, dan tiga ending dari total waste (mended/scarred/dust). Musuh (Patroller, Drifter,
+Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kontrak 3: event `ability:*`,
+`enemy:*`, `run:scar`; `config.delivery.abilities|run|enemies`; `DeliveryView.abilities|enemies|run`; kerangka
+`abilities.ts`, `run.ts`, `enemies.ts` sudah disambung ke `index.ts`. Logika baru masuk file itu (dan
+`movers.ts`), bukan `index.ts` (sudah ~250 baris, hanya sambungan).
 
 - `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan
   event. Scene-nya sendiri adalah `DeliveryView` (lihat `types.ts`) yang dibaca, tidak ditulis, oleh

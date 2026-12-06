@@ -11,9 +11,11 @@ export interface MoveInput {
   jumpPressed: boolean
   jumpHeld: boolean
   sprint: boolean
+  /** SHIFT baru ditekan (Pivot 2: dash di udara, abilities.ts). */
+  dashPressed: boolean
 }
 
-const NEUTRAL: MoveInput = { x: 0, jumpPressed: false, jumpHeld: false, sprint: false }
+const NEUTRAL: MoveInput = { x: 0, jumpPressed: false, jumpHeld: false, sprint: false, dashPressed: false }
 
 export class InputLag {
   private queue: MoveInput[] = []
@@ -39,5 +41,6 @@ export function readMoveInput(lag: InputLag, damage: number, dt: number): MoveIn
     jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
     jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp'),
     sprint: input.isDown('ShiftLeft', 'ShiftRight'),
+    dashPressed: input.wasPressed('ShiftLeft', 'ShiftRight'),
   }, frames)
 }

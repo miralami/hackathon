@@ -9,16 +9,22 @@ import { centerOf, makePlatformBody, stepPlatformer } from '../../systems/platfo
 import type { PlatformBody } from '../../systems/platformer'
 import { MenuScene } from '../menu'
 import { PauseScene } from '../pause'
+import { abilityTuning, makeAbilities, stepAbilities, unlockAbilities } from './abilities'
+import type { AbilityState } from './abilities'
 import { bindArt } from './art'
 import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, relicShort, restingSpawn, slamShatters, stepRelic } from './artifact'
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
+import { spawnEnemies, stepEnemies } from './enemies'
+import type { Enemy } from './enemies'
 import { drawHud } from './hud'
 import { levelCount, loadLevel } from './level'
 import type { DeliveryLevel } from './level'
 import { makeReceiver, resultText, showResult, stepReceiver } from './receiver'
 import type { ReceiverResult, ReceiverState } from './receiver'
 import { WorldRenderer } from './render'
+import { clearLevel, endingOf, enterLevel, makeRun } from './run'
+import type { RunState } from './run'
 import { drawScreen } from './screens'
 import { findSockets, openSocket, socketNear } from './seals'
 import type { Socket } from './seals'
@@ -48,6 +54,9 @@ export class DeliveryScene implements Scene, DeliveryView {
   warning = false
   enough = false
   nearSocket: Socket | null = null
+  abilities: AbilityState = makeAbilities(false)
+  enemies: Enemy[] = []
+  run: RunState
   private world = new WorldRenderer()
   private unbind: Array<() => void> = []
   /** Jarak tempuh di tanah sejak langkah terakhir (px), untuk suara langkah. */
@@ -55,7 +64,9 @@ export class DeliveryScene implements Scene, DeliveryView {
   /** CRITICAL = input gerak tertunda (retak mengubah aturan, lag.ts). */
   private lag = new InputLag()
 
-  constructor(levelIndex = 0) {
+  /** counted: run dihitung untuk scar/ending bila dimulai dari L1 (PLAY, atau L1 di Level Select). */
+  constructor(levelIndex = 0, counted = levelIndex === 0) {
+    this.run = makeRun(counted)
     this.load(levelIndex)
   }
 
@@ -88,6 +99,9 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.artifactState = 'PRISTINE'
     this.receiver = makeReceiver(this.level.receiver)
     this.sockets = findSockets(this.level.map)
+    this.abilities = makeAbilities(def.abilities)
+    this.enemies = spawnEnemies(this.level.map, def.enemies)
+    enterLevel(this.run, this.sockets.length, def.enemies)
     this.warning = false
     this.nearSocket = null
     this.lag = new InputLag()
@@ -126,9 +140,13 @@ export class DeliveryScene implements Scene, DeliveryView {
     else if (p === 'ending' && input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
   }
 
+  /** Lanjut dari layar clear: waste level ini masuk run (sekali, walau sempat ulang dengan R), lalu level/ending. */
   private next(): void {
-    if (this.levelIndex + 1 < this.levelCount) this.start(this.levelIndex + 1, true)
-    else this.setPhase('ending')
+    const slams = this.relic.shards + this.sockets.filter((s) => s.filled).length
+    events.emit('run:scar', { scar: clearLevel(this.run, this.relic.damage, slams), waste: this.run.waste })
+    if (this.levelIndex + 1 < this.levelCount) return this.start(this.levelIndex + 1, true)
+    this.run.ending = this.run.counted ? endingOf(this.run.waste) : null
+    this.setPhase('ending')
   }
 
   private updatePlay(dt: number): void {
@@ -138,7 +156,8 @@ export class DeliveryScene implements Scene, DeliveryView {
       return
     }
     const b = this.courier
-    const inp = readMoveInput(this.lag, this.relic.damage, dt)
+    const act = stepAbilities(this.abilities, b, readMoveInput(this.lag, this.relic.damage, dt), this.facing, dt)
+    const inp = act.input
     const dir = inp.x
     if (dir) this.facing = Math.sign(dir)
     const prev = before(b)
@@ -147,9 +166,10 @@ export class DeliveryScene implements Scene, DeliveryView {
       x: dir,
       jumpPressed: inp.jumpPressed,
       jumpHeld: inp.jumpHeld || launching(this.relic, b),
-    }, sprintTuning(sprinting && b.onGround), dt)
+    }, abilityTuning(this.abilities, sprintTuning(sprinting && b.onGround)), dt)
     const feet = { x: b.x + b.w / 2, y: b.y + b.h }
     if (jumped) events.emit('courier:jump', feet)
+    if (act.used) events.emit('ability:use', { id: act.used, ...feet })
     this.stepDist = b.onGround ? this.stepDist + Math.abs(b.vx) * dt : 0
     if (this.stepDist >= 34) { this.stepDist = 0; events.emit('courier:step', feet) }
 
@@ -159,6 +179,10 @@ export class DeliveryScene implements Scene, DeliveryView {
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
     else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, kind: hit.kind, wasted: counts })
+    const foe = stepEnemies(this.enemies, b, this.relic, this.abilities.dashT > 0, dt)
+    if (foe?.type === 'hit') events.emit('enemy:hit', foe)
+    else if (foe) events.emit('enemy:kill', foe)
+    for (const id of unlockAbilities(this.abilities, this.relic.damage)) events.emit('ability:unlock', { id })
 
     const c = centerOf(b)
     this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)

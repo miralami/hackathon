@@ -219,3 +219,118 @@ Kerjakan sisa prompt 5 lama (SFX crack/accept/reject/shatter/glitch, iframe itch
   keadaan retak, dunia tetap sedikit low-spec.
 Teks hint kontrol diganti: "A/D move · SPACE jump · E place shard · R restart · ESC menu".
 ```
+
+---
+
+# Fase 3: PIVOT 2, retak = kemampuan (mulai Minggu malam)
+
+Desain: `RENCANA.md` bagian PIVOT 2. **Angka yang berlaku ada di `USULAN_PIVOT2.md`** (dipakai Kontrak 3).
+Angka lama di RENCANA (`shardCost` 20, altar 50-79, `par` 60, celah 2,6 tile, dash di SHIFT) tidak berlaku lagi.
+
+**Urutan:** prompt 11 (Kontrak 3) sudah masuk. Prompt 12-17 paralel, masing-masing di branch sendiri.
+Prompt 14 (L4) butuh double jump dari prompt 12 untuk uji akhir; desain dan uji layout boleh mulai dulu
+dengan angka jangkauan terukur di USULAN.
+
+Awali prompt 12-17 dengan kalimat pembuka di atas, ditambah: "Baca bagian PIVOT 2 di RENCANA.md dan
+USULAN_PIVOT2.md dulu. Kontrak 3 sudah ada: abilities.ts, run.ts, enemies.ts, DeliveryView.abilities|enemies|run."
+
+## 11. Lead: Kontrak 3 (SUDAH DIKERJAKAN, branch `lead/contract-3`)
+
+- Event baru:
+  - `ability:unlock {id}`, `ability:use {id, x, y}`;
+  - `enemy:hit {kind, add, x, y}`, `enemy:kill {kind, x, y}`;
+  - `run:scar {scar, waste}`.
+- `config.delivery` baru:
+  - `abilities`: ambang 25/50/75 + tuning double jump dan dash;
+  - `run`: `scarRate`, `minMargin`, `enemyMinMargin`, `endings`;
+  - `enemies`: `touchAdd`, `invuln`, `echoEvery`, `echoMax`, `chars` e/f/s;
+  - `tiles.oneWay|fragile|spring|mover` (`-` `c` `u` `m`);
+  - per level `abilities` / `enemies` (false di L1-L3).
+- Tipe dan input:
+  - `DeliveryView.abilities|enemies|run`;
+  - `MoveInput.dashPressed` (SHIFT ditekan; ikut tertunda saat CRITICAL).
+- Sambungan di `index.ts`:
+  - `stepAbilities` + `abilityTuning` sebelum fisika;
+  - `unlockAbilities` dan `stepEnemies` setelah damage;
+  - `enterLevel` saat level dimuat;
+  - `clearLevel` + `run:scar` saat lanjut dari layar clear (R di layar clear tidak menghitung dua kali);
+  - `run.ending` saat ending.
+- Run dihitung untuk scar/ending bila dimulai dari L1 (PLAY, atau L1 di Level Select).
+- Gameplay belum berubah: ketiga level clear di 75 seperti sebelumnya.
+
+## 12. Lead: kemampuan + scar (P0)
+File: `abilities.ts`, `run.ts`, `index.ts`
+```
+Isi abilities.ts sesuai komentar di file (angka di config.delivery.abilities):
+- Double jump (damage >= 25): SPACE saat di udara dan coyote habis -> vy = -jumpSpeed x speedMul, sekali per
+  lompatan; kembalikan jumpPressed false supaya tidak jadi jump buffer saat mendarat.
+- Dash (damage >= 50): SHIFT ditekan saat di udara (dashPressed) -> dash.speed ke arah input/facing selama
+  dash.time, gravitasi 0 lewat abilityTuning, sekali per lompatan. Di tanah SHIFT tetap sprint.
+- Reset airJumps/dashUsed saat mendarat. Wall cling (75) = P2, biarkan.
+Scar: simpan hasil clearLevel di next() dan kirim sebagai `carried` ke enterLevel level berikutnya. Damage awal
+relik = run.scarStart, bukan terbuang. R mengulang level dengan scarStart yang sama.
+Uji di level percobaan abilities: true: jangkauan harus cocok dengan USULAN (double jump 10 tile, tebing 5 tile;
+lompat + dash 8 tile). Tambahan di index.ts hanya sambungan; logika di abilities.ts/run.ts (< ~200 baris).
+```
+
+## 13. Lead: musuh (P1)
+File: `enemies.ts`
+```
+Isi enemies.ts sesuai komentar di file:
+- Spawn dari map.spawns (karakter config.delivery.enemies.chars).
+- Patroller bolak-balik dan berbalik di tepi; Drifter melayang bergelombang, mengejar pelan; Sentinel (opsional)
+  menembak pulse lambat tiap 2 dtk.
+- Sentuhan: hurt() +touchAdd terbuang, kurir terlempar, kebal invuln dtk. Musuh tidak bisa diinjak.
+- Dash membunuh Patroller/Drifter (Sentinel tidak).
+- Echo: satu Drifter dari tepi layar tiap relic.wasted melewati kelipatan echoEvery (maks echoMax).
+Kembalikan EnemyEvent; index.ts sudah memancarkan 'enemy:hit' / 'enemy:kill'.
+Level bermusuh: enemies: true dan maksimal 2 soket (margin >= 25, lihat USULAN bagian 3).
+```
+
+## 14. Level: tile baru + L4 (P0) dan L5 (P1)
+File: `level.ts`, `surfaces.ts`, `movers.ts` (baru), `spacing.ts`, `seals.ts`, `config.delivery.levels`
+```
+Tile baru (karakter di config.delivery.tiles), logika di movers.ts:
+- '-' satu arah (padat hanya dari atas), 'c' rapuh (runtuh 0,5 dtk setelah diinjak, kembali 3 dtk),
+  'u' pegas, 'm' bergerak.
+- Satu arah butuh kait di systems/platformer.ts (milik Lead): minta lewat Lead, jangan ubah sendiri.
+- spacing.ts mengenali tile baru.
+L4 (P0): abilities: true, 2 soket (par 50).
+- Banting pertama membuka double jump. Gerbang double jump sesudahnya: celah 8-10 tile atau tebing 4-5 tile
+  (terukur: lompat biasa 6 tile ke samping, 3 tile ke atas).
+- Setelah kemampuan terbuka, jangan pakai jembatan kecuali lebar >= 11 tile; pakai segel '|' setinggi
+  langit-langit atau trapdoor.
+- Uji tiga jalur: hemat, normal, rakus (banting ekstra). Jalur rakus harus memberi sesuatu, misalnya jalan
+  pintas opsional yang butuh kemampuan berikutnya.
+L5 (P1): + dash (celah 11-13 tile atau koridor rendah), satu arah + pegas.
+Aturan tetap: maksimal tiga mekanik per level, jembatan minimal 8 tile, uji lompatan pintas seperti PR #27.
+```
+
+## 15. Low-spec + HUD
+File: `hud.ts`, `render.ts`, file HUD baru (mis. `hudAbilities.ts`; `hud.ts` sudah 221 baris)
+```
+- Meter damage: tanda di 25/50/75 dengan ikon kemampuan (gIcon dari artGemini: double_jump, dash, wall_cling).
+  Ikon menyala bila v.abilities.active berisi id-nya; tampil hanya bila v.abilities.enabled.
+- Tampilkan par (v.run.par) dan scar awal (v.run.scarStart) di meter, warnanya beda dari wasted.
+- Pesan singkat saat 'ability:unlock' ("DOUBLE JUMP" / "DASH"), teks Inggris di config.delivery.texts.
+- Gambar musuh dari v.enemies (prosedural dulu; sprite lewat prompt 17).
+- Retakan relik lebih parah bila scar awal tinggi.
+```
+
+## 16. Audio + layar
+File: `screens.ts`, `sounds.ts`, `config.delivery.texts`
+```
+- Tiga ending dari v.run.ending: 'mended' | 'scarred' | 'dust'. null = run tidak dihitung (mulai dari L2/L3),
+  pakai ending lama. Teks Inggris di config.delivery.texts.
+- Layar ending menampilkan total banting (v.run.slams), total waste (v.run.waste), dan total scar (v.run.scars).
+- Suara untuk 'ability:unlock', 'ability:use' (double jump, dash), 'enemy:hit', 'enemy:kill', 'run:scar'.
+- Ikuti aturan audio di AGENTS (D minor, tanpa square/sawtooth untuk delivery).
+```
+
+## 17. Art
+File: `art.ts`, `artGemini.ts`
+```
+- Pasang sprite musuh (gSprite 'enemies': e_patroller, e_drifter, e_sentinel) untuk v.enemies, dan ikon
+  kemampuan untuk HUD.
+- Tile baru '-', 'c', 'u', 'm' setelah prompt 14 menambahkannya.
+```

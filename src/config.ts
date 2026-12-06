@@ -346,10 +346,14 @@ export const config = {
      * Level 32x18. '#' padat, P kurir, R zona altar, '=' batu altar (kepingan), '~' foam, '^' hazard,
      * 'o' soket, '%' jembatan glitch, '|' segel. Desain dan hitungan anggaran di atas `config`.
      */
+    /**
+     * Pivot 2: abilities = kemampuan dari retak aktif di level ini (wajib false di L1-L3: double jump/dash
+     * melompati jembatan 8 tile); enemies = level bermusuh (minimal margin 25, jadi maksimal 2 soket).
+     */
     levels: [
-      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, rows: ALTAR_STONE },
-      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, rows: THIN_MARGIN },
-      { name: 'The Way Down', hint: 'The last seal is in the floor. Step into the drop gently: jumping down cracks the relic.', goal: '', slamHint: false, rows: THE_WAY_DOWN },
+      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
+      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, abilities: false, enemies: false, rows: THIN_MARGIN },
+      { name: 'The Way Down', hint: 'The last seal is in the floor. Step into the drop gently: jumping down cracks the relic.', goal: '', slamHint: false, abilities: false, enemies: false, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -388,8 +392,14 @@ export const config = {
      */
     shardCost: 25,
     slamSpeed: 700,
-    /** Tile pivot. Kunci = tile tertutup, *Open = setelah soket terisi. */
-    tiles: { socket: 'o', socketFilled: 'O', bridge: '%', bridgeOpen: '&', seal: '|', sealOpen: ':' },
+    /**
+     * Tile pivot. Kunci = tile tertutup, *Open = setelah soket terisi. Pivot 2 (dipesan Kontrak 3, diisi movers.ts):
+     * oneWay '-' padat hanya dari atas, fragile 'c' runtuh lalu kembali, spring 'u' pegas, mover 'm' bergerak.
+     */
+    tiles: {
+      socket: 'o', socketFilled: 'O', bridge: '%', bridgeOpen: '&', seal: '|', sealOpen: ':',
+      oneWay: '-', fragile: 'c', spring: 'u', mover: 'm',
+    },
     /** Radius (tile) soket membuka jembatan/segel terdekat miliknya. */
     socketRadius: 4,
     /** Jarak (px) kurir ke soket untuk menekan E. */
@@ -407,12 +417,46 @@ export const config = {
     hintTime: 6,
     /** Freeze sesaat saat artefak pecah sebelum layar gagal (detik). */
     shatterFreeze: 0.6,
-    /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     /**
      * Retak mengubah dunia (brief): CRACKED (50+) warna bergeser + glitch sesekali; CRITICAL (80+) lebih kuat,
      * layar bergetar, dan input gerak tertunda criticalLag detik (aturan, bukan hanya tampilan).
      */
     crackFx: { tintColor: '#b48cf0', crackedTint: 0.3, criticalTint: 0.4, crackedEvery: 4, criticalEvery: 1.8, glitchDur: 0.16, criticalLag: 0.12 },
+    /**
+     * PIVOT 2 (Kontrak 3; angka dan pengukuran di USULAN_PIVOT2.md). Kemampuan terbuka saat damage >= at,
+     * hanya di level abilities: true. Jangkauan terukur: double jump 10 tile / tebing 5 tile;
+     * lompat + dash 8 tile; double jump + dash 13 tile.
+     */
+    abilities: {
+      doubleJump: { at: 25, speedMul: 0.85 },
+      /** SHIFT ditekan saat di udara (di tanah SHIFT tetap sprint). Gravitasi mati selama `time` detik. */
+      dash: { at: 50, speed: 420, time: 0.15 },
+      wallCling: { at: 75 },
+    },
+    /**
+     * Scar antar level (run.ts). par = soket x shardCost. Scar keluar = floor(scarRate x (damage akhir - par)),
+     * dibatasi 99 - par - minMargin di level berikutnya (enemyMinMargin bila bermusuh). Run dihitung untuk
+     * ending hanya bila dimulai dari L1. Ending dari total waste run (damage baru di atas par tiap level).
+     */
+    run: {
+      scarRate: 0.5,
+      minMargin: 10,
+      enemyMinMargin: 25,
+      endings: [
+        { id: 'mended', maxWaste: 15 },
+        { id: 'scarred', maxWaste: 60 },
+        { id: 'dust', maxWaste: 999 },
+      ],
+    },
+    /**
+     * Musuh (enemies.ts): sentuhan = +touchAdd terbuang lalu kebal `invuln` detik; Echo = satu Drifter tiap
+     * echoEvery damage terbuang (maks echoMax). chars = karakter spawn di level.
+     */
+    enemies: {
+      touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3,
+      chars: { patroller: 'e', drifter: 'f', sentinel: 's' },
+    },
+    /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     lowSpec: [
       { min: 80, w: 320, h: 180 },
       { min: 50, w: 480, h: 270 },
