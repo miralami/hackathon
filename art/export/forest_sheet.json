@@ -1,0 +1,39 @@
+{
+  "image": "forest_sheet.png",
+  "size": [480, 270],
+  "note": "Rect [x, y, w, h] dalam piksel sheet 1:1. Gambar di game dengan skala 2 dan imageSmoothingEnabled = false. slice = inset [kiri, atas, kanan, bawah] untuk 9-slice; slice3 = inset [kiri, kanan] untuk regang horizontal saja (tinggi tetap).",
+  "courier": {
+    "frameSize": [40, 48],
+    "feet": [20, 46],
+    "frames": {
+      "idle":   [20, 20, 40, 48],
+      "run1":   [100, 20, 40, 48],
+      "run2":   [180, 20, 40, 48],
+      "jump":   [260, 20, 40, 48],
+      "hold":   [340, 20, 40, 48],
+      "crouch": [420, 20, 40, 48]
+    }
+  },
+  "world": {
+    "groundBlock": [0, 73, 83, 73],
+    "roots":       [83, 73, 74, 66],
+    "bridge":      [159, 102, 82, 43],
+    "runePillar":  [257, 75, 45, 66],
+    "mushrooms":   [329, 92, 72, 50],
+    "hangingMoss": [402, 77, 78, 68]
+  },
+  "relic": {
+    "runeTablet":     [11, 149, 61, 66],
+    "dolmen":         [84, 155, 71, 60],
+    "pedestalEmpty":  [175, 172, 50, 43],
+    "pedestalCrystal":[255, 144, 50, 71],
+    "redCrystals":    [327, 164, 67, 54],
+    "portal":         [405, 147, 70, 72]
+  },
+  "ui": {
+    "cornerOrnament": { "rect": [3, 220, 82, 48], "anchor": "kiri-bawah; flip X/Y untuk sudut lain" },
+    "stonePanel":     { "rect": [91, 224, 108, 42], "slice3": [26, 26] },
+    "woodPanel":      { "rect": [213, 221, 122, 44], "slice": [12, 10, 10, 11] },
+    "vineBorder":     { "rect": [341, 233, 138, 24] }
+  }
+}

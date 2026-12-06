@@ -1,9 +1,11 @@
 import { diamond, h01, leafAt, R, UI, vine } from './fantasy'
+import * as uiArt from './uiArt'
 
 /** Hiasan layar judul (bingkai layar penuh + sulur menjuntai), dipisah dari fantasy.ts. */
 
 /** Sulur yang menjuntai vertikal dari (x, y0) sepanjang len, daun ke kiri-kanan. */
 export function hangingVine(ctx: CanvasRenderingContext2D, x: number, y0: number, len: number, seed = 0, t = 0, k = 2): void {
+  if (uiArt.hangingVineArt(ctx, x, y0, len, seed, t, k)) return
   ctx.save()
   for (let y = y0; y < y0 + len; y += 2) {
     const sway = Math.sin(y * 0.05 + seed + t * 0.8) * (y - y0) * 0.04
@@ -18,7 +20,7 @@ export function hangingVine(ctx: CanvasRenderingContext2D, x: number, y0: number
   ctx.restore()
 }
 
-/** Bingkai layar penuh (layar judul): kayu tepi, garis emas, siku besar, sulur di atas dan bawah. */
+/** Bingkai layar penuh (layar judul): garis tepi tipis, ornamen sudut, sulur di atas. */
 export function screenBorder(ctx: CanvasRenderingContext2D, w: number, h: number, t = 0): void {
   const b = 12
   ctx.save()
@@ -29,14 +31,16 @@ export function screenBorder(ctx: CanvasRenderingContext2D, w: number, h: number
   ctx.fillStyle = UI.gold
   ctx.fillRect(b, b, w - 2 * b, 2); ctx.fillRect(b, h - b - 2, w - 2 * b, 2); ctx.fillRect(b, b, 2, h - 2 * b); ctx.fillRect(w - b - 2, b, 2, h - 2 * b)
   ctx.restore()
-  vine(ctx, 40, w * 0.4, b + 2, 1, t, 2)
-  vine(ctx, w * 0.6, w - 40, b + 2, 4, t, 2)
-  vine(ctx, 40, w * 0.33, h - b - 2, 7, t, 2)
-  vine(ctx, w * 0.67, w - 40, h - b - 2, 9, t, 2)
   hangingVine(ctx, b + 6, b + 40, 150, 3, t)
   hangingVine(ctx, w - b - 10, b + 40, 190, 5, t)
   hangingVine(ctx, b + 30, b + 30, 70, 8, t)
   hangingVine(ctx, w - b - 36, b + 30, 90, 2, t)
+  // Ornamen sudut dari forest_sheet.png; bila belum termuat, siku + daun + permata prosedural.
+  if (uiArt.screenBorderArt(ctx, w, h)) return
+  vine(ctx, 40, w * 0.4, b + 2, 1, t, 2)
+  vine(ctx, w * 0.6, w - 40, b + 2, 4, t, 2)
+  vine(ctx, 40, w * 0.33, h - b - 2, 7, t, 2)
+  vine(ctx, w * 0.67, w - 40, h - b - 2, 9, t, 2)
   for (const [cx, cy, sx, sy] of [[b, b, 1, 1], [w - b, b, -1, 1], [b, h - b, 1, -1], [w - b, h - b, -1, -1]] as const) {
     ctx.save()
     ctx.fillStyle = UI.ink

@@ -5,8 +5,9 @@ karakter kurir bertudung (`art/export/courier.png`) tidak berasal dari paket ini
 lewat skrip Aseprite dengan bantuan AI (Claude) atas permintaan tim. Perhatikan aturan panitia
 tentang aset visual AI sebelum submit. File di `art/export/` adalah **hasil olahan** (dipotong, disusun ulang, sebagian diwarnai
 ulang) oleh `art/tools/build_online_art.py`; paket aslinya tidak disimpan di repo.
-UI (panel, tombol, teks) digambar lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di
-`public/sfx/CREDITS.md`.
+UI (panel, tombol, pembatas, sudut layar) memakai sheet pixel-art `art/export/forest_sheet.png`
+(dipotong oleh `src/systems/uiArt.ts`); teks, gulungan perkamen, dan lapisan gelap tetap digambar
+lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.md`.
 
 ## Legacy Fantasy - High Forest (v2.3)
 
@@ -30,6 +31,19 @@ UI (panel, tombol, teks) digambar lewat kode (`src/systems/fantasy.ts`). Kredit 
 - **Kredit yang disarankan pembuat:** *Pixel Art Assets by JedimeisterX / Pixel-Deck.com*
 - **Dipakai untuk:** magic crystal (relik dan kepingan, dengan retakan tambahan per state),
   ancient idol (soket; versi kosong diredupkan), mystic rune tablet dan crystal ball (altar, rune diwarnai per keadaan).
+
+## forest_sheet.png (UI Fragile Delivery)
+
+- **Pembuat:** tim (atas permintaan), lewat skrip Aseprite `art/tools/forest_sheet_ref.lua` yang
+  ditulis dengan bantuan AI (Claude) dari gambar referensi `art/reference.jpg` — sama seperti
+  catatan untuk `courier.png`.
+- **Catatan:** statusnya sama seperti `courier.png` (aset hasil skrip berbantuan AI, bukan paket
+  pihak ketiga). Perhatikan aturan panitia soal aset visual AI di `RENCANA.md` (keputusan nomor 2)
+  sebelum aset ini dianggap final.
+- **Dipakai untuk:** bingkai panel (`woodPanel`), tombol (`stonePanel`), pembatas sulur
+  (`vineBorder`), ornamen sudut layar (`cornerOrnament`), dan sulur menjuntai
+  (`world.hangingMoss`) — semuanya lewat `src/systems/uiArt.ts`. Koordinat potongan ada di
+  `art/export/forest_sheet.json`.
 
 ## Teks kredit untuk halaman itch.io / layar game
 
