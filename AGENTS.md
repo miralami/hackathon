@@ -103,7 +103,7 @@ apa pun yang belum hancur** (aturan 50-79 dihapus, 6 Des). Shift = sprint di tan
 (`sprint.ts`). (lihat `RENCANA.md` bagian PIVOT; soket/segel di `seals.ts` milik Level). Rencana dan pemilik file: `RENCANA.md`,
 `PROMPT_TEAM.md`. Satu file = satu pemilik; minta pemiliknya bila perlu mengubah file orang lain.
 
-**Pivot 2 (Kontrak 3 sudah masuk, gameplay belum; desain `RENCANA.md` bagian PIVOT 2, angka `USULAN_PIVOT2.md`,
+**Pivot 2 (Kontrak 3 + prompt 12 sudah masuk: double jump, dash, scar antar level; desain `RENCANA.md` bagian PIVOT 2, angka `USULAN_PIVOT2.md`,
 tugas prompt 12-17 di `PROMPT_TEAM.md`):** retak memberi kemampuan (damage 25 double jump, 50 dash, 75 wall cling;
 hanya di level `abilities: true`, wajib mati di L1-L3), damage sia-sia menagih lewat Drifter (Echo), scar yang
 dibawa ke level berikutnya, dan tiga ending dari total waste (mended/scarred/dust). Musuh (Patroller, Drifter,
@@ -111,6 +111,13 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
 `enemy:*`, `run:scar`; `config.delivery.abilities|run|enemies`; `DeliveryView.abilities|enemies|run`; kerangka
 `abilities.ts`, `run.ts`, `enemies.ts` sudah disambung ke `index.ts`. Logika baru masuk file itu (dan
 `movers.ts`), bukan `index.ts` (sudah ~250 baris, hanya sambungan).
+**Kemampuan (`abilities.ts`)**: double jump = SPACE di udara setelah coyote habis (vy 0,85 x 640), dash = SHIFT
+baru ditekan di udara (420 px/dtk, 0,15 dtk, gravitasi 0, berhenti di dinding; menabrak dinding tetap retak +3
+karena di atas `wallSpeed`), masing-masing sekali per lompatan, diisi ulang saat mendarat. Jangkauan terukur
+(prompt 12): lompat 6 tile / tebing 3, double jump 10 / tebing 5, lompat + dash 9, double jump + dash 13.
+**Scar (`run.ts`)**: scar keluar level (`run.carry`) jadi damage awal level berikutnya (`run.scarStart`, dibatasi
+`scarMax`, bukan terbuang); R mengulang dengan scar yang sama. Level bermusuh punya margin 25, jadi L2/L3 (par 75)
+scarMax 0: scar baru terasa di level dengan par lebih kecil atau tanpa musuh.
 
 - `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan
   event. Scene-nya sendiri adalah `DeliveryView` (lihat `types.ts`) yang dibaca, tidak ditulis, oleh

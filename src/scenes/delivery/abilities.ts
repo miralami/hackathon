@@ -1,11 +1,12 @@
 import { config } from '../../config'
 import type { GameEvents } from '../../core/events'
+import { DEFAULT_TUNING } from '../../systems/platformer'
 import type { PlatformBody, PlatformTuning } from '../../systems/platformer'
 import type { MoveInput } from './lag'
 
 /**
  * Pemilik: Lead (#1). PIVOT 2: retak memberi kemampuan (RENCANA bagian PIVOT 2, angka USULAN_PIVOT2.md).
- * Kontrak 3: tipe, ambang buka, dan titik sambung ke index.ts. Fisika double jump/dash diisi prompt 12.
+ * Double jump (25) dan dash (50) di level ber-`abilities: true`; wall cling (75) belum (P2).
  * Damage tidak pernah turun dalam satu level, jadi kemampuan hanya terbuka (tanpa softlock).
  */
 export type AbilityId = GameEvents['ability:unlock']['id']
@@ -21,6 +22,8 @@ export interface AbilityState {
   dashT: number
   /** Dash sudah dipakai di lompatan ini. */
   dashUsed: boolean
+  /** Arah dash yang sedang berjalan (-1 | 1). */
+  dashDir: number
 }
 
 /** Hasil satu langkah: input setelah dikonsumsi kemampuan, dan kemampuan yang baru dipakai (untuk event). */
@@ -32,7 +35,7 @@ export interface AbilityStep {
 const ORDER: readonly AbilityId[] = ['doubleJump', 'dash', 'wallCling']
 
 export function makeAbilities(enabled: boolean): AbilityState {
-  return { enabled, active: new Set(), airJumps: 0, dashT: 0, dashUsed: false }
+  return { enabled, active: new Set(), airJumps: 0, dashT: 0, dashUsed: false, dashDir: 1 }
 }
 
 /** Buka kemampuan yang ambangnya sudah dilewati damage. Mengembalikan id yang baru terbuka. */
@@ -45,18 +48,43 @@ export function unlockAbilities(a: AbilityState, damage: number): AbilityId[] {
 }
 
 /**
- * Dipanggil index.ts sebelum stepPlatformer. Kontrak 3: input diteruskan apa adanya.
- * Prompt 12:
- * - double jump: jumpPressed saat !onGround dan coyote habis -> vy = -jumpSpeed x speedMul, lalu kembalikan
- *   jumpPressed false (supaya tidak jadi jump buffer saat mendarat);
- * - dash: dashPressed saat !onGround -> dashT = dash.time, vx = arah x dash.speed;
- * - airJumps dan dashUsed direset saat onGround.
+ * Dipanggil index.ts sebelum stepPlatformer (b masih keadaan frame lalu).
+ * - Double jump: SPACE di udara setelah coyote habis -> vy = -jumpSpeed x speedMul, sekali per lompatan.
+ *   jumpPressed dikembalikan false supaya tidak menjadi jump buffer saat mendarat.
+ * - Dash: SHIFT baru ditekan di udara -> dash.speed ke arah input (atau hadap) selama dash.time, gravitasi 0
+ *   (abilityTuning), sekali per lompatan. Di tanah SHIFT tetap sprint. Dash berhenti bila menabrak dinding.
+ * - airJumps dan dashUsed diisi ulang saat di tanah.
  */
-export function stepAbilities(_a: AbilityState, _b: PlatformBody, inp: MoveInput, _facing: number, _dt: number): AbilityStep {
-  return { input: inp, used: null }
+export function stepAbilities(a: AbilityState, b: PlatformBody, inp: MoveInput, facing: number, dt: number): AbilityStep {
+  if (!a.enabled) return { input: inp, used: null }
+  const A = config.delivery.abilities
+  if (b.onGround) {
+    a.airJumps = a.active.has('doubleJump') ? 1 : 0
+    a.dashUsed = false
+  }
+  if (a.dashT > 0) a.dashT = b.hitWall === a.dashDir || b.onGround ? 0 : Math.max(0, a.dashT - dt)
+  let out = inp
+  let used: AbilityId | null = null
+  if (inp.dashPressed && !b.onGround && !a.dashUsed && a.active.has('dash')) {
+    a.dashUsed = true
+    a.dashT = A.dash.time
+    a.dashDir = Math.sign(inp.x) || facing || 1
+    b.vx = a.dashDir * A.dash.speed
+    b.vy = 0
+    used = 'dash'
+  } else if (inp.jumpPressed && !b.onGround && b.coyote <= dt && a.airJumps > 0 && a.dashT <= 0) {
+    // coyote <= dt: stepPlatformer akan menghabiskannya frame ini, jadi lompatan biasa tidak terjadi.
+    a.airJumps--
+    b.vy = -DEFAULT_TUNING.jumpSpeed * A.doubleJump.speedMul
+    out = { ...inp, jumpPressed: false }
+    used = 'doubleJump'
+  }
+  if (a.dashT > 0) out = { ...out, x: a.dashDir, jumpPressed: false }
+  return { input: out, used }
 }
 
-/** Tuning fisika selama kemampuan aktif. Prompt 12: saat dashT > 0, gravitasi 0 dan maxSpeed = dash.speed. */
-export function abilityTuning(_a: AbilityState, base: PlatformTuning): PlatformTuning {
-  return base
+/** Tuning fisika selama dash: gravitasi 0 dan batas kecepatan = dash.speed (vx sudah diset stepAbilities). */
+export function abilityTuning(a: AbilityState, base: PlatformTuning): PlatformTuning {
+  if (a.dashT <= 0) return base
+  return { ...base, gravity: 0, maxSpeed: config.delivery.abilities.dash.speed }
 }

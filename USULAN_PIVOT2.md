@@ -78,7 +78,7 @@ Tuning awal yang diusulkan, dengan jangkauan terukur:
 | Kemampuan | Usulan | Celah maksimum (terukur) |
 |---|---|---|
 | Double jump | sekali per lompatan, vy = 0,85 x `jumpSpeed` (544 px/s) | 10 tile; naik tebing 5 tile, tidak 6 (lompat biasa: 3 tile, tidak 4) |
-| Dash | SHIFT di udara, 420 px/s selama 0,15 dtk, gravitasi mati, sekali per lompatan | lompat + dash: 8 tile |
+| Dash | SHIFT di udara, 420 px/s selama 0,15 dtk, gravitasi mati, sekali per lompatan | lompat + dash: 8 tile (implementasi prompt 12 terukur 9) |
 | Double jump + dash | - | 13 tile |
 
 Variasi lain yang diukur:
@@ -91,7 +91,7 @@ Konsekuensinya:
   dilompati tanpa soket. Usul: flag `abilities: true` per level, mulai L4.
 - Gerbang double jump: celah 8-10 tile, atau tebing 4-5 tile.
 - Gerbang dash: celah 11-13 tile (butuh double jump + dash), koridor rendah yang tidak muat untuk melompat,
-  atau musuh. Dash sendiri tidak menjangkau lebih jauh dari double jump (8 vs 10 tile).
+  atau musuh. Dash sendiri tidak menjangkau lebih jauh dari double jump (9 vs 10 tile, terukur di implementasi prompt 12).
 - Setelah kemampuan terbuka, jembatan harus lebih lebar dari jangkauan pemain di titik itu: 11 tile setelah
   double jump, 14 tile setelah dash. Di peta 32 kolom ini sulit, jadi di level berkemampuan lebih aman
   memakai segel `|` yang menyentuh langit-langit (atau setinggi minimal 7 tile; double jump terukur tidak naik ke tebing 6 tile) dan trapdoor.
