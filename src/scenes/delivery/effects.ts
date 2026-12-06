@@ -67,6 +67,11 @@ export function bindEffects(): () => void {
     }),
     events.on('artifact:state', ({ to }) => {
       if (to !== 'PRISTINE') postfx.glitch(6, 0.15)
+      // Masuk CRITICAL: aturan berubah (kontrol tertunda), jadi beri tahu dengan jelas.
+      if (to === 'CRITICAL') {
+        postfx.glitch(14, 0.4)
+        juice.text(config.view.w / 2, 230, config.delivery.texts.criticalLag, p.danger)
+      }
     }),
   ]
   return () => offs.forEach((off) => off())

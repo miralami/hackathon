@@ -4,7 +4,6 @@ import { input } from '../../core/input'
 import { scenes } from '../../core/scene'
 import type { Scene } from '../../core/scene'
 import { juice } from '../../systems/juice'
-import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
 import { centerOf, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
@@ -23,6 +22,7 @@ import { WorldRenderer } from './render'
 import { drawScreen } from './screens'
 import { findSockets, openSocket, socketNear } from './seals'
 import type { Socket } from './seals'
+import { InputLag, readMoveInput } from './lag'
 import { bindProgress } from './progress'
 import { bindSounds } from './sounds'
 import { sprintTuning, stepJostle } from './sprint'
@@ -52,6 +52,8 @@ export class DeliveryScene implements Scene, DeliveryView {
   private unbind: Array<() => void> = []
   /** Jarak tempuh di tanah sejak langkah terakhir (px), untuk suara langkah. */
   private stepDist = 0
+  /** CRITICAL = input gerak tertunda (retak mengubah aturan, lag.ts). */
+  private lag = new InputLag()
 
   constructor(levelIndex = 0) {
     this.load(levelIndex)
@@ -88,6 +90,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.sockets = findSockets(this.level.map)
     this.warning = false
     this.nearSocket = null
+    this.lag = new InputLag()
     this.facing = 1
     this.time = 0
     this.failReason = ''
@@ -135,14 +138,15 @@ export class DeliveryScene implements Scene, DeliveryView {
       return
     }
     const b = this.courier
-    const dir = moveX()
+    const inp = readMoveInput(this.lag, this.relic.damage, dt)
+    const dir = inp.x
     if (dir) this.facing = Math.sign(dir)
     const prev = before(b)
-    const sprinting = input.isDown('ShiftLeft', 'ShiftRight')
+    const sprinting = inp.sprint
     const jumped = stepPlatformer(b, this.level.map, {
       x: dir,
-      jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
-      jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp') || launching(this.relic, b),
+      jumpPressed: inp.jumpPressed,
+      jumpHeld: inp.jumpHeld || launching(this.relic, b),
     }, sprintTuning(sprinting && b.onGround), dt)
     const feet = { x: b.x + b.w / 2, y: b.y + b.h }
     if (jumped) events.emit('courier:jump', feet)
