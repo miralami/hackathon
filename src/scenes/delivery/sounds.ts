@@ -49,6 +49,9 @@ export function bindSounds(): () => void {
       audio.sfx('hurt', 0.7)
     }),
     events.on('enemy:kill', () => audio.sfx('hit', 0.7)),
+    // Lempar kepingan: desis lompat bernada tinggi; pungut lagi: dentang kepingan.
+    events.on('shard:throw', () => audio.sfx('jump', 1.3)),
+    events.on('shard:pickup', () => audio.sfx('shard', 1.2)),
   ]
   return () => offs.forEach((off) => off())
 }

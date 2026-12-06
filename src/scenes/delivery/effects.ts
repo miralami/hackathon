@@ -82,9 +82,17 @@ export function bindEffects(): () => void {
       juice.hitStop(0.06)
       if (add > 0) juice.text(x, y - 36, `${config.delivery.texts.wasted} +${add}`, c.wasted)
     }),
-    events.on('enemy:kill', ({ x, y }) => {
-      particles.burst({ x, y, count: 16, color: '#e8e0cc', speed: 200, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 3, gravity: 700 })
+    events.on('enemy:kill', ({ x, y, kind }) => {
+      particles.burst({ x, y, count: 16, color: kind === 'demon' ? '#ff9a2e' : '#e8e0cc', speed: 200, angle: -Math.PI / 2, spread: 3, life: 0.6, size: 3, gravity: 700 })
       juice.shake(4)
+    }),
+    // Lempar kepingan (F): kilau kecil di tangan. Pungut lagi: serpihan kaca + "+1 SHARD".
+    events.on('shard:throw', ({ x, y }) => {
+      particles.burst({ x, y, count: 6, color: c.shard, speed: 90, angle: -Math.PI / 2, spread: 3, life: 0.3, size: 2 })
+    }),
+    events.on('shard:pickup', ({ x, y }) => {
+      particles.burst({ x, y, count: 10, color: c.shard, speed: 120, angle: -Math.PI / 2, spread: 2.4, life: 0.45, size: 2, shape: 'spark' })
+      juice.text(x, y - 24, config.delivery.texts.shardGain, c.shard)
     }),
   ]
   return () => offs.forEach((off) => off())

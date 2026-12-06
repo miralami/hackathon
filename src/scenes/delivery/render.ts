@@ -4,6 +4,7 @@ import type { PlatformBody } from '../../systems/platformer'
 import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt, relicHold } from './art'
 import { crackJitter, drawCrackFx } from './crackfx'
 import { drawEnemies } from './enemyArt'
+import { drawLooseShards } from './shardArt'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
 import type { DeliveryView } from './types'
@@ -45,6 +46,7 @@ function drawWorld(g: CanvasRenderingContext2D, v: DeliveryView): void {
   drawLevel(g, v.level, v.time)
   drawReceiver(g, v.receiver, v.time)
   drawEnemies(g, v.enemies, v.time)
+  drawLooseShards(g, v.loose, v.time)
   // Kebal setelah kena musuh: kurir berkedip.
   const blink = v.enemies.some((e) => e.hitCool > 0) && Math.floor(v.time * 14) % 2 === 0
   if (!blink) {

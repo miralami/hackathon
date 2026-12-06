@@ -352,8 +352,8 @@ export const config = {
      */
     levels: [
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
-      { name: 'Thin Margin', hint: 'A skeleton guards the far side. Its sword cracks the relic: jump over it between thrusts.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
-      { name: 'The Way Down', hint: 'A demon guards the trapdoor. Dodge its fire, then step into the drop gently.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
+      { name: 'Thin Margin', hint: 'A skeleton guards the far side. Jump over it, or throw a shard (F) to fell it and pick the shard up again.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
+      { name: 'The Way Down', hint: 'A demon guards the trapdoor. Jump its fire, fell it with a thrown shard (F), then step into the drop gently.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -480,6 +480,11 @@ export const config = {
        */
       fireball: { range: 270, cast: 0.5, speed: 190, life: 3, boom: 0.32, cool: 2.4 },
     },
+    /**
+     * F = lempar kepingan (throw.ts): lontar `speed` px/dtk ke arah hadap, naik `lift` px/dtk, gravitasi `gravity`.
+     * Kena musuh = rubuh, kepingan memantul (vx x -bounce). Kepingan diam bisa dipungut setelah `pickupDelay` dtk.
+     */
+    throw: { speed: 460, lift: 160, gravity: 1400, bounce: 0.3, pickupDelay: 0.35 },
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     lowSpec: [
       { min: 80, w: 320, h: 180 },
@@ -523,6 +528,11 @@ export const config = {
         'Stand by a socket and press E to place it.',
         'A filled socket opens its bridge, its wall seal, or its floor.',
       ] },
+      { title: 'Thrown Shards', icon: 'shard', lines: [
+        'Press F to throw a shard. It fells a skeleton or a demon in one hit.',
+        'The shard is not lost: walk over it to pick it up again.',
+        'Mind where it lands. A shard in a thorn pit costs relic to retrieve.',
+      ] },
       { title: 'Careless Cracks', icon: 'crack', lines: [
         'Hard landings, red thorns, flying into walls, and sprinting (SHIFT)',
         'crack the relic for nothing. That damage is wasted.',
@@ -536,7 +546,7 @@ export const config = {
       { title: 'Controls', icon: 'keys', lines: [
         'A/D or arrows: move  ·  SPACE/W: jump (hold for higher)',
         'SHIFT: sprint (cracks the relic)  ·  E: place shard',
-        'R: restart level  ·  ESC: menu  ·  M: mute',
+        'F: throw shard  ·  R: restart level  ·  ESC: pause  ·  M: mute',
       ] },
     ],
     texts: {
@@ -555,7 +565,7 @@ export const config = {
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',
       skip: 'Press Enter to skip',
-      hint: 'A/D move · SHIFT sprint (cracks) · SPACE jump · E shard · R restart · ESC pause',
+      hint: 'A/D move · SHIFT sprint · SPACE jump · E place shard · F throw shard · R restart · ESC pause',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
       criticalLag: 'THE WORLD IS FAILING · CONTROLS LAG',
