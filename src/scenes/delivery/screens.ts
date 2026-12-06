@@ -38,12 +38,15 @@ function drawIntro(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   dim(ctx, 0.5 * a)
   ctx.save()
   ctx.globalAlpha = a
-  frame(ctx, w / 2 - 330, h / 2 - 92, 660, 176, 0.92)
+  const scar = v.run.scarStart
+  frame(ctx, w / 2 - 330, h / 2 - 92, 660, scar > 0 ? 200 : 176, 0.92)
   ui.text(ctx, `${t.levelLabel} ${v.levelIndex + 1}/${v.levelCount}`, w / 2, h / 2 - 64, { size: 15, color: UI.muted, align: 'center' })
   goldText(ctx, v.levelName.toUpperCase(), w / 2, h / 2 - 26, 44)
   divider(ctx, w / 2, h / 2 + 6, 300)
   ui.text(ctx, v.levelHint, w / 2, h / 2 + 32, { size: 16, color: UI.parchment, align: 'center' })
-  ui.text(ctx, t.skip, w / 2, h / 2 + 62, { size: 12, color: UI.muted, align: 'center' })
+  // Pivot 2: scar dari level sebelumnya = damage awal relik.
+  if (scar > 0) ui.text(ctx, `${t.scarIntro} ${scar}.`, w / 2, h / 2 + 58, { size: 14, weight: 'bold', color: UI.gem, align: 'center' })
+  ui.text(ctx, t.skip, w / 2, h / 2 + (scar > 0 ? 86 : 62), { size: 12, color: UI.muted, align: 'center' })
   ctx.restore()
 }
 
