@@ -664,6 +664,12 @@ export const config = {
       statSlams: 'Slams',
       statScars: 'Scars carried',
       practice: 'Practice run. Start from Level 1 to earn an ending.',
+      /** HUD Pivot 2 (abilityHud.ts): kemampuan, scar, dan layar intro. */
+      abilityNames: { doubleJump: 'DOUBLE JUMP', dash: 'DASH', wallCling: 'WALL CLING' },
+      abilityHow: { doubleJump: 'SPACE again in the air', dash: 'SHIFT in the air', wallCling: '' },
+      abilityUnlocked: 'UNLOCKED',
+      scar: 'SCAR',
+      scarIntro: 'Scar from the last altar: the relic starts at',
       next: 'Press Enter for the next altar',
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',

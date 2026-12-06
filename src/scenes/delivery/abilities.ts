@@ -24,6 +24,9 @@ export interface AbilityState {
   dashUsed: boolean
   /** Arah dash yang sedang berjalan (-1 | 1). */
   dashDir: number
+  /** Kemampuan yang baru terbuka, untuk pemberitahuan HUD (abilityHud.ts); noticeT = sisa detik tampil. */
+  notice: AbilityId | null
+  noticeT: number
 }
 
 /** Hasil satu langkah: input setelah dikonsumsi kemampuan, dan kemampuan yang baru dipakai (untuk event). */
@@ -33,9 +36,10 @@ export interface AbilityStep {
 }
 
 const ORDER: readonly AbilityId[] = ['doubleJump', 'dash', 'wallCling']
+const NOTICE_TIME = 3.5
 
 export function makeAbilities(enabled: boolean): AbilityState {
-  return { enabled, active: new Set(), airJumps: 0, dashT: 0, dashUsed: false, dashDir: 1 }
+  return { enabled, active: new Set(), airJumps: 0, dashT: 0, dashUsed: false, dashDir: 1, notice: null, noticeT: 0 }
 }
 
 /** Buka kemampuan yang ambangnya sudah dilewati damage. Mengembalikan id yang baru terbuka. */
@@ -44,6 +48,12 @@ export function unlockAbilities(a: AbilityState, damage: number): AbilityId[] {
   const A = config.delivery.abilities
   const fresh = ORDER.filter((id) => !a.active.has(id) && damage >= A[id].at)
   for (const id of fresh) a.active.add(id)
+  // Wall cling (75) belum ada (P2): terbuka di state, tapi tidak diumumkan.
+  const shown = fresh.filter((id) => id !== 'wallCling')
+  if (shown.length) {
+    a.notice = shown[shown.length - 1]!
+    a.noticeT = NOTICE_TIME
+  }
   return fresh
 }
 
@@ -57,6 +67,7 @@ export function unlockAbilities(a: AbilityState, damage: number): AbilityId[] {
  */
 export function stepAbilities(a: AbilityState, b: PlatformBody, inp: MoveInput, facing: number, dt: number): AbilityStep {
   if (!a.enabled) return { input: inp, used: null }
+  a.noticeT = Math.max(0, a.noticeT - dt)
   const A = config.delivery.abilities
   if (b.onGround) {
     a.airJumps = a.active.has('doubleJump') ? 1 : 0

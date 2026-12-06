@@ -118,6 +118,9 @@ karena di atas `wallSpeed`), masing-masing sekali per lompatan, diisi ulang saat
 **Scar (`run.ts`)**: scar keluar level (`run.carry`) jadi damage awal level berikutnya (`run.scarStart`, dibatasi
 `scarMax`, bukan terbuang); R mengulang dengan scar yang sama. Level bermusuh punya margin 25, jadi L2/L3 (par 75)
 scarMax 0: scar baru terasa di level dengan par lebih kecil atau tanpa musuh.
+**HUD Pivot 2 (`abilityHud.ts`, digambar setelah `drawHud`)**: bagian scar berarsir + "SCAR n" di meter, penanda
+emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya level `abilities: true`), banner
+"... UNLOCKED" 3,5 dtk (`AbilityState.notice`). Layar intro menulis scar bawaan bila ada. `hud.ts` tidak diubah.
 
 - `index.ts` memegang state dan alur (phase `intro|play|shatter|clear|fail|ending`) dan memancarkan
   event. Scene-nya sendiri adalah `DeliveryView` (lihat `types.ts`) yang dibaca, tidak ditulis, oleh

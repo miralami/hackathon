@@ -21,6 +21,7 @@ import { ownedShards, stepThrow } from './throw'
 import type { LooseShard } from './throw'
 import type { Enemy } from './enemies'
 import { drawHud } from './hud'
+import { drawAbilityHud } from './abilityHud'
 import { levelCount, loadLevel } from './level'
 import type { DeliveryLevel } from './level'
 import { makeReceiver, resultText, showResult, stepReceiver } from './receiver'
@@ -256,6 +257,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.world.render(ctx, this)
     particles.render(ctx)
     drawHud(ctx, this)
+    drawAbilityHud(ctx, this)
     drawScreen(ctx, this)
   }
 }
