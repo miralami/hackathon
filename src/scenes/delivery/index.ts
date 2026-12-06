@@ -144,10 +144,13 @@ export class DeliveryScene implements Scene, DeliveryView {
     if (p === 'play') return this.updatePlay(dt)
     if (p === 'intro' && (confirm || this.phaseT >= D.introTime)) this.setPhase('play')
     else if (p === 'shatter' && this.phaseT >= D.shatterFreeze) this.setPhase('fail')
-    else if (p === 'clear' && input.wasPressed('Enter')) this.next()
-    else if (p === 'clear' && input.wasPressed('KeyR')) this.start(this.levelIndex, false)
-    else if (p === 'fail' && input.wasPressed('Enter', 'KeyR')) this.start(this.levelIndex, false)
-    else if (p === 'ending' && input.wasPressed('Enter')) scenes.fadeTo(new MenuScene())
+    // Layar hasil: klik di mana saja, Enter, atau Space. Diterima setelah jeda singkat supaya lompatan/klik yang
+    // masih ditekan saat level selesai tidak langsung melewati layar.
+    const ready = confirm && this.phaseT >= (p === 'ending' ? D.endingDelay : D.screenDelay)
+    if (p === 'clear' && input.wasPressed('KeyR')) this.start(this.levelIndex, false)
+    else if (p === 'clear' && ready) this.next()
+    else if (p === 'fail' && (ready || input.wasPressed('KeyR'))) this.start(this.levelIndex, false)
+    else if (p === 'ending' && ready) scenes.fadeTo(new MenuScene())
   }
 
   /** Lanjut dari layar clear: waste level ini masuk run (sekali, walau sempat ulang dengan R), lalu level/ending. */

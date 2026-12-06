@@ -626,6 +626,9 @@ export const config = {
     hintTime: 6,
     /** Freeze sesaat saat artefak pecah sebelum layar gagal (detik). */
     shatterFreeze: 0.6,
+    /** Jeda sebelum layar clear/gagal menerima klik/Enter/Space (detik); ending menunggu tombolnya muncul. */
+    screenDelay: 0.5,
+    endingDelay: 1.5,
     /**
      * Retak mengubah dunia (brief): CRACKED (50+) warna bergeser + glitch sesekali; CRITICAL (80+) lebih kuat,
      * layar bergetar, dan input gerak tertunda criticalLag detik (aturan, bukan hanya tampilan).
@@ -819,10 +822,11 @@ export const config = {
       echoNotice: 'ECHO · wasted cracks spawned a ghost',
       scar: 'SCAR',
       scarIntro: 'Carried over from last altar: starting damage',
-      next: 'Press Enter for next altar',
-      retry: 'Press Enter or R to retry',
-      toMenu: 'Press Enter for menu',
-      skip: 'Press Enter to skip',
+      next: 'Click or press Enter to continue',
+      retry: 'Click or press Enter to try again',
+      toMenu: 'Click or press Enter to return to the menu',
+      skip: 'Click or press Enter to skip',
+      replay: 'R to replay',
       hint: 'A/D move · SHIFT sprint · SPACE jump · E place shard · F throw shard · R restart · ESC pause',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
