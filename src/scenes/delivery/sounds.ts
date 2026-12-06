@@ -43,6 +43,12 @@ export function bindSounds(): () => void {
     }),
     // Pecah: kaca + sub. Banner gagal menambah gong rendah di bawahnya (dua lapis, level dijaga).
     events.on('level:fail', () => audio.sfx('fail')),
+    // Skeleton: tusukan = retak terbuang (crack rendah + hurt); rubuh = tulang pecah.
+    events.on('enemy:hit', () => {
+      audio.sfx('crack', 0.8)
+      audio.sfx('hurt', 0.7)
+    }),
+    events.on('enemy:kill', () => audio.sfx('hit', 0.7)),
   ]
   return () => offs.forEach((off) => off())
 }

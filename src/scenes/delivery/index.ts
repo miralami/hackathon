@@ -179,7 +179,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
     else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, kind: hit.kind, wasted: counts })
-    const foe = stepEnemies(this.enemies, b, this.relic, this.abilities.dashT > 0, dt)
+    const foe = stepEnemies(this.enemies, this.level.map, b, this.relic, this.abilities.dashT > 0, dt)
     if (foe?.type === 'hit') events.emit('enemy:hit', foe)
     else if (foe) events.emit('enemy:kill', foe)
     for (const id of unlockAbilities(this.abilities, this.relic.damage)) events.emit('ability:unlock', { id })
