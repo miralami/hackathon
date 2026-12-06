@@ -7,7 +7,7 @@ import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
 import { drawLayeredBackground } from './backgroundArt'
-import { drawPortalArt, drawRuneSeal } from './runeArt'
+import { drawPortalArt, drawRuneSeal, drawStoneSocket } from './runeArt'
 import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
@@ -131,6 +131,7 @@ function tileIndex(map: TileMap, ch: string, c: number, r: number): number {
 export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: string, x: number, y: number, s: number, t = 0): boolean {
   if (!ready(IMG.tiles)) return false
   const T = config.delivery.tiles
+  if (drawStoneSocket(g, map, ch, x, y, s, t)) return true
   if ((ch === T.socket || ch === T.socketFilled) && ready(IMG.socket)) {
     // Soket = ancient idol 48x48 rata bawah tile; kosong frame 0, terisi animasi frame 1-9.
     const f = ch === T.socket ? 0 : 1 + (Math.floor(t * 9) % 9)

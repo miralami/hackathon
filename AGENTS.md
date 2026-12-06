@@ -150,6 +150,7 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
   dipanggil sebelum parallax Gemini; dipakai juga di menu/backdrop.
   **Segel dan altar** (`runeArt.ts`): deret segel `|` = satu tiang `rune_wall.png` (tutup, badan rune diulang, alas;
   trapdoor mendatar diputar 90 derajat; terbuka `:` transparan). Altar = `portal.png` 8 frame berputar 2x + cahaya keadaan.
+  Soket = `stone_socket.png` 2x (kosong berdenyut 0/1, terisi: pemasangan 2-5 lalu aktif 6-9).
   Bloom dimatikan selama scene delivery (`bindArt`).
 - **Musuh skeleton** (Patroller, `enemies.ts` + gambar `enemyArt.ts` dari `art/export/skeleton.png`, 12 frame 16x16):
   karakter `e` di level ber-`enemies: true` (L2 di ujung jembatan, L3 di atas menjaga soket terakhir + trapdoor). Patroli, berbalik
