@@ -209,14 +209,22 @@ export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, fac
   return true
 }
 
-// ---- relik dipegang di depan kurir, setinggi dada (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
+/**
+ * Posisi pusat relik: di depan dada, atau di atas kepala di antara kedua tangan saat naik melompat
+ * (frame kurir 8-9: tangan di kolom 2-3 dan 13-14, baris 0-1 sprite 16x16 yang digambar 2x).
+ */
+export function relicHold(b: PlatformBody, facing: number, t: number): { x: number; y: number } {
+  if (!b.onGround && b.vy < 0) return { x: b.x + b.w / 2 + facing, y: b.y + b.h - 32 - 4 }
+  return { x: b.x + b.w / 2 + facing * 12, y: b.y + 9 + Math.round(Math.sin(t * 4) * 0.6) }
+}
+
+// ---- relik dipegang kurir (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
   if (!ready(IMG.relic)) return false
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
-  const cx = b.x + b.w / 2 + facing * 12
-  const cy = b.y + 9 + Math.round(Math.sin(t * 4) * 0.6)
-  frame(g, IMG.relic, i, 24, 24, cx - 12, cy - 12)
+  const p = relicHold(b, facing, t)
+  frame(g, IMG.relic, i, 24, 24, p.x - 12, p.y - 12)
   return true
 }
 

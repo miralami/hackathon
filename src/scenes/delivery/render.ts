@@ -1,7 +1,7 @@
 import { config } from '../../config'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
-import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt } from './art'
+import { drawBackgroundArt, drawCourierArt, drawGrassFront, drawRelicArt, relicHold } from './art'
 import { crackJitter, drawCrackFx } from './crackfx'
 import { drawLevel } from './level'
 import { drawReceiver } from './receiver'
@@ -65,8 +65,7 @@ export function drawCourier(ctx: CanvasRenderingContext2D, b: PlatformBody, faci
 export function drawRelic(ctx: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): void {
   const glass = config.delivery.colors.glass
   if (drawRelicArt(ctx, b, facing, dmg, t)) return
-  const x = b.x + b.w / 2 + facing * (b.w / 2 + 3)
-  const y = b.y + 9 + Math.sin(t * 4) * 0.6
+  const { x, y } = relicHold(b, facing, t)
   const r = 9
   draw.glow(ctx, x, y, 22, glass, 0.35 + Math.min(0.4, dmg / 200))
   ctx.beginPath()
