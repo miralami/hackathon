@@ -543,9 +543,10 @@ export const config = {
      * Musuh (enemies.ts): sentuhan = +touchAdd terbuang lalu kebal `invuln` detik. chars = karakter spawn di level.
      * Echo (echo.ts): satu hantu tiap echoEvery damage terbuang di level itu (maks echoMax), mulai level indeks
      * echoFrom (1 = L2; L1 tutorial bebas Echo), muncul echoDistance px dari kurir, jeda echoGrace dtk sebelum menerjang.
+     * Antar dua Echo minimal echoGap dtk, supaya kena Echo tidak langsung memanggil Echo berikutnya (spiral).
      */
     enemies: {
-      touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3, echoFrom: 1, echoDistance: 280, echoGrace: 1.2,
+      touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3, echoFrom: 1, echoDistance: 280, echoGrace: 1.2, echoGap: 8,
       chars: { patroller: 'e', demon: 'd', turtle: 't', ghost: 'g', eye: 'i', drifter: 'f', sentinel: 's' },
       /**
        * Patroller = skeleton (art/export/skeleton.png, 12 frame 16x16 digambar 2x). Bolak-balik, berbalik di dinding

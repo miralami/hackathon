@@ -132,7 +132,8 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
   const ahead = level && Math.sign(dx) === e.dir
   const canCast = e.kind === 'demon' && !e.shot && e.shotCool === 0 && ahead && Math.abs(dx) < F.range && !lowCeiling(map, b)
   if (e.mode === 'walk') {
-    if (ahead && e.cool === 0 && Math.abs(dx) < S.sight) {
+    // Demon juga tidak menyembur ke kurir di lorong rendah (sama dengan bola api): lorong itu tempat aman.
+    if (ahead && e.cool === 0 && Math.abs(dx) < S.sight && !(e.kind === 'demon' && lowCeiling(map, b))) {
       setMode(e, 'windup')
       if (e.kind === 'turtle' || e.kind === 'patroller') pushCue(e, 'charge')
     }
