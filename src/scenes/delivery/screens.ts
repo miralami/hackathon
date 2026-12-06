@@ -123,7 +123,7 @@ function drawClear(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   ctx.globalAlpha = a
   const nextLabel = v.levelIndex + 1 < v.levelCount ? 'NEXT ALTAR' : 'CONTINUE'
   fx.button(ctx, cx - 115, 428, 230, 42, nextLabel, true, 17, v.time)
-  ui.text(ctx, `${v.levelIndex + 1 < v.levelCount ? t.next : t.toMenu}  ·  R retry`, cx, 492, {
+  ui.text(ctx, `${t.next}  ·  ${t.replay}`, cx, 492, {
     size: 12, color: UI.muted, align: 'center',
   })
   ctx.restore()
@@ -214,7 +214,8 @@ function drawEnding(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   if (aBtn > 0.05) {
     ctx.save()
     ctx.globalAlpha = aBtn
-    fx.button(ctx, cx - 105, 442, 210, 38, 'RETURN', true, 16, v.time)
+    fx.button(ctx, cx - 105, 442, 210, 38, 'MAIN MENU', true, 16, v.time)
+    ui.text(ctx, t.toMenu, cx, 500, { size: 12, color: UI.muted, align: 'center' })
     ctx.restore()
   }
 }
