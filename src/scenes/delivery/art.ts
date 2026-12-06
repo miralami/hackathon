@@ -15,6 +15,7 @@ import crystalsUrl from '../../../art/export/crystals.png'
 import decorUrl from '../../../art/export/decor.png'
 import grassUrl from '../../../art/export/grass_front.png'
 import socketUrl from '../../../art/export/socket.png'
+import { drawRelicPng } from './relicArt'
 import relicBigUrl from '../../../art/export/relic_big.png'
 import relicUrl from '../../../art/export/relic.png'
 import tilesUrl from '../../../art/export/tiles.png'
@@ -318,6 +319,7 @@ const ALTAR_LIGHT = ['#b48cf0', '#8fd3ff', '#9be15d', '#ff6b5b']
 
 /** Relik besar (layar judul): frame pristine berkilau, skala bebas (bilangan bulat disarankan). */
 export function drawRelicIcon(g: CanvasRenderingContext2D, cx: number, cy: number, scale: number, t: number): boolean {
+  if (drawRelicPng(g, cx, cy, -1, t, scale * 2)) return true
   if (gRelicState(g, cx, cy, -1, t, Math.max(1, Math.round(scale)))) return true
   if (!ready(IMG.relicBig)) return false
   const size = 48 * scale

@@ -11,6 +11,7 @@ import objectsUrl from '../../../art/export/level_objects.png'
 import farUrl from '../../../art/export/parallax_far.png'
 import midUrl from '../../../art/export/parallax_mid.png'
 import nearUrl from '../../../art/export/parallax_near.png'
+import { drawRelicPng } from './relicArt'
 import crystalUrl from '../../../art/export/relic_crystal.png'
 import statesUrl from '../../../art/export/relic_states.png'
 import forestUrl from '../../../art/export/forest_sheet.png'
@@ -237,13 +238,14 @@ export function gIcon(g: CanvasRenderingContext2D, name: string, x: number, y: n
 /** Ikon halaman almanac. False = biarkan almanac.ts menggambar versi prosedural. */
 export function gAlmanacIcon(g: CanvasRenderingContext2D, icon: string, x: number, y: number, t: number): boolean {
   const bob = Math.sin(t * 2) * 3
-  if (icon === 'relic') return gRelicState(g, x, y + bob, -1, t)
+  // Relik: relic.png (relicArt.ts), relic_states hanya cadangan.
+  if (icon === 'relic') return drawRelicPng(g, x, y + bob, -1, t, 3) || gRelicState(g, x, y + bob, -1, t)
   if (icon === 'shard') {
     draw.glow(g, x, y + bob, 44, config.delivery.colors.shard, 0.35)
     return gSprite(g, 'level_objects', 'o_socket_filled', x, y + 30 + bob, false, 2)
   }
-  if (icon === 'crack') return gRelicState(g, x, y, 3, t)
-  if (icon === 'meter') return gRelicState(g, x, y + bob, 4, t)
+  if (icon === 'crack') return drawRelicPng(g, x, y, 3, t, 3) || gRelicState(g, x, y, 3, t)
+  if (icon === 'meter') return drawRelicPng(g, x, y + bob, 4, t, 3) || gRelicState(g, x, y + bob, 4, t)
   if (icon === 'keys') return gSprite(g, 'courier_full', 'c_' + COURIER[cycle([4, 5, 6], 0.12, t)], x, y + 46, false, 2)
   return false
 }
