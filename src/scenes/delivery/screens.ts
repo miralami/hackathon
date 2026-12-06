@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { gRelicState } from './artGemini'
 import { bannerText, divider, frame, goldText, UI, veil } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
 import type { DeliveryView } from './types'
@@ -97,6 +98,8 @@ function drawBanner(
   const ph = reason ? 190 : 150
   const top = h / 2 - ph / 2
   frame(ctx, w / 2 - 340, top, 680, ph, 0.94, color)
+  // Layar gagal karena hancur: relik pecah di cawannya (relic_states frame 5) di atas panel.
+  if (color === UI.danger && v.artifactState === 'SHATTERED') gRelicState(ctx, w / 2, top - 30, 5, v.time)
   if (color === UI.gold) goldText(ctx, title, w / 2, top + 48, 48)
   else bannerText(ctx, title, w / 2, top + 48, 48, color)
   divider(ctx, w / 2, top + 86, 300)

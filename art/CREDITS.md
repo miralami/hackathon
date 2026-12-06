@@ -45,6 +45,34 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
   (`world.hangingMoss`) — semuanya lewat `src/systems/uiArt.ts`. Koordinat potongan ada di
   `art/export/forest_sheet.json`.
 
+## Sprite Gemini (ASET AI) — reskin art/full-reskin
+
+- **Alat:** Google Gemini (pembuat gambar), 6 Des 2026, dari prompt `PROMPT_GEMINI_SPRITES.md` dengan
+  referensi `art/export/forest_sheet_bg.png` dan `art/reference.jpg`.
+- **File mentah:** `art/raw/raw (1..6).jpg` (disimpan sebagai jejak asal). Dibersihkan oleh
+  `art/tools/clean_raw.py` dengan daftar potong `art/raw/cuts.json` (pitch piksel diukur per gambar,
+  downsample warna modus, latar magenta dibuang, palet dikunci ke forest_sheet + 16 warna, outline).
+  Lembar kontak hasil: `art/raw/contact.png`.
+- **Keluaran (semua aset AI):** `courier_full.png`, `relic_states.png`, `relic_crystal.png`,
+  `level_objects.png`, `enemies.png`, `icons.png`, `parallax_far/mid/near.png`, atlas
+  `gemini_atlas.json`. Dipasang lewat `src/scenes/delivery/artGemini.ts`.
+- **Dipakai di game:** kurir (semua animasi), kristal relik di punggung, relik bercawan (judul,
+  almanac, layar gagal), batu altar `=`, lumut `~`, kristal merah `^`, jembatan `%` (terbuka + hantu),
+  segel `|` (prasasti rune / pintu terbelah), lumut gantung, latar parallax, ikon kepingan dan nyawa
+  relik di HUD, ikon almanac. Musuh dan ikon kemampuan Pivot 2 baru diekspor, belum dipasang.
+- **Status:** aset AI. Panitia melarang AI untuk aset visual final (`RENCANA.md` keputusan no. 2);
+  butuh persetujuan peran Art (#4) sebelum dianggap final.
+
+## Ringkasan: mana aset AI, mana paket online
+
+| Aset | Asal |
+|---|---|
+| Tile tanah/rumput, dekor High Forest, `bg_flat.png` (cadangan) | Paket online: Anokolisa |
+| Soket ancient idol, `relic.png`/`relic_big.png`/`altar.png` (cadangan) | Paket online: JedimeisterX |
+| Semua file Gemini di atas | **AI (Gemini)** |
+| `forest_sheet.png` (UI, portal altar, dekor jamur/tiang rune/akar/dolmen) | **Skrip berbantuan AI (Claude)** |
+| `courier.png` (cadangan kurir) | Tim |
+
 ## Teks kredit untuk halaman itch.io / layar game
 
 ```

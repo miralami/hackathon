@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { gIcon } from './artGemini'
 import { diamond, frame, goldText, scroll, UI } from '../../systems/fantasy'
 import { ui } from '../../systems/ui'
 import { getArtifactState } from './artifact'
@@ -20,6 +21,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   const shardRow = v.sockets.length > 0
   frame(ctx, 14, 12, 352, shardRow ? 110 : 80, 0.88)
   drawDamageMeter(ctx, v.relic.damage, v.relic.wasted, 30, 50)
+  gIcon(ctx, 'relic_life', 330, 26)
   if (shardRow) drawShards(ctx, v, 30, 102)
 
   // Kanan atas: level.
@@ -127,10 +129,16 @@ function drawShards(ctx: CanvasRenderingContext2D, v: DeliveryView, x: number, y
   ui.text(ctx, texts.shards, x, y, { size: 12, weight: 'bold', color: UI.muted })
   let cx = x + 66
   for (let i = 0; i < Math.max(v.shards, 1); i++) {
-    ctx.fillStyle = UI.ink
-    diamond(ctx, cx, y, 9)
-    shardIcon(ctx, cx, y, 7, i < v.shards ? colors.shard : '#3a2a5c')
-    cx += 18
+    // Ikon kepingan dari icons.png (art/artGemini); cadangan: berlian prosedural.
+    ctx.globalAlpha = i < v.shards ? 1 : 0.35
+    const drawn = gIcon(ctx, 'shard', cx + 4, y)
+    ctx.globalAlpha = 1
+    if (!drawn) {
+      ctx.fillStyle = UI.ink
+      diamond(ctx, cx, y, 9)
+      shardIcon(ctx, cx, y, 7, i < v.shards ? colors.shard : '#3a2a5c')
+    }
+    cx += drawn ? 26 : 18
   }
   cx += 12
   ui.text(ctx, texts.sockets, cx, y, { size: 12, weight: 'bold', color: UI.muted })

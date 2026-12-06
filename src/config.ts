@@ -449,7 +449,7 @@ export const config = {
         'To save the relic, you must break it.',
       ] },
       { title: 'Shards & Sockets', icon: 'shard', lines: [
-        'Jump hard into an orange altar stone to break off a shard (+25).',
+        'Jump hard into an altar stone to break off a shard (+25).',
         'Stand by a socket and press E to place it.',
         'A filled socket opens its bridge, its wall seal, or its floor.',
       ] },
@@ -493,7 +493,7 @@ export const config = {
       enoughShards: 'Enough shards. One more slam shatters the relic.',
       tooCracked: "The relic can't survive what's left. Press R.",
       socketHint: 'Press E to place a shard',
-      socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
+      socketEmpty: 'No shard. Jump hard onto an altar stone.',
       sockets: 'SOCKETS',
       shardGain: '+1 SHARD',
       wasted: 'WASTED',
