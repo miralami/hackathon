@@ -345,11 +345,11 @@ const LAST_DELIVERY = [
 
 export const config = {
   title: 'FRAGILE DELIVERY',
-  subtitle: 'To save the relic, you must break it.',
+  subtitle: 'Break pieces off the relic to get it home.',
   /** Lore singkat di layar judul (Inggris). */
   lore: [
-    'The relic anchors the world. Seals open only to its own shards.',
-    'The altar takes any relic that still holds together. Only shards open the seals.',
+    'This relic holds the forest together, and the seals only open for its shards.',
+    'Keep it in one piece until the altar, even if you have to chip it along the way.',
   ],
 
   /** Resolusi logis. Canvas diskalakan ke jendela dengan letterbox. */
@@ -426,7 +426,7 @@ export const config = {
     almanacTitle: 'THE ALMANAC',
     almanacHint: 'Left/Right turn page  ·  Esc back',
     /** Kredit aset gambar (lihat art/CREDITS.md). */
-    credits: 'All visual assets drawn by the team in Piskel (piskelapp.com)',
+    credits: 'Art by the team (Piskel & Aseprite)',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
     coins: 'KOIN',
     levelClear: 'LEVEL SELESAI',
@@ -553,16 +553,16 @@ export const config = {
      * melompati jembatan 8 tile); enemies = level bermusuh (minimal margin 25, jadi maksimal 2 soket).
      */
     levels: [
-      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
-      { name: 'Thin Margin', hint: 'A skeleton guards the far side. Jump over it, or throw a shard (F) to fell it and pick the shard up again.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
-      { name: 'The Way Down', hint: 'A skeleton guards the trapdoor: fell it with a thrown shard (F). Below, a demon guards the altar. Hop its fire.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
-      { name: 'Stone Shell', hint: 'A stone turtle rolls at anything ahead of it. Jump when it shivers into its shell. Thrown shards bounce off.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
-      { name: 'Watching Dark', hint: 'Eyes in the walls fire across the hall. Hop the low beam, never jump into the high one. A ghost hunts you.', goal: '', slamHint: false, abilities: false, enemies: true, rows: WATCHING_DARK },
-      { name: 'Cracked Ascent', hint: 'Too high to jump. Slam a shard loose: a cracked relic lets you jump again in mid-air.', goal: '', slamHint: false, abilities: true, enemies: false, rows: CRACKED_ASCENT },
-      { name: 'Stepping Stones', hint: 'Single stones over red crystals. A low beam sweeps the stones, a high one punishes big jumps: wait it out, then hop.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STEPPING_STONES },
-      { name: 'Rolling Thunder', hint: 'A rolling shell, two hunting ghosts and two eyes at once. Jump the roll and the low beam, throw shards (F) at the ghosts.', goal: '', slamHint: false, abilities: false, enemies: true, rows: ROLLING_THUNDER },
-      { name: 'Second Wind', hint: 'Fell the skeleton, then double jump up two walls. An eye watches each climb: jump between its beams.', goal: '', slamHint: false, abilities: true, enemies: true, rows: SECOND_WIND },
-      { name: 'Last Delivery', hint: 'Everything at once. Eyes guard the start and the high road, a ghost hunts, a demon waits below the trapdoor.', goal: '', slamHint: false, abilities: true, enemies: true, rows: LAST_DELIVERY },
+      { name: 'Altar Stone', hint: 'Jump down hard onto the altar stone to chip off a shard. Press E next to a socket.', goal: 'Chip shards off the relic to open the path, and get it to the altar before it breaks.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
+      { name: 'Thin Margin', hint: 'Watch the skeleton across the gap. Jump past it, or press F to throw a shard and pick it back up.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
+      { name: 'The Way Down', hint: 'Clear the skeleton by the trapdoor with F. Down below, dodge the demon and hop over its fireballs.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THE_WAY_DOWN },
+      { name: 'Stone Shell', hint: 'The stone turtle rolls when it spots you. Jump as it shakes. Thrown shards just bounce off its shell.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STONE_SHELL },
+      { name: 'Watching Dark', hint: 'Wall eyes shoot straight across the room. Hop the low beam, stay under the high one, and watch for the ghost.', goal: '', slamHint: false, abilities: false, enemies: true, rows: WATCHING_DARK },
+      { name: 'Cracked Ascent', hint: 'That ledge is too tall for a normal jump. Chip a shard first—cracking the relic unlocks double jump.', goal: '', slamHint: false, abilities: true, enemies: false, rows: CRACKED_ASCENT },
+      { name: 'Stepping Stones', hint: 'Tiny stones over red crystals. Wait out the low and high eye beams before you jump across.', goal: '', slamHint: false, abilities: false, enemies: true, rows: STEPPING_STONES },
+      { name: 'Rolling Thunder', hint: 'One turtle, two ghosts, and two wall eyes. Jump the roll and low beam, and knock the ghosts down with F.', goal: '', slamHint: false, abilities: false, enemies: true, rows: ROLLING_THUNDER },
+      { name: 'Second Wind', hint: 'Take out the skeleton, then double jump up both cliffs while timing your jumps between eye beams.', goal: '', slamHint: false, abilities: true, enemies: true, rows: SECOND_WIND },
+      { name: 'Last Delivery', hint: 'Final stretch. Eyes cover the start and upper path, a ghost is chasing you, and a demon guards the altar below.', goal: '', slamHint: false, abilities: true, enemies: true, rows: LAST_DELIVERY },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
     surfaces: {
@@ -752,88 +752,86 @@ export const config = {
     /** Halaman The Almanac (menu). icon: gambar kecil di halaman (lihat scenes/almanac.ts). */
     almanac: [
       { title: 'The Relic', icon: 'relic', lines: [
-        'The relic anchors the world. You carry it in your hands.',
-        "Every seal on the road opens only to the relic's own shards.",
-        'To save the relic, you must break it.',
+        'You carry the relic through the ruins to reach the next altar.',
+        'Locked seals only react to shards broken off the relic itself.',
+        'You have to damage it to move forward, just do not break it completely.',
       ] },
       { title: 'Shards & Sockets', icon: 'shard', lines: [
-        'Jump hard into an altar stone to break off a shard (+25).',
-        'Stand by a socket and press E to place it.',
-        'A filled socket opens its bridge, its wall seal, or its floor.',
+        'Jump hard onto an altar stone to knock a shard loose (+25 damage).',
+        'Walk up to an empty socket and press E to slot the shard in.',
+        'Each filled socket opens its bridge, stone wall, or floor trapdoor.',
       ] },
       { title: 'Thrown Shards', icon: 'shard', lines: [
-        'Press F to throw a shard. It fells a skeleton or a demon in one hit.',
-        'The shard is not lost: walk over it to pick it up again.',
-        'Mind where it lands. A shard in a thorn pit costs relic to retrieve.',
+        'Press F to toss a shard forward. One hit takes down most enemies.',
+        'You never lose a thrown shard—just walk over it to pick it back up.',
+        'Be careful where you throw it. Fetching one from spikes hurts.',
       ] },
-      { title: 'Careless Cracks', icon: 'crack', lines: [
-        'Hard landings, red thorns, flying into walls, and sprinting (SHIFT)',
-        'crack the relic for nothing. That damage is wasted.',
-        'Less waste, better rank: Perfect Fracture, Clean Break, Rough Delivery.',
+      { title: 'Wasted Cracks', icon: 'crack', lines: [
+        'Heavy falls, red spikes, wall hits, and holding SHIFT to sprint',
+        'all add extra damage that does not give you a shard.',
+        'Keep wasted damage low to get a better rank at the altar.',
       ] },
       { title: 'Three Endings', icon: 'relic', lines: [
-        'Careless cracks follow you to the end of the road.',
-        'All your wasted damage, added up from Level 1, decides what the last altar',
-        'receives: a mended relic, a scarred one, or only dust.',
+        'Every wasted hit from Level 1 adds up across your whole run.',
+        'By the final altar, your total wasted damage decides the ending:',
+        'a repaired relic, a scarred one, or nothing left but dust.',
       ] },
-      { title: 'The Breaking Point', icon: 'meter', lines: [
-        'At 100 damage the relic shatters and the world collapses.',
-        'Take only the shards you need: one slam too many is fatal.',
-        'The world breaks with it: at 80, even your controls start to lag.',
+      { title: 'Breaking Point', icon: 'meter', lines: [
+        'Hit 100 damage and the relic shatters on the spot.',
+        'Count how many sockets are left—one extra slam will end the run.',
+        'Once you pass 80 damage, your movement controls start lagging.',
       ] },
       { title: 'Controls', icon: 'keys', lines: [
         'A/D or arrows: move  ·  SPACE/W: jump (hold for higher)',
-        'SHIFT: sprint (cracks the relic)  ·  E: place shard',
+        'SHIFT: sprint (or air dash)  ·  E: place shard',
         'F: throw shard  ·  R: restart level  ·  ESC: pause  ·  M: mute',
       ] },
     ],
     texts: {
       damage: 'DAMAGE',
-      scanning: 'Scanning...',
-      tooIntact: 'Too intact. The altar cannot read an unbroken relic.',
-      accepted: 'The altar reads the cracks. Relic accepted.',
-      tooDamaged: 'Too many careless cracks. The altar refuses it. Press R.',
-      shattered: 'The relic shattered. The world collapsed.',
+      scanning: 'Checking relic...',
+      tooIntact: 'No cracks yet. The altar cannot read an untouched relic.',
+      accepted: 'Relic accepted at the altar.',
+      tooDamaged: 'Too damaged to hold. Press R to try again.',
+      shattered: 'The relic broke completely.',
       levelLabel: 'LEVEL',
       clear: 'RELIC ACCEPTED',
       fail: 'SHATTERED',
       /** Ending lama: dipakai bila run tidak dihitung (dimulai dari L2/L3 lewat Level Select, run.counted false). */
-      ending: 'THE WORLD HOLDS',
-      endingLine: 'The relic rests on the altar, cracked but whole. The world stays a little broken.',
+      ending: 'DELIVERY COMPLETE',
+      endingLine: 'You made it to the last altar with the relic still holding together.',
       /**
        * Tiga ending run (run.ts, ambang di config.delivery.run.endings). tone: gold | gem | dust.
-       * relic = frame relic_states di atas panel (-1 = utuh berkilau, 5 = pecah). Desain layar dari branch
-       * delivery/endings (willsyh), disesuaikan ke Kontrak 3.
        */
       endings: {
-        mended: { name: 'MENDED', line: 'The cracks seal into gold seams. The relic is whole again.', tone: 'gold', relic: -1 },
-        scarred: { name: 'SCARRED', line: 'It holds, but the scars stay. So does the world.', tone: 'gem', relic: 3 },
-        dust: { name: 'DUST', line: 'The altar receives only dust. The world forgets what it was.', tone: 'dust', relic: 5 },
+        mended: { name: 'MENDED', line: 'Gold fills every clean crack. The relic holds strong again.', tone: 'gold', relic: -1 },
+        scarred: { name: 'SCARRED', line: 'It survived the trip, rough edges and all.', tone: 'gem', relic: 3 },
+        dust: { name: 'DUST', line: 'Too many bad hits. Only crystal dust makes it to the altar.', tone: 'dust', relic: 5 },
       },
       /** Statistik layar ending (v.run). */
       statSlams: 'Slams',
       statScars: 'Scars carried',
-      practice: 'Practice run. Start from Level 1 to earn an ending.',
+      practice: 'Practice run. Start from Level 1 to unlock an ending.',
       /** HUD Pivot 2 (abilityHud.ts): kemampuan, scar, dan layar intro. */
       abilityNames: { doubleJump: 'DOUBLE JUMP', dash: 'DASH', wallCling: 'WALL CLING' },
-      abilityHow: { doubleJump: 'SPACE again in the air', dash: 'SHIFT in the air', wallCling: '' },
+      abilityHow: { doubleJump: 'SPACE again mid-air', dash: 'SHIFT mid-air', wallCling: '' },
       abilityUnlocked: 'UNLOCKED',
-      echoNotice: 'ECHO · your wasted cracks come back for you',
+      echoNotice: 'ECHO · wasted cracks spawned a ghost',
       scar: 'SCAR',
-      scarIntro: 'Scar from the last altar: the relic starts at',
-      next: 'Press Enter for the next altar',
+      scarIntro: 'Carried over from last altar: starting damage',
+      next: 'Press Enter for next altar',
       retry: 'Press Enter or R to retry',
-      toMenu: 'Press Enter to return to the menu',
+      toMenu: 'Press Enter for menu',
       skip: 'Press Enter to skip',
       hint: 'A/D move · SHIFT sprint · SPACE jump · E place shard · F throw shard · R restart · ESC pause',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
-      criticalLag: 'THE WORLD IS FAILING · CONTROLS LAG',
+      criticalLag: 'CRITICAL · CONTROLS LAG',
       controlsLag: 'CONTROLS LAG',
-      enoughShards: 'Enough shards. One more slam shatters the relic.',
-      tooCracked: "The relic can't survive what's left. Press R.",
-      socketHint: 'Press E to place a shard',
-      socketEmpty: 'No shard. Jump hard onto an altar stone.',
+      enoughShards: 'You have enough shards. Another slam will shatter it.',
+      tooCracked: 'Too cracked to finish this stage. Press R.',
+      socketHint: 'Press E to place shard',
+      socketEmpty: 'Need a shard—slam onto an altar stone first.',
       sockets: 'SOCKETS',
       shardGain: '+1 SHARD',
       wasted: 'WASTED',
@@ -845,9 +843,9 @@ export const config = {
       statCracks: 'Cracks',
       statMargin: 'Margin',
       ranks: [
-        { maxWasted: 0, name: 'PERFECT FRACTURE', line: 'Every crack was on purpose.' },
-        { maxWasted: 10, name: 'CLEAN BREAK', line: 'Almost every crack was on purpose.' },
-        { maxWasted: 999, name: 'ROUGH DELIVERY', line: 'Fewer careless cracks, cleaner fracture. Press R to try again.' },
+        { maxWasted: 0, name: 'PERFECT FRACTURE', line: 'Zero wasted hits. Clean run.' },
+        { maxWasted: 10, name: 'CLEAN BREAK', line: 'A few bumps, still solid.' },
+        { maxWasted: 999, name: 'ROUGH DELIVERY', line: 'Made it, barely. Hit R if you want a cleaner run.' },
       ],
       slamHint: 'JUMP IN HARD',
       slamHint2: 'Hold SPACE to jump higher',

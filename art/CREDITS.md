@@ -1,24 +1,22 @@
-# Kredit aset visual
+# Visual Credits
 
-**Semua aset visual yang dipakai di Fragile Delivery digambar murni oleh tim menggunakan Piskel (piskelapp.com).** Tidak ada aset visual dari paket pihak ketiga maupun gambar AI yang dipakai dalam game.
+All sprites and UI art in Fragile Delivery were made by our team using Piskel (piskelapp.com) and Aseprite.
 
-Daftar aset yang dipakai:
+Included assets:
 
-- `courier.png` — kurir (idle, lari, lompat, jatuh, mendarat, kena).
-- `bridge_ghost.png` — jembatan tertutup `%` (4 frame 128x40, hantu berkedip).
-- `bridge_appear.png` — jembatan terbuka `&` (6 frame 128x40, muncul lalu menjadi kayu).
-- `crystal_relic.png`, `shard_altar.png`, `crystals.png` — relik, batu altar, duri.
-- `rune_wall.png`, `stone_socket.png`, `portal.png` — segel, soket, altar.
-- `skeleton.png`, `demon.png`, `fireball.png`, `turtle.png`, `ghost.png`, `eye.png` — musuh.
-- `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` — latar tiga lapis.
-- `forest_sheet.png` — panel, tombol, pembatas, dan dekorasi UI.
-- `ui_overgrown.png` — panel kayu-batu 9-slice, HUD Relic Vessel berakar, gulungan perkamen, segel ritual, dan ikon kemampuan (skrip Aseprite `art/tools/ui_overgrown_gen.lua`).
+- `courier.png` — courier animations (idle, run, jump, fall, land, hurt).
+- `bridge_ghost.png` / `bridge_appear.png` — inactive and solid bridge tiles.
+- `crystal_relic.png`, `shard_altar.png`, `crystals.png` — relic states, altar stone, and red crystal hazards.
+- `rune_wall.png`, `stone_socket.png`, `portal.png` — rune seals, stone sockets, and altar portal.
+- `skeleton.png`, `demon.png`, `fireball.png`, `turtle.png`, `ghost.png`, `eye.png` — enemies and projectiles.
+- `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` — three-layer forest background.
+- `forest_sheet.png`, `ui_overgrown.png` — menu frames, buttons, HUD vessel, parchment scroll, seals, and icons.
 
-Teks, efek partikel, dan hiasan prosedural digambar lewat kode (`src/systems/fantasy.ts`, `src/scenes/delivery/artfx.ts`). Kredit audio ada di `public/sfx/CREDITS.md`.
+Text, particles, and screen effects are drawn in code (`src/systems/fantasy.ts`, `src/scenes/delivery/artfx.ts`). For audio credits, see `public/sfx/CREDITS.md`.
 
-## Teks kredit untuk halaman itch.io / layar game
+## Credit Line (itch.io / in-game)
 
 ```
-All visual assets in Fragile Delivery were drawn by the team in Piskel (piskelapp.com).
+Art by the team (Piskel & Aseprite).
 Audio: see public/sfx/CREDITS.md
 ```
