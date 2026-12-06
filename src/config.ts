@@ -101,7 +101,7 @@ const THIN_MARGIN = [
   '#.....|..................|.....#',
   '#.....|..................|..RRR#',
   '#.....|..................|..RRR#',
-  '#P..o.|.....o..........o.|..RRR#',
+  '#P..o.|.....o.........eo.|..RRR#',
   '##..##..##..##%%%%%%%%##########',
   '##==##..##..##........##########',
   '######..##..###.......##########',
@@ -352,7 +352,7 @@ export const config = {
      */
     levels: [
       { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, abilities: false, enemies: false, rows: ALTAR_STONE },
-      { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, abilities: false, enemies: false, rows: THIN_MARGIN },
+      { name: 'Thin Margin', hint: 'A skeleton guards the far side. Its sword cracks the relic: jump over it between thrusts.', goal: '', slamHint: false, abilities: false, enemies: true, rows: THIN_MARGIN },
       { name: 'The Way Down', hint: 'The last seal is in the floor. Step into the drop gently: jumping down cracks the relic.', goal: '', slamHint: false, abilities: false, enemies: false, rows: THE_WAY_DOWN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
@@ -455,6 +455,16 @@ export const config = {
     enemies: {
       touchAdd: 6, invuln: 1, echoEvery: 10, echoMax: 3,
       chars: { patroller: 'e', drifter: 'f', sentinel: 's' },
+      /**
+       * Patroller = skeleton (art/export/skeleton.png, 12 frame 16x16 digambar 2x). Bolak-balik, berbalik di dinding
+       * atau tepi (jembatan tertutup = tepi). Kurir di depan dalam `sight` px: angkat pedang `windup` dtk (peringatan),
+       * tusuk `thrust` dtk sejauh `reach` px di depan badan sambil maju `lunge` px/dtk, pulih `recover` dtk, lalu jeda `cool` dtk.
+       * Kurir di belakang dalam `turnNear` px: skeleton berbalik. Kena = +touchAdd terbuang + terlempar (knockX/knockY; knockX di bawah wallSpeed supaya terlempar ke dinding tidak menambah retak).
+       */
+      skeleton: {
+        w: 18, h: 28, speed: 42, turnPause: 0.5, sight: 56, turnNear: 50, lunge: 80,
+        windup: 0.45, thrust: 0.22, recover: 0.4, cool: 0.9, reach: 30, knockX: 240, knockY: 330,
+      },
     },
     /** Resolusi dunia per damage minimum (dicek dari atas ke bawah). */
     lowSpec: [

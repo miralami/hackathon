@@ -131,6 +131,11 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   (Piskel, tim)**; frame kembarnya dihidupkan lewat kode di `drawCourierArt` (badan atas naik-turun 1 px saat
   diam/lari, pose mendarat/menaruh/kena dari `courierPose`). `courier_full.png` Gemini hanya cadangan.
   Bloom dimatikan selama scene delivery (`bindArt`).
+- **Musuh skeleton** (Patroller, `enemies.ts` + gambar `enemyArt.ts` dari `art/export/skeleton.png`, 12 frame 16x16):
+  karakter `e` di level ber-`enemies: true` (sekarang L2, menjaga soket terakhir di ujung jembatan). Patroli, berbalik
+  di dinding/tepi (jembatan tertutup = tepi), angkat pedang 0,45 dtk lalu tusuk; kena = +6 terbuang, terlempar, kurir
+  berkedip kebal 1 dtk. Tidak bisa diinjak; dihindari dengan melompatinya (dash prompt 12 akan membunuhnya).
+  Angka di `config.delivery.enemies.skeleton`; efek/suara lewat `enemy:hit|kill`.
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.

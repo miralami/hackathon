@@ -72,6 +72,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | Semua file Gemini di atas | **AI (Gemini)** |
 | `forest_sheet.png` (UI, portal altar, dekor jamur/tiang rune/akar/dolmen) | **Skrip berbantuan AI (Claude)** |
 | `courier.png` (kurir yang dipakai; `courier_full.png` Gemini hanya cadangan) | Tim (Piskel) |
+| `skeleton.png` (musuh skeleton L2, 12 frame 16x16: diam, jalan, tusuk, rubuh) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 
 ## Teks kredit untuk halaman itch.io / layar game
 
