@@ -80,6 +80,7 @@ lewat kode (`src/systems/fantasy.ts`). Kredit audio ada di `public/sfx/CREDITS.m
 | `eye.png` (mata laser L5, 9 frame 16x16: diam, cincin peringatan, laser, kilat, retak) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `crystals.png` (duri `^` = gugus kristal merah, 2 frame 32x32 berkilau) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 | `forest_bg.png`, `swamp_bg.png`, `ferns_fg.png` (latar 3 lapis yang dipakai; `parallax_*` Gemini dan `bg_flat.png` hanya cadangan) | Tim |
+| `rune_wall.png` (segel `|` = tiang rune 32x256), `portal.png` (altar = portal 8 frame 32x48) | **Belum dicatat: isi pembuat/sumber + lisensi sebelum submit** |
 
 ## Teks kredit untuk halaman itch.io / layar game
 

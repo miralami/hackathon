@@ -7,6 +7,7 @@ import type { TileMap } from '../../systems/tilemap'
 import type { Rect } from '../../systems/collision'
 import { drawBridgeTile, drawPortal } from './artfx'
 import { drawLayeredBackground } from './backgroundArt'
+import { drawPortalArt, drawRuneSeal } from './runeArt'
 import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gHangMoss, gRelic, gRelicState, gTile } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
@@ -137,6 +138,7 @@ export function drawTileArt(g: CanvasRenderingContext2D, map: TileMap, ch: strin
     frame(g, IMG.crystals, Math.floor(t * 2 + c * 0.7) % 2, 32, 32, x + s / 2 - 16, y + s - 32, c % 2 === 1)
     return true
   }
+  if (drawRuneSeal(g, map, ch, x, y, s)) return true
   if (gTile(g, map, ch, x, y, s, t)) return true
   if (drawBridgeTile(g, map, ch, x, y, s, t)) return true
   const i = tileIndex(map, ch, Math.round(x / s), Math.round(y / s))
@@ -302,6 +304,7 @@ export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facin
 
 // ---- altar (132x104; idle 0, scan 1, accept 2, reject 3) ----
 export function drawAltarArt(g: CanvasRenderingContext2D, r: ReceiverState, t: number): boolean {
+  if (drawPortalArt(g, r, t)) return true
   if (gAltar(g, r, t)) return true
   if (!ready(IMG.altar)) return false
   let i = 0
