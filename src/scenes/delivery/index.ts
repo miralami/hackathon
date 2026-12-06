@@ -100,14 +100,14 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.level = loadLevel(index)
     const cs = restingSpawn(this.level.courier, D.courier.h)
     this.courier = makePlatformBody(cs.x, cs.y, D.courier.w, D.courier.h)
-    this.relic = makeRelic()
-    this.artifactState = 'PRISTINE'
     this.receiver = makeReceiver(this.level.receiver)
     this.sockets = findSockets(this.level.map)
     this.abilities = makeAbilities(def.abilities)
     this.enemies = spawnEnemies(this.level.map, def.enemies)
     this.loose = []
-    enterLevel(this.run, this.sockets.length, def.enemies)
+    // Scar dari level sebelumnya = damage awal relik (bukan terbuang); R mengulang dengan scar yang sama.
+    this.relic = { ...makeRelic(), damage: enterLevel(this.run, this.sockets.length, def.enemies) }
+    this.artifactState = getArtifactState(this.relic.damage)
     this.warning = false
     this.nearSocket = null
     this.lag = new InputLag()
