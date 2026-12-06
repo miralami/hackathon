@@ -92,7 +92,7 @@ src/
 - **Global update**: `particles`, `tweens`, `juice`, `warpGrid`, `postfx` di-update `main.ts`.
   Scene cukup `particles.render(ctx)` dan `warpGrid.render(...)` bila dipakai.
 - **Langganan event**: subscribe di `enter`, unsubscribe di `exit` (pola GameScene).
-- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery di tanah, dash Pivot 2 di udara), E (twist), M (mute), 1..5 (demo
+- **Tombol terpakai**: WASD/panah, Space, klik, Shift (dash arena, sprint delivery di tanah, dash Pivot 2 di udara), E (twist arena, pasang kepingan delivery), F (lempar kepingan delivery), M (mute), 1..5 (demo
   modifier), G/Esc (platformer), Esc/P (pause delivery), H (dev: hitbox).
 
 ## Game jam: Fragile Delivery (`src/scenes/delivery/`)
@@ -142,6 +142,10 @@ Sentinel) dan tile baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Kon
   Demon juga menembakkan **bola api** (`fireball.ts`, gambar `art/export/fireball.png`, angka `config.delivery.enemies.fireball`)
   bila kurir sejajar di depan di luar jangkauan semburan (sampai 270 px): buka mulut 0,5 dtk, bola api lurus 190 px/dtk,
   meledak di tile padat atau kurir (+6), maks satu di layar, jeda 2,4 dtk. Melintasi jembatan tertutup; dihindari dengan melompat.
+- **Lempar kepingan (F, `throw.ts`, gambar `shardArt.ts`, angka `config.delivery.throw`)**: kepingan dari tas terbang
+  ke arah hadap dengan gravitasi dan merubuhkan musuh yang dikenainya (`killEnemy`). Kepingan tidak hilang: ia
+  jatuh/tergeletak dan dipungut lagi dengan menyentuhnya (setelah 0,35 dtk), jadi tidak pernah memaksa banting ke-4.
+  Kepingan lepas dihitung milik kurir untuk peringatan relik. Event `shard:throw|pickup`.
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
 - **Retak mengubah dunia**: CRACKED (50+) warna bergeser ke ungu + irisan glitch, CRITICAL (80+) lebih kuat, layar
   bergetar, dan **input gerak tertunda 0,12 dtk** (`lag.ts`, aturan) dengan penanda "CONTROLS LAG" di HUD.

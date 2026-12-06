@@ -25,6 +25,9 @@ export interface GameEvents {
   /** Pivot: kepingan relik. shards = jumlah di tas setelah event. */
   'shard:gain': { shards: number; damage: number; x: number; y: number }
   'shard:place': { socket: number; x: number; y: number }
+  /** Kepingan dilempar (F, throw.ts) dan dipungut lagi. shards = jumlah di tas setelah event. */
+  'shard:throw': { x: number; y: number }
+  'shard:pickup': { shards: number; x: number; y: number }
   'seal:open': { socket: number }
   'relic:warning': { reason: string }
   /** Pivot 2 (Kontrak 3). Kemampuan dari retak (abilities.ts); terbuka saat damage >= ambang. */

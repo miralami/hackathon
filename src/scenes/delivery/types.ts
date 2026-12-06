@@ -5,6 +5,7 @@ import type { Enemy } from './enemies'
 import type { DeliveryLevel } from './level'
 import type { ReceiverState } from './receiver'
 import type { RunState } from './run'
+import type { LooseShard } from './throw'
 import type { Socket } from './seals'
 
 /** Pemilik: Lead (#1). Kontrak data antara index.ts dan render/hud/screens. */
@@ -57,6 +58,8 @@ export interface DeliveryView {
   readonly abilities: Readonly<AbilityState>
   /** Pivot 2: musuh di level (enemies.ts). */
   readonly enemies: readonly Enemy[]
+  /** Kepingan yang dilempar (F) dan belum dipungut (throw.ts). */
+  readonly loose: readonly LooseShard[]
   /** Pivot 2: par level, scar awal, waste run, dan ending (run.ts). */
   readonly run: Readonly<RunState>
 }

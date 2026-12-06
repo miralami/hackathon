@@ -14,7 +14,7 @@ import type { Fireball } from './fireball'
  * menyerang bila kurir di depan: skeleton menusuk sambil maju, demon menyembur api lebih jauh tanpa maju.
  * Demon juga menembakkan bola api (fireball.ts) bila kurir sejajar di depan tetapi di luar jangkauan semburan.
  * Sentuhan atau tusukan: +touchAdd terbuang lewat hurt(), kurir terlempar, skeleton tidak bisa mengenai lagi
- * selama `invuln` dtk. Tidak bisa diinjak; dash (prompt 12) membunuhnya.
+ * selama `invuln` dtk. Tidak bisa diinjak; rubuh oleh kepingan yang dilempar (F, throw.ts) atau dash (prompt 12).
  * Belum: Drifter, Sentinel, Echo (prompt 13).
  */
 export type EnemyKind = 'patroller' | 'demon' | 'drifter' | 'sentinel'
@@ -108,6 +108,12 @@ export function stepEnemies(list: Enemy[], map: TileMap, b: PlatformBody, relic:
   return ev
 }
 
+/** Musuh rubuh (dash atau kepingan yang dilempar, throw.ts): berhenti menyerang, animasi rubuh. */
+export function killEnemy(e: Enemy): void {
+  e.alive = false
+  setMode(e, 'dead')
+}
+
 function setMode(e: Enemy, mode: EnemyMode): void {
   e.mode = mode
   e.t = 0
@@ -181,8 +187,7 @@ function touch(e: Enemy, b: PlatformBody, relic: Relic, dashing: boolean, dx: nu
   const x = b.x + b.w / 2
   const y = b.y + b.h / 2
   if (dashing) {
-    e.alive = false
-    setMode(e, 'dead')
+    killEnemy(e)
     return { type: 'kill', kind: e.kind, add: 0, x, y }
   }
   return strike(e, b, relic, Math.sign(dx) || e.dir)

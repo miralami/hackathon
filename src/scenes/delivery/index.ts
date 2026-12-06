@@ -16,6 +16,8 @@ import { before, getArtifactState, launching, makeRelic, outOfView, placeAt, rel
 import type { Relic } from './artifact'
 import { bindEffects } from './effects'
 import { spawnEnemies, stepEnemies } from './enemies'
+import { ownedShards, stepThrow } from './throw'
+import type { LooseShard } from './throw'
 import type { Enemy } from './enemies'
 import { drawHud } from './hud'
 import { levelCount, loadLevel } from './level'
@@ -56,6 +58,8 @@ export class DeliveryScene implements Scene, DeliveryView {
   nearSocket: Socket | null = null
   abilities: AbilityState = makeAbilities(false)
   enemies: Enemy[] = []
+  /** Kepingan yang dilempar (F) dan belum dipungut lagi. */
+  loose: LooseShard[] = []
   run: RunState
   private world = new WorldRenderer()
   private unbind: Array<() => void> = []
@@ -101,6 +105,7 @@ export class DeliveryScene implements Scene, DeliveryView {
     this.sockets = findSockets(this.level.map)
     this.abilities = makeAbilities(def.abilities)
     this.enemies = spawnEnemies(this.level.map, def.enemies)
+    this.loose = []
     enterLevel(this.run, this.sockets.length, def.enemies)
     this.warning = false
     this.nearSocket = null
@@ -182,6 +187,10 @@ export class DeliveryScene implements Scene, DeliveryView {
     const foe = stepEnemies(this.enemies, this.level.map, b, this.relic, this.abilities.dashT > 0, dt)
     if (foe?.type === 'hit') events.emit('enemy:hit', foe)
     else if (foe) events.emit('enemy:kill', foe)
+    const thr = stepThrow(this.loose, this.relic, b, this.facing, input.wasPressed('KeyF'), this.level.map, this.enemies, dt)
+    if (thr.thrown) events.emit('shard:throw', thr.thrown)
+    for (const e of thr.kills) events.emit('enemy:kill', { kind: e.kind, x: e.x + e.w / 2, y: e.y + e.h / 2 })
+    if (thr.picked) events.emit('shard:pickup', { shards: this.relic.shards, ...thr.picked })
     for (const id of unlockAbilities(this.abilities, this.relic.damage)) events.emit('ability:unlock', { id })
 
     const c = centerOf(b)
@@ -212,10 +221,12 @@ export class DeliveryScene implements Scene, DeliveryView {
 
   private checkWarning(): void {
     const empty = this.sockets.filter((s) => !s.filled).length
-    const short = relicShort(this.relic, empty)
+    // Kepingan yang tergeletak (dilempar) tetap milik kurir: tidak memicu peringatan.
+    const owned = { ...this.relic, shards: ownedShards(this.relic, this.loose) }
+    const short = relicShort(owned, empty)
     if (short && !this.warning) events.emit('relic:warning', { reason: this.sockets.length ? config.delivery.texts.noRelic : config.delivery.texts.tooCracked })
     this.warning = short
-    this.enough = slamShatters(this.relic, empty)
+    this.enough = slamShatters(owned, empty)
   }
 
   private syncState(): void {
