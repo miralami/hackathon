@@ -205,7 +205,18 @@ export const config = {
     debugLink: 'LINK',
     tutorial: 'TUTORIAL',
     /** Baris petunjuk di bawah menu judul. */
-    menuHint: 'Click to focus  ·  Enter to play  ·  M to mute',
+    menuHint: 'Click to focus  ·  Up/Down + Enter to choose  ·  M to mute',
+    levels: 'LEVELS',
+    almanac: 'ALMANAC',
+    back: 'BACK',
+    levelsTitle: 'CHOOSE AN ALTAR',
+    levelsHint: 'Left/Right choose  ·  Enter play  ·  Esc back',
+    locked: 'LOCKED',
+    lockedLine: 'Deliver the previous relic first.',
+    notDelivered: 'Not delivered yet',
+    bestWasted: 'Best: wasted',
+    almanacTitle: 'THE ALMANAC',
+    almanacHint: 'Left/Right turn page  ·  Esc back',
     /** Kredit aset gambar (lihat art/CREDITS.md). */
     credits: 'Art: Legacy Fantasy - High Forest by Anokolisa  ·  Pixel Art Assets by JedimeisterX / Pixel-Deck.com',
     platformHint: 'A/D: gerak  ·  W / SPACE: lompat  ·  G: balik gravitasi  ·  ESC: menu',
@@ -421,6 +432,34 @@ export const config = {
       sealDark: '#2a1f45',
       wasted: '#ff6b6b',
     },
+    /** Halaman The Almanac (menu). icon: gambar kecil di halaman (lihat scenes/almanac.ts). */
+    almanac: [
+      { title: 'The Relic', icon: 'relic', lines: [
+        'The relic anchors the world. You carry it in your bag.',
+        "Every seal on the road opens only to the relic's own shards.",
+        'To save the relic, you must break it.',
+      ] },
+      { title: 'Shards & Sockets', icon: 'shard', lines: [
+        'Jump hard into an orange altar stone to break off a shard (+25).',
+        'Stand by a socket and press E to place it.',
+        'A filled socket opens its bridge, its wall seal, or its floor.',
+      ] },
+      { title: 'Careless Cracks', icon: 'crack', lines: [
+        'Hard landings, red thorns, flying into walls, and sprinting (SHIFT)',
+        'crack the relic for nothing. That damage is wasted.',
+        'Less waste, better rank: Perfect Fracture, Clean Break, Rough Delivery.',
+      ] },
+      { title: 'The Breaking Point', icon: 'meter', lines: [
+        'At 100 damage the relic shatters and the world collapses.',
+        'Take only the shards you need: one slam too many is fatal.',
+        'The more it cracks, the more the world breaks with it.',
+      ] },
+      { title: 'Controls', icon: 'keys', lines: [
+        'A/D or arrows: move  ·  SPACE/W: jump (hold for higher)',
+        'SHIFT: sprint (cracks the relic)  ·  E: place shard',
+        'R: restart level  ·  ESC: menu  ·  M: mute',
+      ] },
+    ],
     texts: {
       damage: 'DAMAGE',
       scanning: 'Scanning...',

@@ -32,7 +32,10 @@ src/
     audio.ts         sfx sintetis + pitch, musik arpeggio, mute tersimpan
     collision, tween, ui, modifiers, resources, recorder, link   (lihat tabel)
   scenes/
-    menu.ts          judul Fragile Delivery, PLAY, SOUND (demo platformer tidak lagi di menu)
+    menu.ts          judul Fragile Delivery: PLAY, LEVELS, ALMANAC, SOUND (fokus keyboard atas/bawah + Enter)
+    levelselect.ts   pilih level terbuka + peringkat terbaik (progres: delivery/progress.ts, localStorage)
+    almanac.ts       aturan permainan per halaman (teks di config.delivery.almanac)
+    backdrop.ts      latar layar menu bersama
     game/            DEMO arena survival (boleh dihapus/diganti saat tema keluar)
       index.ts       GameScene: orkestrasi update + urutan render
       context.ts     tipe GameCtx / Enemy / Bullet / Gem
