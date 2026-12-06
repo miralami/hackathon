@@ -10,9 +10,8 @@ src/systems/uiArt.ts, src/scenes/delivery/art.ts, PROMPT_GEMINI_SPRITES.md, PROM
 KEADAAN SEKARANG
 - PR #20 (branch ui/forest-sheet) mengganti UI ke forest_sheet.png lewat src/systems/uiArt.ts:
   panel kayu (frame), tombol batu (button), divider sulur, sudut layar, lumut menggantung.
-  Fallback prosedural di fantasy.ts tetap ada. Belum di-merge karena aset AI perlu persetujuan
-  pemegang peran Art (#4). Mulai dari branch itu: git fetch, checkout ui/forest-sheet, lalu buat
-  branch baru art/full-reskin dari sana (jangan menunggu merge).
+  Fallback prosedural di fantasy.ts tetap ada. Sudah di-merge ke main. Mulai dari main terbaru:
+  git pull, lalu buat branch baru art/full-reskin.
 - art/export/forest_sheet.png (480x270, transparan) dibuat skrip art/tools/forest_sheet_ref.lua.
   Isinya kurir 6 pose, dunia, relik, UI. Dunia/kurir/relik BELUM dipasang ke game.
 - art/raw/raw (1..6).jpg adalah hasil Gemini dari PROMPT_GEMINI_SPRITES.md. Semuanya JPG (ada
@@ -112,6 +111,6 @@ SELESAI BILA
   pink, tidak blur, semua state soket/jembatan/segel/altar terbaca, nol error konsol, FPS tidak
   turun berarti.
 - Screenshot tiap level dan tiap layar UI dilampirkan di PR.
-- PR ke main dari art/full-reskin (berbasis ui/forest-sheet), dengan catatan di atas: semua aset
+- PR ke main dari art/full-reskin, dengan catatan di atas: semua aset
   ini AI-made, butuh persetujuan peran Art (#4) sebelum merge (RENCANA.md keputusan no. 2).
 ```
