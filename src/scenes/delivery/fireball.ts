@@ -27,9 +27,9 @@ export function makeFireball(x: number, y: number, dir: number): Fireball {
 }
 
 /**
- * Satu langkah. 'hit' = mengenai kurir di frame ini (lalu meledak); 'gone' = ledakan selesai / keluar peta.
+ * Satu langkah. 'hit' = mengenai kurir di frame ini (lalu meledak); 'wall' = mengenai dinding; 'gone' = selesai.
  */
-export function stepFireball(f: Fireball, map: TileMap, b: PlatformBody, dt: number): 'hit' | 'gone' | null {
+export function stepFireball(f: Fireball, map: TileMap, b: PlatformBody, dt: number): 'hit' | 'wall' | 'gone' | null {
   const F = config.delivery.enemies.fireball
   f.t += dt
   if (f.boomT >= 0) {
@@ -41,7 +41,7 @@ export function stepFireball(f: Fireball, map: TileMap, b: PlatformBody, dt: num
   if (f.x < 0 || f.x > map.cols * map.size || f.t > F.life) return 'gone'
   if (solidAt(map, f.x + f.dir * h, f.y)) {
     f.boomT = 0
-    return null
+    return 'wall'
   }
   if (f.x + h > b.x && f.x - h < b.x + b.w && f.y + h > b.y && f.y - h < b.y + b.h) {
     f.boomT = 0

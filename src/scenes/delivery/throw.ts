@@ -5,6 +5,7 @@ import type { TileMap } from '../../systems/tilemap'
 import type { Relic } from './artifact'
 import { killEnemy, tuneOf } from './enemies'
 import type { Enemy } from './enemies'
+import { pushCue } from './spirits'
 
 /**
  * Pemilik: Lead (#1). F = lempar kepingan dari tas ke arah hadap (angka di config.delivery.throw).
@@ -26,6 +27,7 @@ export interface LooseShard {
 /** Kejadian satu frame untuk dipancarkan index.ts. */
 export interface ThrowStep {
   thrown: { x: number; y: number } | null
+  landed: { x: number; y: number } | null
   kills: Enemy[]
   picked: { x: number; y: number } | null
 }
@@ -36,7 +38,7 @@ const HALF = 5
 export function stepThrow(loose: LooseShard[], relic: Relic, b: PlatformBody, facing: number, pressed: boolean,
   map: TileMap, enemies: Enemy[], dt: number): ThrowStep {
   const T = config.delivery.throw
-  const out: ThrowStep = { thrown: null, kills: [], picked: null }
+  const out: ThrowStep = { thrown: null, landed: null, kills: [], picked: null }
   if (pressed && relic.shards > 0) {
     relic.shards--
     const x = b.x + b.w / 2 + facing * 10
@@ -72,6 +74,7 @@ function fly(s: LooseShard, map: TileMap, enemies: Enemy[], out: ThrowStep, dt: 
     s.vx = 0
     s.vy = 0
     s.rest = true
+    out.landed = { x: s.x, y: s.y }
     return
   }
   if (s.vy < 0 && solidAt(map, s.x, ny - HALF)) s.vy = 0
@@ -82,6 +85,8 @@ function fly(s: LooseShard, map: TileMap, enemies: Enemy[], out: ThrowStep, dt: 
     if (!tuneOf(e.kind).armored) {
       killEnemy(e)
       out.kills.push(e)
+    } else {
+      pushCue(e, 'bounce')
     }
     s.vx = -s.vx * T.bounce
     s.vy = -T.lift * 0.8

@@ -13,7 +13,7 @@ import type { Enemy, EnemyEvent } from './enemies'
  * cincin merah + garis bidik `charge` -> laser `fire` dtk lurus sampai tile padat pertama. Hanya laser yang
  * melukai. Mata ke-n mulai terlambat n x `stagger` dtk supaya tidak menembak bersamaan. Keduanya rubuh oleh lemparan.
  */
-export type SpiritCue = 'charge' | 'fire' | 'dash'
+export type SpiritCue = 'charge' | 'fire' | 'dash' | 'bounce' | 'crash' | 'boom'
 
 /** Aba-aba serangan frame ini; index.ts mengosongkannya lewat drainCues() dan memancarkan 'enemy:cue'. */
 const cues: Array<{ kind: string; cue: SpiritCue; x: number; y: number }> = []
@@ -22,9 +22,11 @@ export function drainCues(): Array<{ kind: string; cue: SpiritCue; x: number; y:
   return cues.splice(0, cues.length)
 }
 
-function cue(e: Enemy, c: SpiritCue): void {
+export function pushCue(e: Enemy, c: SpiritCue): void {
   cues.push({ kind: e.kind, cue: c, x: e.x + e.w / 2, y: e.y + e.h / 2 })
 }
+
+const cue = pushCue
 
 export function spawnSpirits(map: TileMap): Enemy[] {
   const E = config.delivery.enemies

@@ -240,6 +240,138 @@ function glitch(len = 0.32, gain = 0.5) {
   return mix(out, blip)
 }
 
+/** Arwah beraura: rintihan D minor (F4 -> A3) dua sine sedikit detuned + napas udara. */
+function ghostWail(len = 0.65, gain = 0.55) {
+  const n = Math.round(len * SR)
+  const out = new Float32Array(n)
+  let p1 = 0, p2 = 0
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const u = t / len
+    const f = F4 * Math.pow(A3 / F4, u)
+    const trem = 0.8 + 0.2 * Math.sin(TAU * 6.5 * t)
+    p1 += (TAU * f) / SR
+    p2 += (TAU * (f * 1.008)) / SR
+    const env = Math.sin(Math.PI * Math.min(1, u)) ** 1.3
+    out[i] = (Math.sin(p1) * 0.6 + Math.sin(p2) * 0.4) * env * trem * gain
+  }
+  const breath = biquad(noise(n, 41), 'bp', 1200, 1.4)
+  for (let i = 0; i < n; i++) breath[i] *= Math.sin(Math.PI * (i / n)) * 0.22
+  return mix(out, breath)
+}
+
+/** Arwah menerjang: desau angin spektral + nada turun D5 -> F3. */
+function ghostSwoosh(len = 0.5, gain = 0.6) {
+  const n = Math.round(len * SR)
+  const out = new Float32Array(n)
+  let p = 0
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const u = t / len
+    const f = D5 * Math.pow(174.61 / D5, u)
+    p += (TAU * f) / SR
+    const env = Math.min(1, t / 0.02) * Math.exp(-t / 0.18)
+    out[i] = Math.sin(p) * env * gain * 0.65
+  }
+  const wind = biquad(noise(n, 47), 'bp', 1800, 1.1)
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    wind[i] *= Math.min(1, t / 0.025) * Math.exp(-t / 0.16) * 0.6
+  }
+  return mix(out, wind)
+}
+
+/** Mata mengisi laser: dengung harmonik kristal D minor naik (D4 -> A5 + D3 -> A4), tanpa square/saw. */
+function laserHumRise(len = 0.82, gain = 0.55) {
+  const n = Math.round(len * SR)
+  const out = new Float32Array(n)
+  let p1 = 0, p2 = 0, p3 = 0
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const u = t / len
+    const f1 = D4 * Math.pow(880 / D4, u * u)
+    const f2 = D3 * Math.pow(A4 / D3, u * u)
+    p1 += (TAU * f1) / SR
+    p2 += (TAU * f2) / SR
+    p3 += (TAU * (f1 * 1.5)) / SR
+    const env = Math.min(1, u / 0.15) * (0.35 + 0.65 * u) * Math.min(1, (len - t) / 0.04)
+    const tri = (2 / Math.PI) * Math.asin(Math.sin(p2))
+    out[i] = (Math.sin(p1) * 0.55 + tri * 0.35 + Math.sin(p3) * 0.12) * env * gain
+  }
+  return out
+}
+
+/** Mata menembak laser: berkas resonan A5 + A4 berdetak + desis kristal terfilter (0.55 dtk). */
+function laserBeam(len = 0.6, gain = 0.6) {
+  const n = Math.round(len * SR)
+  const out = new Float32Array(n)
+  let p1 = 0, p2 = 0, p3 = 0
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    p1 += (TAU * (880 - 6 * (t / len))) / SR
+    p2 += (TAU * (440 + 5 * (t / len))) / SR
+    p3 += (TAU * 293.66) / SR
+    const env = Math.min(1, t / 0.008) * (t < 0.45 ? 1 : Math.max(0, (len - t) / (len - 0.45)))
+    const tri = (2 / Math.PI) * Math.asin(Math.sin(p2))
+    out[i] = (Math.sin(p1) * 0.5 + tri * 0.4 + Math.sin(p3) * 0.25) * env * gain
+  }
+  const hiss = biquad(noise(n, 53), 'bp', 4200, 1.8)
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const env = Math.min(1, t / 0.006) * (t < 0.45 ? 0.38 : Math.max(0, (len - t) / (len - 0.45)) * 0.38)
+    hiss[i] *= env
+  }
+  return mix(out, hiss)
+}
+
+/** Semburan api demon: derau bandpass hangat + geraman rendah D2/A2 (tanpa square/saw). */
+function fireRoar(len = 0.55, gain = 0.65) {
+  const n = Math.round(len * SR)
+  const raw = noise(n, 61)
+  const body = biquad(raw, 'bp', 520, 0.8)
+  const crackle = biquad(noise(n, 67), 'bp', 2800, 1.5)
+  const out = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const u = t / len
+    const env = Math.min(1, t / 0.03) * Math.min(1, (len - t) / 0.14)
+    const growl = Math.sin(TAU * 73.42 * t) * 0.28 + Math.sin(TAU * 110 * t) * 0.16
+    const flick = 0.7 + 0.3 * Math.sin(TAU * 18 * t)
+    out[i] = (body[i] * 1.4 + crackle[i] * 0.45 * flick + growl) * env * gain
+  }
+  return out
+}
+
+/** Bola api meluncur: nyala cepat + desau naik. */
+function fireWhoosh(len = 0.38, gain = 0.6) {
+  const n = Math.round(len * SR)
+  const bp = biquad(noise(n, 71), 'bp', 1100, 0.9)
+  const out = new Float32Array(n)
+  let p = 0
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const u = t / len
+    p += (TAU * (146.83 + 220 * (1 - u))) / SR
+    const env = Math.min(1, t / 0.015) * Math.exp(-t / 0.13)
+    out[i] = (bp[i] * 1.1 + Math.sin(p) * 0.35) * env * gain
+  }
+  return out
+}
+
+/** Ledakan bola api: dentuman rendah + letupan api terfilter. */
+function fireBoom(len = 0.45, gain = 0.65) {
+  const n = Math.round(len * SR)
+  const lo = biquad(noise(n, 79), 'lp', 680, 0.7)
+  const hi = biquad(noise(n, 83), 'bp', 2200, 1.2)
+  const out = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const t = i / SR
+    const env = Math.min(1, t / 0.005) * Math.exp(-t / 0.14)
+    out[i] = (lo[i] * 1.3 + hi[i] * 0.35 * Math.exp(-t / 0.08)) * env * gain
+  }
+  return out
+}
+
 // ------------------------------------------------- jendela rekaman CC0 (detik)
 const CUT = {
   glassBreak: [0.28, 1.5],
@@ -276,6 +408,13 @@ const synth = {
   taiko: () => taiko(73.4, 0.9, 0.6),
   shimmer: () => shimmer(1.4, 0.45),
   glitch: () => glitch(0.32, 0.55),
+  ghostWail: () => ghostWail(0.65, 0.55),
+  ghostSwoosh: () => ghostSwoosh(0.5, 0.6),
+  laserHumRise: () => laserHumRise(0.82, 0.55),
+  laserBeam: () => laserBeam(0.6, 0.6),
+  fireRoar: () => fireRoar(0.55, 0.65),
+  fireWhoosh: () => fireWhoosh(0.38, 0.6),
+  fireBoom: () => fireBoom(0.45, 0.65),
 }
 
 // ------------------------------------------------------------------ spesifikasi
@@ -306,6 +445,84 @@ const SFX = [
   {
     name: 'ambient', len: 40, tail: 0, wet: 0.45, stereo: true, music: true,
     layers: [['drone', 0, 0.55, 0, -0.1], ['choirPad', 0, 0.5, 0, 0.1], ['choir', 8, 0.35, 0, 0], ['bellD4', 12, 0.22, 0, -0.3], ['choir', 20, 0.3, 0, 0], ['bellA4', 26, 0.2, 0, 0.3], ['bellD5', 33, 0.16, 0, 0]],
+  },
+  // Musuh L4-L5: kura-kura batu (windup, roll, armored bounce), arwah (charge, dash), mata/laser (charge, fire).
+  {
+    name: 'turtleWindup', len: 0.55, tail: 0.12, wet: 0.18,
+    layers: [['stoneThud', 0, 0.75, -5], ['scrape', 0.03, 0.55, -4], ['stoneThud', 0.16, 0.42, 2], ['stoneThud', 0.30, 0.48, 3], ['stoneThud', 0.43, 0.55, 4]],
+  },
+  {
+    name: 'turtleRoll', len: 1.25, tail: 0.25, wet: 0.24,
+    layers: [['taiko', 0, 0.55, 0], ['sub', 0, 0.45, 0], ['scrape', 0, 0.65, -7], ['step', 0.18, 0.6, -6], ['step', 0.36, 0.62, -5], ['step', 0.54, 0.58, -6], ['scrape', 0.45, 0.55, -9], ['step', 0.72, 0.55, -7], ['step', 0.90, 0.5, -6]],
+  },
+  {
+    name: 'turtleBounce', len: 0.36, tail: 0.12, wet: 0.2,
+    layers: [['stoneThud', 0, 0.85, 4], ['shardBounce', 0.01, 0.65, 3], ['bellDing', 0.02, 0.35, -2]],
+  },
+  {
+    name: 'ghostCharge', len: 0.62, tail: 0.25, wet: 0.45,
+    layers: [['ghostWail', 0, 0.85, 0], ['cloth', 0.05, 0.35, -4], ['gongFar', 0.04, 0.25, 2]],
+  },
+  {
+    name: 'ghostDash', len: 0.48, tail: 0.22, wet: 0.38,
+    layers: [['ghostSwoosh', 0, 0.9, 0], ['cloth', 0, 0.55, 4], ['gongFar', 0.03, 0.28, 3]],
+  },
+  {
+    name: 'laserCharge', len: 0.82, tail: 0.15, wet: 0.32,
+    layers: [['laserHumRise', 0, 0.85, 0], ['shimmer', 0.04, 0.32, 2], ['bellDing', 0.58, 0.28, 5]],
+  },
+  {
+    name: 'laserFire', len: 0.60, tail: 0.28, wet: 0.35,
+    layers: [['laserBeam', 0, 0.88, 0], ['sub', 0, 0.5, 0], ['stoneThud', 0, 0.55, 2], ['gongFar', 0.02, 0.28, 5]],
+  },
+  // Lanjutan SFX lengkap: skeleton, demon & bola api, tabrak kura-kura, lempar/mendarat kepingan, enemyKill, kemampuan Pivot 2.
+  {
+    name: 'skeletonWindup', len: 0.40, tail: 0.10, wet: 0.18,
+    layers: [['scrape', 0, 0.52, 6], ['shardBounce', 0.04, 0.55, -5], ['shardBounce', 0.19, 0.58, -3]],
+  },
+  {
+    name: 'skeletonThrust', len: 0.30, tail: 0.12, wet: 0.18,
+    layers: [['cloth', 0, 0.75, 7], ['glassHit', 0.02, 0.42, 6], ['step', 0, 0.55, 2]],
+  },
+  {
+    name: 'demonBreath', len: 0.56, tail: 0.18, wet: 0.3,
+    layers: [['fireRoar', 0, 0.9, 0], ['cloth', 0, 0.5, -6], ['taiko', 0, 0.48, 0]],
+  },
+  {
+    name: 'fireballCast', len: 0.38, tail: 0.14, wet: 0.24,
+    layers: [['fireWhoosh', 0, 0.85, 0], ['cloth', 0.01, 0.45, 2], ['sub', 0, 0.35, 0]],
+  },
+  {
+    name: 'fireballBoom', len: 0.44, tail: 0.20, wet: 0.32,
+    layers: [['fireBoom', 0, 0.88, 0], ['stoneThud', 0, 0.7, -4], ['sub', 0, 0.5, 0], ['gongFar', 0.02, 0.26, -6]],
+  },
+  {
+    name: 'turtleCrash', len: 0.52, tail: 0.24, wet: 0.26,
+    layers: [['stoneThud', 0, 0.9, -6], ['taiko', 0, 0.6, 0], ['sub', 0, 0.5, 0], ['bellD4', 0.06, 0.26, 0]],
+  },
+  {
+    name: 'shardThrow', len: 0.26, tail: 0.10, wet: 0.14,
+    layers: [['cloth', 0, 0.55, 6], ['shardBounce', 0.01, 0.55, 5], ['bellDing', 0.02, 0.28, 7]],
+  },
+  {
+    name: 'shardLand', len: 0.24, tail: 0.10, wet: 0.14,
+    layers: [['shardBounce', 0, 0.72, 0], ['stoneThud', 0, 0.45, 6]],
+  },
+  {
+    name: 'enemyKill', len: 0.48, tail: 0.22, wet: 0.3,
+    layers: [['glassBreak', 0, 0.65, -4], ['stoneThud', 0, 0.7, -2], ['gongFar', 0.02, 0.32, -2], ['sub', 0, 0.42, 0]],
+  },
+  {
+    name: 'abilityUnlock', len: 0.90, tail: 0.38, wet: 0.42,
+    layers: [['shimmer', 0, 0.55, 0], ['bellD5', 0.02, 0.5, 0], ['bellA4', 0.1, 0.38, 0], ['sub', 0, 0.3, 0]],
+  },
+  {
+    name: 'abilityDoubleJump', len: 0.30, tail: 0.12, wet: 0.2,
+    layers: [['cloth', 0, 0.6, 5], ['bellD6', 0.01, 0.28, 0]],
+  },
+  {
+    name: 'abilityDash', len: 0.34, tail: 0.14, wet: 0.24,
+    layers: [['ghostSwoosh', 0, 0.65, 0], ['cloth', 0, 0.6, 7], ['sub', 0, 0.3, 0]],
   },
 ]
 

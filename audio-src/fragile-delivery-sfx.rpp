@@ -139,6 +139,44 @@
   MARKER 21 38.82 "" 1
   MARKER 22 39.42 ambient 1 0 1 R {32F4E4FD-683E-4133-8E2C-B53A4722C17A} 0 1
   MARKER 22 79.42 "" 1
+  MARKER 23 80.5 turtleWindup 1 0 1 R {07C166F2-137B-445B-94EC-BDA5FE2C5856} 0 1
+  MARKER 23 81.17 "" 1
+  MARKER 24 81.77 turtleRoll 1 0 1 R {8C0BCA90-13D9-4ACB-B2D2-189EB5CEA07F} 0 1
+  MARKER 24 83.27 "" 1
+  MARKER 25 83.87 turtleBounce 1 0 1 R {B77023CB-9CC9-4DB7-AA83-C165E82B1B8A} 0 1
+  MARKER 25 84.35 "" 1
+  MARKER 26 84.95 ghostCharge 1 0 1 R {7DAF2BF7-2642-4FB6-A476-452C0556261B} 0 1
+  MARKER 26 85.82 "" 1
+  MARKER 27 86.42 ghostDash 1 0 1 R {EBEDB218-F6B2-4AD4-82A0-8FF8E2297982} 0 1
+  MARKER 27 87.12 "" 1
+  MARKER 28 87.72 laserCharge 1 0 1 R {70E2C09F-CA1F-4400-9751-B134B60E16AF} 0 1
+  MARKER 28 88.69 "" 1
+  MARKER 29 89.29 laserFire 1 0 1 R {2489AD6B-6C71-49C1-AF62-04781B9D7FB1} 0 1
+  MARKER 29 90.17 "" 1
+  MARKER 30 91 skeletonWindup 1 0 1 R {22DD6ABF-7D27-416E-9A17-BB66A0D836BC} 0 1
+  MARKER 30 91.5 "" 1
+  MARKER 31 92.1 skeletonThrust 1 0 1 R {476848F3-5676-40F2-83D3-F3516986C68B} 0 1
+  MARKER 31 92.52 "" 1
+  MARKER 32 93.12 demonBreath 1 0 1 R {9FF01461-B42B-4D79-A179-958DDD93BB01} 0 1
+  MARKER 32 93.86 "" 1
+  MARKER 33 94.46 fireballCast 1 0 1 R {43E1C9C5-A7EC-4FF5-8ACC-38E849BB6692} 0 1
+  MARKER 33 94.98 "" 1
+  MARKER 34 95.58 fireballBoom 1 0 1 R {F75D9F15-A77F-42B5-A945-D983386422C8} 0 1
+  MARKER 34 96.22 "" 1
+  MARKER 35 96.82 turtleCrash 1 0 1 R {B7259C20-7E58-44F0-BD4E-C4E26CF29867} 0 1
+  MARKER 35 97.58 "" 1
+  MARKER 36 98.18 shardThrow 1 0 1 R {ED8EB2D9-FAF5-4552-A42D-3686A8C4F08F} 0 1
+  MARKER 36 98.54 "" 1
+  MARKER 37 99.14 shardLand 1 0 1 R {D73E9270-AAFC-47C6-B664-3C92C1F92715} 0 1
+  MARKER 37 99.48 "" 1
+  MARKER 38 100.08 enemyKill 1 0 1 R {8FF18BE4-C179-47D1-8FDC-E789A705D8EB} 0 1
+  MARKER 38 100.78 "" 1
+  MARKER 39 101.38 abilityUnlock 1 0 1 R {A4F3654E-8312-4905-A2B5-1005012CC280} 0 1
+  MARKER 39 102.66 "" 1
+  MARKER 40 103.26 abilityDoubleJump 1 0 1 R {B55B1CC3-9255-4D7A-9C96-FC8DC1FC3908} 0 1
+  MARKER 40 103.68 "" 1
+  MARKER 41 104.28 abilityDash 1 0 1 R {F1016B8E-23A3-47A3-9899-3C72DA2E0ECC} 0 1
+  MARKER 41 104.76 "" 1
   <PROJBAY
   >
   <TRACK {8668C2B5-2013-8F83-0F03-80952237D5FB}
@@ -2191,6 +2229,2262 @@
       GUID {42248E71-ECDF-4B4F-CBCF-4C51EEF391B7}
       <SOURCE WAVE
         FILE "layers/ambient-bellD5-0.wav"
+      >
+    >
+  >
+  <TRACK {A974707B-37BB-4741-8FEE-B7BF2FB78526}
+    NAME turtleWindup
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A974707B-37BB-4741-8FEE-B7BF2FB78526}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {20AF0CF8-3570-4FCC-901C-2F86759A1C89}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 80.5
+      SNAPOFFS 0
+      LENGTH 0.4271
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {485D1D83-D718-43D0-A566-67E37C43A801}
+      IID 200
+      NAME turtleWindup-stoneThud--5.wav
+      VOLPAN 0.750 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {94A96AEC-A6B2-4F33-82C3-E5D6A1A75786}
+      <SOURCE WAVE
+        FILE "layers/turtleWindup-stoneThud--5.wav"
+      >
+    >
+    <ITEM
+      POSITION 80.53
+      SNAPOFFS 0
+      LENGTH 0.6400
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B30B0B58-6B16-48B9-8CB1-98D568908746}
+      IID 201
+      NAME turtleWindup-scrape--4.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {18090C1F-FDCC-4A9A-9042-B29823B64DA5}
+      <SOURCE WAVE
+        FILE "layers/turtleWindup-scrape--4.wav"
+      >
+    >
+    <ITEM
+      POSITION 80.66
+      SNAPOFFS 0
+      LENGTH 0.2851
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {F84E9BE4-A34C-4569-9D04-EC231FF771D7}
+      IID 202
+      NAME turtleWindup-stoneThud-2.wav
+      VOLPAN 0.420 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {82F28057-79F4-41DF-AC09-8BB475E3DF6B}
+      <SOURCE WAVE
+        FILE "layers/turtleWindup-stoneThud-2.wav"
+      >
+    >
+    <ITEM
+      POSITION 80.8
+      SNAPOFFS 0
+      LENGTH 0.2691
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {2059F94F-5D4D-4C54-9B4C-E5B0430C1DBB}
+      IID 203
+      NAME turtleWindup-stoneThud-3.wav
+      VOLPAN 0.480 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {FF81D857-D860-49FA-9A12-5070A99652AD}
+      <SOURCE WAVE
+        FILE "layers/turtleWindup-stoneThud-3.wav"
+      >
+    >
+    <ITEM
+      POSITION 80.93
+      SNAPOFFS 0
+      LENGTH 0.2400
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {A31DD8CA-2B81-4D61-A381-629EB3C25529}
+      IID 204
+      NAME turtleWindup-stoneThud-4.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {0F2E0AC3-1C59-41C8-9C86-97135887A5CB}
+      <SOURCE WAVE
+        FILE "layers/turtleWindup-stoneThud-4.wav"
+      >
+    >
+  >
+  <TRACK {B9E94B4D-E527-46EC-8D9B-E230EC3B342A}
+    NAME turtleRoll
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {B9E94B4D-E527-46EC-8D9B-E230EC3B342A}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {F517979F-D25D-47E4-80DB-49419812FF9A}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 81.77
+      SNAPOFFS 0
+      LENGTH 0.9000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {E8253FDE-F2B4-44D0-BE81-4147A25E5E4C}
+      IID 205
+      NAME turtleRoll-taiko-0.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {7A4D9D63-8245-48C4-B5C5-A7AA6F93667D}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-taiko-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 81.77
+      SNAPOFFS 0
+      LENGTH 1.5000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {360321EB-AD57-4CC3-AD71-0C1481D2150B}
+      IID 206
+      NAME turtleRoll-sub-0.wav
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {1CEC775C-99BD-48B4-8AB7-955FA62969E8}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-sub-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 81.77
+      SNAPOFFS 0
+      LENGTH 1.5000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {BC12F3A7-C6AA-4B6F-A260-F761B78DF9AB}
+      IID 207
+      NAME turtleRoll-scrape--7.wav
+      VOLPAN 0.650 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {89986924-DA6D-4A5D-A982-A2AF0B4CD28B}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-scrape--7.wav"
+      >
+    >
+    <ITEM
+      POSITION 81.95
+      SNAPOFFS 0
+      LENGTH 0.4243
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {07041D6F-2DBD-45C5-9C69-E3F9E20AAF5D}
+      IID 208
+      NAME turtleRoll-step--6.wav
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E0476A9A-08A0-4371-AC9E-5FBDA79EAF49}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-step--6.wav"
+      >
+    >
+    <ITEM
+      POSITION 82.13
+      SNAPOFFS 0
+      LENGTH 0.4004
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {3F844963-244F-4D6A-8F9A-6EE595434D21}
+      IID 209
+      NAME turtleRoll-step--5.wav
+      VOLPAN 0.620 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C7E09F68-95C7-4C75-B467-D1EDADD1A4FE}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-step--5.wav"
+      >
+    >
+    <ITEM
+      POSITION 82.31
+      SNAPOFFS 0
+      LENGTH 0.4243
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {16B11321-8E54-44B7-8290-8CDB9D6860E6}
+      IID 210
+      NAME turtleRoll-step--6.wav
+      VOLPAN 0.580 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {1F139AB7-7C00-4D85-81B5-21280687CF10}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-step--6.wav"
+      >
+    >
+    <ITEM
+      POSITION 82.22
+      SNAPOFFS 0
+      LENGTH 1.0500
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {541AFA4B-6253-4BD4-B644-7F1DA08C22FA}
+      IID 211
+      NAME turtleRoll-scrape--9.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E66FF837-CB6F-46D3-ADCD-F1ABCD6D9059}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-scrape--9.wav"
+      >
+    >
+    <ITEM
+      POSITION 82.49
+      SNAPOFFS 0
+      LENGTH 0.4495
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {EFB141C7-F244-494F-9F2D-ACE5AFE8F416}
+      IID 212
+      NAME turtleRoll-step--7.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {D3140AE3-F03E-41D5-82BD-B9B5C2805652}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-step--7.wav"
+      >
+    >
+    <ITEM
+      POSITION 82.67
+      SNAPOFFS 0
+      LENGTH 0.4243
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {9F3C92CB-FE40-44EF-886D-B44815DB4D60}
+      IID 213
+      NAME turtleRoll-step--6.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {8D11F037-C371-4836-8CCA-D396BAB3EED3}
+      <SOURCE WAVE
+        FILE "layers/turtleRoll-step--6.wav"
+      >
+    >
+  >
+  <TRACK {796704C6-8ACF-400D-9D19-7FD94469A7EC}
+    NAME turtleBounce
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {796704C6-8ACF-400D-9D19-7FD94469A7EC}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {594A2DCE-9AFC-4716-B385-D538E9F9D111}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 83.87
+      SNAPOFFS 0
+      LENGTH 0.2540
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {B7CB6B0C-EBC7-4B67-9EA7-3604F5FD1E3F}
+      IID 214
+      NAME turtleBounce-stoneThud-4.wav
+      VOLPAN 0.850 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {67EAEAE0-CB18-4E82-BDF8-7F21468BEDC2}
+      <SOURCE WAVE
+        FILE "layers/turtleBounce-stoneThud-4.wav"
+      >
+    >
+    <ITEM
+      POSITION 83.88
+      SNAPOFFS 0
+      LENGTH 0.2691
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {420A0801-212B-4E4C-954F-CEB47BDC5840}
+      IID 215
+      NAME turtleBounce-shardBounce-3.wav
+      VOLPAN 0.650 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C4AF218D-4B5A-4497-BB99-79501242E18B}
+      <SOURCE WAVE
+        FILE "layers/turtleBounce-shardBounce-3.wav"
+      >
+    >
+    <ITEM
+      POSITION 83.89
+      SNAPOFFS 0
+      LENGTH 0.4600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {8B1FE68A-0A71-4D06-8702-6C00273EEB2F}
+      IID 216
+      NAME turtleBounce-bellDing--2.wav
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {AFDE150F-F8BC-450C-859D-4047B51C4268}
+      <SOURCE WAVE
+        FILE "layers/turtleBounce-bellDing--2.wav"
+      >
+    >
+  >
+  <TRACK {E54293F7-4F96-4317-9F4F-40E60F4937D9}
+    NAME ghostCharge
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {E54293F7-4F96-4317-9F4F-40E60F4937D9}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {05364ABA-377A-4086-8245-BE7AB3723C34}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 84.95
+      SNAPOFFS 0
+      LENGTH 0.6500
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C271E3D8-4732-491E-A92C-45FB47C86278}
+      IID 217
+      NAME ghostCharge-ghostWail-0.wav
+      VOLPAN 0.850 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {867A8D04-6758-424E-93CE-C9C45368C78C}
+      <SOURCE WAVE
+        FILE "layers/ghostCharge-ghostWail-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 85
+      SNAPOFFS 0
+      LENGTH 0.8200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {BA8822F6-9EE8-46AC-958D-96C3F99E516C}
+      IID 218
+      NAME ghostCharge-cloth--4.wav
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {EA6F994B-473F-47FD-BECE-A44D9C75C7C1}
+      <SOURCE WAVE
+        FILE "layers/ghostCharge-cloth--4.wav"
+      >
+    >
+    <ITEM
+      POSITION 84.99
+      SNAPOFFS 0
+      LENGTH 0.8300
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C14D7A46-DEB7-4324-A08E-07C0E7CEC79C}
+      IID 219
+      NAME ghostCharge-gongFar-2.wav
+      VOLPAN 0.250 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {CF669C79-0CE6-4B24-804A-75A9A4293BAD}
+      <SOURCE WAVE
+        FILE "layers/ghostCharge-gongFar-2.wav"
+      >
+    >
+  >
+  <TRACK {278135D9-3CA7-47D2-833B-2B014B24D08E}
+    NAME ghostDash
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {278135D9-3CA7-47D2-833B-2B014B24D08E}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {0716CF12-A93A-4E74-823D-78C505C14C51}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 86.42
+      SNAPOFFS 0
+      LENGTH 0.5000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {CFC19F78-BF1F-4597-BB7B-DABB83B6DBC1}
+      IID 220
+      NAME ghostDash-ghostSwoosh-0.wav
+      VOLPAN 0.900 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E231DCC7-1A81-407F-B721-BE9B2F0F7776}
+      <SOURCE WAVE
+        FILE "layers/ghostDash-ghostSwoosh-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 86.42
+      SNAPOFFS 0
+      LENGTH 0.5953
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {39B2F5E6-155C-4D90-9360-121AA8B7BF2B}
+      IID 221
+      NAME ghostDash-cloth-4.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {9E875A88-30F5-4280-BFCF-978AA09AD298}
+      <SOURCE WAVE
+        FILE "layers/ghostDash-cloth-4.wav"
+      >
+    >
+    <ITEM
+      POSITION 86.45
+      SNAPOFFS 0
+      LENGTH 0.6700
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C8D32D35-FC5B-4B54-8FC8-B3A20F8C1ED0}
+      IID 222
+      NAME ghostDash-gongFar-3.wav
+      VOLPAN 0.280 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {2DB34584-62E6-4FE1-8678-BF75F9AFC0FD}
+      <SOURCE WAVE
+        FILE "layers/ghostDash-gongFar-3.wav"
+      >
+    >
+  >
+  <TRACK {A06E310C-41C6-4412-988F-AA73FE4876EB}
+    NAME laserCharge
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A06E310C-41C6-4412-988F-AA73FE4876EB}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {C002CF5A-5ADB-4A9B-86AF-FF9D50B96BAA}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 87.72
+      SNAPOFFS 0
+      LENGTH 0.8200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C633CAF3-1431-412E-BA93-B7436BAF65F4}
+      IID 223
+      NAME laserCharge-laserHumRise-0.wav
+      VOLPAN 0.850 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {8608595F-D6F1-4E84-8EC8-B70FFBA28F86}
+      <SOURCE WAVE
+        FILE "layers/laserCharge-laserHumRise-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 87.76
+      SNAPOFFS 0
+      LENGTH 0.9300
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {3CC0184C-B821-43DA-8016-BA376CA17D78}
+      IID 224
+      NAME laserCharge-shimmer-2.wav
+      VOLPAN 0.320 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {00103AF6-8D12-4510-BA25-7B9501074F84}
+      <SOURCE WAVE
+        FILE "layers/laserCharge-shimmer-2.wav"
+      >
+    >
+    <ITEM
+      POSITION 88.3
+      SNAPOFFS 0
+      LENGTH 0.3746
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {8F00B0F8-5871-49EA-A898-65E86FE893C4}
+      IID 225
+      NAME laserCharge-bellDing-5.wav
+      VOLPAN 0.280 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E9E888F8-5C82-4054-AF28-CB2EBB6F12E2}
+      <SOURCE WAVE
+        FILE "layers/laserCharge-bellDing-5.wav"
+      >
+    >
+  >
+  <TRACK {F8B5E63D-B9AD-4FB4-A746-A9E050C6E5A5}
+    NAME laserFire
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {F8B5E63D-B9AD-4FB4-A746-A9E050C6E5A5}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {32E21549-187D-4BD8-ACE0-9B5D4AB1BCF4}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 89.29
+      SNAPOFFS 0
+      LENGTH 0.6000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {84BB4707-D01E-4291-B0C9-4BCE3722934C}
+      IID 226
+      NAME laserFire-laserBeam-0.wav
+      VOLPAN 0.880 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {0868CD28-E6A4-42C4-8A1B-CE8F673D7366}
+      <SOURCE WAVE
+        FILE "layers/laserFire-laserBeam-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 89.29
+      SNAPOFFS 0
+      LENGTH 0.8800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {F4DA398B-659F-4343-B69A-CED57B7FAEE5}
+      IID 227
+      NAME laserFire-sub-0.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {DE82E234-E514-405E-8BEF-5DB8FC033E7C}
+      <SOURCE WAVE
+        FILE "layers/laserFire-sub-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 89.29
+      SNAPOFFS 0
+      LENGTH 0.2851
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {4ECF7754-F6EB-4D58-BF91-3DDBD4F00707}
+      IID 228
+      NAME laserFire-stoneThud-2.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {9023C29F-3FEF-41BE-A321-FCD896ACFC7B}
+      <SOURCE WAVE
+        FILE "layers/laserFire-stoneThud-2.wav"
+      >
+    >
+    <ITEM
+      POSITION 89.31
+      SNAPOFFS 0
+      LENGTH 0.8600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {6EEAF01A-2B7B-4B9F-80C5-16EA2813FB50}
+      IID 229
+      NAME laserFire-gongFar-5.wav
+      VOLPAN 0.280 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E2824A20-A8CC-41FC-BC2A-A7E477BA530E}
+      <SOURCE WAVE
+        FILE "layers/laserFire-gongFar-5.wav"
+      >
+    >
+  >
+  <TRACK {F9D96ED9-F658-419F-B6EB-801722AB57B9}
+    NAME skeletonWindup
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {F9D96ED9-F658-419F-B6EB-801722AB57B9}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {1B9CF21B-2F32-4F63-9830-98C2FC96D392}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 91
+      SNAPOFFS 0
+      LENGTH 0.5000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {21E564C6-8B9F-4D6A-9F41-A9A669F0EC01}
+      IID 400
+      NAME skeletonWindup-scrape-6.wav
+      VOLPAN 0.520 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {A99AEEED-8560-4B74-B499-9B5371AD6374}
+      <SOURCE WAVE
+        FILE "layers/skeletonWindup-scrape-6.wav"
+      >
+    >
+    <ITEM
+      POSITION 91.04
+      SNAPOFFS 0
+      LENGTH 0.4271
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {4B6CC213-5CC1-48ED-A9AE-CF217C67C4F1}
+      IID 401
+      NAME skeletonWindup-shardBounce--5.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {001C9E14-5BCE-40C2-8FCB-B3A9EB2175B5}
+      <SOURCE WAVE
+        FILE "layers/skeletonWindup-shardBounce--5.wav"
+      >
+    >
+    <ITEM
+      POSITION 91.19
+      SNAPOFFS 0
+      LENGTH 0.3100
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {5281CC48-E491-46C7-97C2-B16C976A7A78}
+      IID 402
+      NAME skeletonWindup-shardBounce--3.wav
+      VOLPAN 0.580 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {132E217D-16C6-467D-86BB-B3FFC38150D8}
+      <SOURCE WAVE
+        FILE "layers/skeletonWindup-shardBounce--3.wav"
+      >
+    >
+  >
+  <TRACK {EE8F6FE3-AB50-4FCC-9430-1B99F76CDB42}
+    NAME skeletonThrust
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {EE8F6FE3-AB50-4FCC-9430-1B99F76CDB42}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {31363228-ED26-43B8-8382-A6C094CDFCE6}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 92.1
+      SNAPOFFS 0
+      LENGTH 0.4200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1900D581-3766-43AB-AB18-76934C0B54A6}
+      IID 403
+      NAME skeletonThrust-cloth-7.wav
+      VOLPAN 0.750 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {0B538E6F-04A5-403B-BC31-4A5C3E9455DD}
+      <SOURCE WAVE
+        FILE "layers/skeletonThrust-cloth-7.wav"
+      >
+    >
+    <ITEM
+      POSITION 92.12
+      SNAPOFFS 0
+      LENGTH 0.3889
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {CBB1CF34-13AA-470F-85C2-E2FF18049B6F}
+      IID 404
+      NAME skeletonThrust-glassHit-6.wav
+      VOLPAN 0.420 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {26A1F68A-8926-4E61-8CD5-D762BBE1FAE1}
+      <SOURCE WAVE
+        FILE "layers/skeletonThrust-glassHit-6.wav"
+      >
+    >
+    <ITEM
+      POSITION 92.1
+      SNAPOFFS 0
+      LENGTH 0.2673
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {96000231-F224-46F9-A1BF-A7ACB8316CE9}
+      IID 405
+      NAME skeletonThrust-step-2.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {AAA57743-113D-4966-88FF-162792EE053B}
+      <SOURCE WAVE
+        FILE "layers/skeletonThrust-step-2.wav"
+      >
+    >
+  >
+  <TRACK {BFBB3BB1-85D9-4A06-B3BC-628F7ACF7D55}
+    NAME demonBreath
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {BFBB3BB1-85D9-4A06-B3BC-628F7ACF7D55}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {732913DA-8530-4EF7-A138-38AFFAEDE617}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 93.12
+      SNAPOFFS 0
+      LENGTH 0.5500
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {4549F79C-BC15-4FE5-8BC6-A78CB2608505}
+      IID 406
+      NAME demonBreath-fireRoar-0.wav
+      VOLPAN 0.900 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {B5722FC9-FC8D-471B-8B63-879AE892B823}
+      <SOURCE WAVE
+        FILE "layers/demonBreath-fireRoar-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 93.12
+      SNAPOFFS 0
+      LENGTH 0.7400
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {470B201E-B082-4878-BBFF-D0BF06237944}
+      IID 407
+      NAME demonBreath-cloth--6.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {877A7251-451A-4AEE-AAE0-1CE7BDB4959D}
+      <SOURCE WAVE
+        FILE "layers/demonBreath-cloth--6.wav"
+      >
+    >
+    <ITEM
+      POSITION 93.12
+      SNAPOFFS 0
+      LENGTH 0.7400
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {EFAE14C6-9267-4DC4-81DF-63B8BFED4FE9}
+      IID 408
+      NAME demonBreath-taiko-0.wav
+      VOLPAN 0.480 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {AD6EB448-68F7-4BD1-8B78-5EED56075DAE}
+      <SOURCE WAVE
+        FILE "layers/demonBreath-taiko-0.wav"
+      >
+    >
+  >
+  <TRACK {EC319191-92E2-4968-AB50-797B0A952D40}
+    NAME fireballCast
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {EC319191-92E2-4968-AB50-797B0A952D40}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {BA7FAB39-F26F-450E-97CB-0766E84864CD}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 94.46
+      SNAPOFFS 0
+      LENGTH 0.3800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {20BA9AAC-D7AC-44F9-B6FC-907E87646C20}
+      IID 409
+      NAME fireballCast-fireWhoosh-0.wav
+      VOLPAN 0.850 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {26C7079C-2FED-410A-AA48-86ABB44ED9E9}
+      <SOURCE WAVE
+        FILE "layers/fireballCast-fireWhoosh-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 94.47
+      SNAPOFFS 0
+      LENGTH 0.5100
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {32B39742-0196-4B7A-AC1F-DDA48D0A936E}
+      IID 410
+      NAME fireballCast-cloth-2.wav
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {21B82025-BA60-462F-93B8-769C2C397AB1}
+      <SOURCE WAVE
+        FILE "layers/fireballCast-cloth-2.wav"
+      >
+    >
+    <ITEM
+      POSITION 94.46
+      SNAPOFFS 0
+      LENGTH 0.5200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {C958F2FF-7FA1-4ED1-A301-730FDE88B0FE}
+      IID 411
+      NAME fireballCast-sub-0.wav
+      VOLPAN 0.350 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {9001B4CA-6CBF-4890-B632-05C6EA431E15}
+      <SOURCE WAVE
+        FILE "layers/fireballCast-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {607483C6-D067-48F9-8346-A5B2541B5E6F}
+    NAME fireballBoom
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {607483C6-D067-48F9-8346-A5B2541B5E6F}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {F715F6CE-D880-44AD-A8BC-A4F0C27B76DD}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 95.58
+      SNAPOFFS 0
+      LENGTH 0.4500
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {7590C96E-822A-4473-BDEB-BCB7B25CE0EF}
+      IID 412
+      NAME fireballBoom-fireBoom-0.wav
+      VOLPAN 0.880 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {68AA759E-8C7B-4759-8E15-FB3318ADBF48}
+      <SOURCE WAVE
+        FILE "layers/fireballBoom-fireBoom-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 95.58
+      SNAPOFFS 0
+      LENGTH 0.4032
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {0E1EF84D-E5FB-4AAA-82FD-FA6C3AC05AB6}
+      IID 413
+      NAME fireballBoom-stoneThud--4.wav
+      VOLPAN 0.700 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {933EBFF6-ADCF-4A52-9980-D19643981B5B}
+      <SOURCE WAVE
+        FILE "layers/fireballBoom-stoneThud--4.wav"
+      >
+    >
+    <ITEM
+      POSITION 95.58
+      SNAPOFFS 0
+      LENGTH 0.6400
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {E54DE0B6-ED91-4CF9-8964-53C4AD47D007}
+      IID 414
+      NAME fireballBoom-sub-0.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {46000E82-6BE0-4117-AC22-6DD5E9F24347}
+      <SOURCE WAVE
+        FILE "layers/fireballBoom-sub-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 95.6
+      SNAPOFFS 0
+      LENGTH 0.6200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {554C9799-DC28-4636-9493-F2A8A90B69C2}
+      IID 415
+      NAME fireballBoom-gongFar--6.wav
+      VOLPAN 0.260 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {54797C5D-1197-4C01-A28A-78B25D0D312D}
+      <SOURCE WAVE
+        FILE "layers/fireballBoom-gongFar--6.wav"
+      >
+    >
+  >
+  <TRACK {7408C952-3D39-4F43-A4CF-6B1A5BF69DA9}
+    NAME turtleCrash
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {7408C952-3D39-4F43-A4CF-6B1A5BF69DA9}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {1B4ABFC4-54EB-420B-805B-F62A61F1243B}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 96.82
+      SNAPOFFS 0
+      LENGTH 0.4525
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {81B41593-9BA2-4212-98A4-21BF759C55EC}
+      IID 416
+      NAME turtleCrash-stoneThud--6.wav
+      VOLPAN 0.900 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {32680539-0AD4-468B-BC17-AB217BE044E6}
+      <SOURCE WAVE
+        FILE "layers/turtleCrash-stoneThud--6.wav"
+      >
+    >
+    <ITEM
+      POSITION 96.82
+      SNAPOFFS 0
+      LENGTH 0.7600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {BD2C672D-8CAB-42A8-BBE2-65B4F65D5A05}
+      IID 417
+      NAME turtleCrash-taiko-0.wav
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {1C79E37D-F693-4959-AF54-152E17DBEC6F}
+      <SOURCE WAVE
+        FILE "layers/turtleCrash-taiko-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 96.82
+      SNAPOFFS 0
+      LENGTH 0.7600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {5E7DB7ED-5D39-4940-8F57-2CEF71C85F27}
+      IID 418
+      NAME turtleCrash-sub-0.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {DB2E2627-82F2-415A-9362-F32682C8E664}
+      <SOURCE WAVE
+        FILE "layers/turtleCrash-sub-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 96.88
+      SNAPOFFS 0
+      LENGTH 0.7000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {12AEE614-08B0-4618-8F86-D3FABF5796F0}
+      IID 419
+      NAME turtleCrash-bellD4-0.wav
+      VOLPAN 0.260 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {43A88D58-9011-49B7-B538-888B75CE8501}
+      <SOURCE WAVE
+        FILE "layers/turtleCrash-bellD4-0.wav"
+      >
+    >
+  >
+  <TRACK {D86F555C-CE8B-4439-B83F-E908AD7A2C30}
+    NAME shardThrow
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {D86F555C-CE8B-4439-B83F-E908AD7A2C30}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {9D79D7B7-35C9-41F3-A10D-2B0FE2FBCCA6}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 98.18
+      SNAPOFFS 0
+      LENGTH 0.3600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {147F9A08-39D9-426A-8D24-73D539668FB1}
+      IID 420
+      NAME shardThrow-cloth-6.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {8F01B931-E1A2-4068-AF36-9FDBEE2518E0}
+      <SOURCE WAVE
+        FILE "layers/shardThrow-cloth-6.wav"
+      >
+    >
+    <ITEM
+      POSITION 98.19
+      SNAPOFFS 0
+      LENGTH 0.2397
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {1AE9F807-736A-4B33-99D6-A37FFC9DA9F5}
+      IID 421
+      NAME shardThrow-shardBounce-5.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {569D4F55-0A9D-4F22-B6E4-5C79C48D98E1}
+      <SOURCE WAVE
+        FILE "layers/shardThrow-shardBounce-5.wav"
+      >
+    >
+    <ITEM
+      POSITION 98.2
+      SNAPOFFS 0
+      LENGTH 0.3337
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DACDEF9D-59CB-4884-BB69-BC7D22FF3D4D}
+      IID 422
+      NAME shardThrow-bellDing-7.wav
+      VOLPAN 0.280 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {538236E1-3AFF-4A6C-813F-A79F7133B59F}
+      <SOURCE WAVE
+        FILE "layers/shardThrow-bellDing-7.wav"
+      >
+    >
+  >
+  <TRACK {783E7252-7D8F-48E8-9316-3941105E2782}
+    NAME shardLand
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {783E7252-7D8F-48E8-9316-3941105E2782}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {B22478F4-769C-43D2-95D8-A91EF2352C40}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 99.14
+      SNAPOFFS 0
+      LENGTH 0.3200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {F4975AAB-8C51-4A92-AE00-B45536C88CA4}
+      IID 423
+      NAME shardLand-shardBounce-0.wav
+      VOLPAN 0.720 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {C96F34A7-A7F4-4F6D-BADA-A1182914F08D}
+      <SOURCE WAVE
+        FILE "layers/shardLand-shardBounce-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 99.14
+      SNAPOFFS 0
+      LENGTH 0.2263
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {215C2FF7-A0BF-49EB-A978-6FF8C69294D7}
+      IID 424
+      NAME shardLand-stoneThud-6.wav
+      VOLPAN 0.450 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {A94EEA5B-B540-47CB-8197-2B8BBEC7B423}
+      <SOURCE WAVE
+        FILE "layers/shardLand-stoneThud-6.wav"
+      >
+    >
+  >
+  <TRACK {B235DDBC-181D-4C6C-B8AF-6A27F7C147E4}
+    NAME enemyKill
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {B235DDBC-181D-4C6C-B8AF-6A27F7C147E4}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {814D6133-6E48-40FA-BD20-5C566074BDBB}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 100.08
+      SNAPOFFS 0
+      LENGTH 0.7000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {CE3219F2-F295-4A1D-86DC-C65DC9955ABC}
+      IID 425
+      NAME enemyKill-glassBreak--4.wav
+      VOLPAN 0.650 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {7521C660-1799-4564-A9E9-2345B93CA8E9}
+      <SOURCE WAVE
+        FILE "layers/enemyKill-glassBreak--4.wav"
+      >
+    >
+    <ITEM
+      POSITION 100.08
+      SNAPOFFS 0
+      LENGTH 0.3592
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {E3E2FF50-A0AB-4D97-850E-483A4926B413}
+      IID 426
+      NAME enemyKill-stoneThud--2.wav
+      VOLPAN 0.700 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {407779DC-726A-4107-A46E-FCC1B3354E92}
+      <SOURCE WAVE
+        FILE "layers/enemyKill-stoneThud--2.wav"
+      >
+    >
+    <ITEM
+      POSITION 100.1
+      SNAPOFFS 0
+      LENGTH 0.6800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {DB4FF84D-2E37-4C84-9B6C-1F9721F0B602}
+      IID 427
+      NAME enemyKill-gongFar--2.wav
+      VOLPAN 0.320 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {F324C2A5-E180-4799-9FC5-370790C26BAE}
+      <SOURCE WAVE
+        FILE "layers/enemyKill-gongFar--2.wav"
+      >
+    >
+    <ITEM
+      POSITION 100.08
+      SNAPOFFS 0
+      LENGTH 0.7000
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {ECC36136-A1D6-4FFF-B681-353B182C5972}
+      IID 428
+      NAME enemyKill-sub-0.wav
+      VOLPAN 0.420 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {12EFF33E-93C8-44FF-99CB-6945067DBE41}
+      <SOURCE WAVE
+        FILE "layers/enemyKill-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {565F8183-5D30-4EC9-9714-95D58985AED6}
+    NAME abilityUnlock
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {565F8183-5D30-4EC9-9714-95D58985AED6}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd6PwnU+AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {55F327E3-38DF-46FC-9DA3-5EB329CCA217}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 101.38
+      SNAPOFFS 0
+      LENGTH 1.2800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FCBCA91D-EB5C-4312-A1A7-A834ED013CC3}
+      IID 429
+      NAME abilityUnlock-shimmer-0.wav
+      VOLPAN 0.550 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {ADC27052-B6B9-40B6-8D54-F7A3CBE091F0}
+      <SOURCE WAVE
+        FILE "layers/abilityUnlock-shimmer-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 101.4
+      SNAPOFFS 0
+      LENGTH 1.2600
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {4A95DB31-2082-4FED-A51C-54A7516A1803}
+      IID 430
+      NAME abilityUnlock-bellD5-0.wav
+      VOLPAN 0.500 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {2CE3F00B-593B-4FF6-95F1-E9D04F848813}
+      <SOURCE WAVE
+        FILE "layers/abilityUnlock-bellD5-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 101.48
+      SNAPOFFS 0
+      LENGTH 1.1800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {90E6E58C-B298-4290-933D-500747A538D3}
+      IID 431
+      NAME abilityUnlock-bellA4-0.wav
+      VOLPAN 0.380 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {B0B5E38D-D414-424D-BFFE-C2822269BCB4}
+      <SOURCE WAVE
+        FILE "layers/abilityUnlock-bellA4-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 101.38
+      SNAPOFFS 0
+      LENGTH 1.2800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {6F23DE75-852C-4AA1-BEE7-0012DD93E3D9}
+      IID 432
+      NAME abilityUnlock-sub-0.wav
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {FF57A240-5A87-4A1A-B675-41A356E56AE3}
+      <SOURCE WAVE
+        FILE "layers/abilityUnlock-sub-0.wav"
+      >
+    >
+  >
+  <TRACK {A578566A-7C76-4CFC-A1AE-B3A49ED485D4}
+    NAME abilityDoubleJump
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A578566A-7C76-4CFC-A1AE-B3A49ED485D4}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {5914596C-ECBF-4EE7-BADD-A0DADAD1421A}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 103.26
+      SNAPOFFS 0
+      LENGTH 0.4200
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {19FB6132-F187-4364-B884-60D5D6EE6EFA}
+      IID 433
+      NAME abilityDoubleJump-cloth-5.wav
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {34A7F78C-C75D-42E3-9015-D89F8164916B}
+      <SOURCE WAVE
+        FILE "layers/abilityDoubleJump-cloth-5.wav"
+      >
+    >
+    <ITEM
+      POSITION 103.27
+      SNAPOFFS 0
+      LENGTH 0.4100
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {EA283EF1-EC50-43CF-9009-7AA6020C340D}
+      IID 434
+      NAME abilityDoubleJump-bellD6-0.wav
+      VOLPAN 0.280 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {284C73BA-8001-435F-B9C1-6B1474BF8DA9}
+      <SOURCE WAVE
+        FILE "layers/abilityDoubleJump-bellD6-0.wav"
+      >
+    >
+  >
+  <TRACK {A8B2DD2D-4806-4157-8B92-30C2B9790592}
+    NAME abilityDash
+    PEAKCOL 16576
+    BEAT -1
+    AUTOMODE 0
+    VOLPAN 1 0 -1 -1 1
+    MUTESOLO 0 0 0
+    IPHASE 0
+    PLAYOFFS 0 1
+    ISBUS 0 0
+    BUSCOMP 0 0 0 0 0
+    SHOWINMIX 1 0.6667 0.5 1 0.5 0 0 0 0
+    LANEREC -1 -1 -1 0
+    SEL 0
+    REC 0 0 1 0 0 0 0 0
+    VU 2
+    TRACKHEIGHT 0 0 0 0 0 0
+    INQ 0 0 0 0.5 100 0 0 100
+    NCHAN 2
+    FX 1
+    TRACKID {A8B2DD2D-4806-4157-8B92-30C2B9790592}
+    PERF 0
+    MIDIOUT -1
+    MAINSEND 1 0
+    <FXCHAIN
+      SHOW 0
+      LASTSEL 0
+      DOCKED 0
+      BYPASS 0 0 0
+      <VST "VST: ReaVerbate (Cockos)" reaverbate.dll 0 "" 1920361016<56535472766238726561766572626174> ""
+        OGJ2cu9e7f4CAAAAAQAAAAAAAAACAAAAAAAAAAIAAAABAAAAAAAAAAIAAAAAAAAAKAAAAAAAAAAAABAA
+        776t3g3wrd4bL909AACAP2ZmZj/NzMw+AAAAAAAAAAAAAIA/AAAAAA==
+        AAAQAAAA
+      >
+      MULTIFXLINK 0
+      FLOATPOS 0 0 0 0
+      FXID {F80330BF-B829-47E1-B1EE-54F5F012B254}
+      WAK 0 0
+    >
+    <ITEM
+      POSITION 104.28
+      SNAPOFFS 0
+      LENGTH 0.4800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {FE4B26C3-EBB2-4C58-8C8C-A6B6F6165996}
+      IID 435
+      NAME abilityDash-ghostSwoosh-0.wav
+      VOLPAN 0.650 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {E70A0B9C-4B60-435C-9671-E59BF2DAD64E}
+      <SOURCE WAVE
+        FILE "layers/abilityDash-ghostSwoosh-0.wav"
+      >
+    >
+    <ITEM
+      POSITION 104.28
+      SNAPOFFS 0
+      LENGTH 0.4800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {788CC336-4A17-4859-877E-A073C7F85CF1}
+      IID 436
+      NAME abilityDash-cloth-7.wav
+      VOLPAN 0.600 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {6F866FFD-F983-4879-9DDA-8A060C9FE7EE}
+      <SOURCE WAVE
+        FILE "layers/abilityDash-cloth-7.wav"
+      >
+    >
+    <ITEM
+      POSITION 104.28
+      SNAPOFFS 0
+      LENGTH 0.4800
+      LOOP 0
+      ALLTAKES 0
+      FADEIN 1 0.005 0 1 0 0 0 1 0 0 1 0 0
+      FADEOUT 1 0.015 0 1 0 0 0 1 0 0 1 0 0
+      MUTE 0 0
+      SEL 0
+      IGUID {678FD87A-FCF4-4FFD-8DDA-B3DB9510C2EF}
+      IID 437
+      NAME abilityDash-sub-0.wav
+      VOLPAN 0.300 0.000 1 -1
+      SOFFS 0
+      PLAYRATE 1 1 0 -1 0 0.0025
+      CHANMODE 0
+      GUID {AB394F18-B798-44F4-970E-16C5EE279688}
+      <SOURCE WAVE
+        FILE "layers/abilityDash-sub-0.wav"
       >
     >
   >

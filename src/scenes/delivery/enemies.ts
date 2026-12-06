@@ -5,7 +5,7 @@ import { hurt } from './artifact'
 import type { Relic } from './artifact'
 import { blocked, lowCeiling } from './enemyTiles'
 import { makeFireball, stepFireball } from './fireball'
-import { spawnSpirits, stepSpirit } from './spirits'
+import { pushCue, spawnSpirits, stepSpirit } from './spirits'
 import type { Fireball } from './fireball'
 
 /**
@@ -132,7 +132,10 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
   const ahead = level && Math.sign(dx) === e.dir
   const canCast = e.kind === 'demon' && !e.shot && e.shotCool === 0 && ahead && Math.abs(dx) < F.range && !lowCeiling(map, b)
   if (e.mode === 'walk') {
-    if (ahead && e.cool === 0 && Math.abs(dx) < S.sight) setMode(e, 'windup')
+    if (ahead && e.cool === 0 && Math.abs(dx) < S.sight) {
+      setMode(e, 'windup')
+      if (e.kind === 'turtle' || e.kind === 'patroller') pushCue(e, 'charge')
+    }
     else if (canCast && Math.abs(dx) >= S.sight) setMode(e, 'cast')
     else if (level && !ahead && Math.abs(dx) < S.turnNear) setMode(e, 'turn')
     else if (blocked(e, map)) setMode(e, 'turn')
@@ -144,11 +147,19 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
     // Mulut demon kira-kira 14 px di bawah puncak badan, di depan muka.
     e.shot = makeFireball(e.x + e.w / 2 + e.dir * 12, e.y + 14, e.dir)
     e.shotCool = F.cool
+    pushCue(e, 'dash')
     setMode(e, 'recover')
-  } else if (e.mode === 'windup' && e.t >= S.windup) setMode(e, 'thrust')
+  } else if (e.mode === 'windup' && e.t >= S.windup) {
+    setMode(e, 'thrust')
+    if (e.kind === 'turtle') pushCue(e, 'dash')
+    else if (e.kind === 'patroller' || e.kind === 'demon') pushCue(e, 'fire')
+  }
   else if (e.mode === 'thrust') {
     // Terhalang saat menyerang maju (tusukan skeleton, gulingan kura-kura) = serangan selesai.
-    if (blocked(e, map)) setMode(e, 'recover')
+    if (blocked(e, map)) {
+      if (e.kind === 'turtle') pushCue(e, 'crash')
+      setMode(e, 'recover')
+    }
     else e.x += e.dir * S.lunge * dt
     if (e.mode === 'thrust' && e.t >= S.thrust) setMode(e, 'recover')
   }
@@ -164,6 +175,7 @@ function stepShot(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dt: num
   if (!e.shot) return null
   const res = stepFireball(e.shot, map, b, dt)
   const dir = e.shot.dir
+  if (res === 'wall' || res === 'hit') pushCue(e, 'boom')
   if (res === 'gone') e.shot = null
   if (res !== 'hit' || e.hitCool > 0) return null
   return strike(e, b, relic, dir)

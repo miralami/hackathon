@@ -48,15 +48,26 @@ export function bindSounds(): () => void {
       audio.sfx('crack', 0.8)
       audio.sfx('hurt', 0.7)
     }),
-    events.on('enemy:kill', () => audio.sfx('hit', 0.7)),
-    // Mata: dengung naik saat mengisi, desis-dengung saat laser. Hantu: rintihan saat beraura, desau saat menerjang.
+    events.on('enemy:kill', () => audio.sfx('enemyKill')),
+    // Aba-aba musuh: mata (laser), hantu (arwah), kura-kura batu, skeleton, demon + bola api.
     events.on('enemy:cue', ({ kind, cue }) => {
       if (kind === 'eye') audio.sfx(cue === 'fire' ? 'laserFire' : 'laserCharge')
       else if (kind === 'ghost') audio.sfx(cue === 'dash' ? 'ghostDash' : 'ghostCharge')
+      else if (kind === 'turtle') {
+        audio.sfx(cue === 'bounce' ? 'turtleBounce' : cue === 'crash' ? 'turtleCrash' : cue === 'dash' ? 'turtleRoll' : 'turtleWindup')
+      } else if (kind === 'patroller') {
+        audio.sfx(cue === 'fire' ? 'skeletonThrust' : 'skeletonWindup')
+      } else if (kind === 'demon') {
+        audio.sfx(cue === 'boom' ? 'fireballBoom' : cue === 'dash' ? 'fireballCast' : 'demonBreath')
+      }
     }),
-    // Lempar kepingan: desis lompat bernada tinggi; pungut lagi: dentang kepingan.
-    events.on('shard:throw', () => audio.sfx('jump', 1.3)),
+    // Lempar & mendarat kepingan (F), pungut lagi.
+    events.on('shard:throw', () => audio.sfx('shardThrow')),
+    events.on('shard:land', () => audio.sfx('shardLand')),
     events.on('shard:pickup', () => audio.sfx('shard', 1.2)),
+    // Kemampuan Pivot 2 (aktif di level abilities: true).
+    events.on('ability:unlock', () => audio.sfx('abilityUnlock')),
+    events.on('ability:use', ({ id }) => audio.sfx(id === 'dash' ? 'abilityDash' : 'abilityDoubleJump')),
   ]
   return () => offs.forEach((off) => off())
 }

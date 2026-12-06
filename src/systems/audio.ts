@@ -31,6 +31,21 @@ export type SfxName =
   | 'laserFire'
   | 'ghostCharge'
   | 'ghostDash'
+  | 'turtleWindup'
+  | 'turtleRoll'
+  | 'turtleBounce'
+  | 'turtleCrash'
+  | 'skeletonWindup'
+  | 'skeletonThrust'
+  | 'demonBreath'
+  | 'fireballCast'
+  | 'fireballBoom'
+  | 'shardThrow'
+  | 'shardLand'
+  | 'enemyKill'
+  | 'abilityUnlock'
+  | 'abilityDoubleJump'
+  | 'abilityDash'
 
 const MUTE_KEY = 'muted'
 const BASE = import.meta.env.BASE_URL
@@ -63,6 +78,25 @@ const SAMPLES: Partial<Record<SfxName, { files: string[]; gain: number }>> = {
   shatter: { files: ['shatter'], gain: 0.85 },
   fail: { files: ['fail'], gain: 0.55 },
   clear: { files: ['clear'], gain: 0.8 },
+  turtleWindup: { files: ['turtleWindup'], gain: 0.72 },
+  turtleRoll: { files: ['turtleRoll'], gain: 0.78 },
+  turtleBounce: { files: ['turtleBounce'], gain: 0.75 },
+  ghostCharge: { files: ['ghostCharge'], gain: 0.72 },
+  ghostDash: { files: ['ghostDash'], gain: 0.78 },
+  laserCharge: { files: ['laserCharge'], gain: 0.68 },
+  laserFire: { files: ['laserFire'], gain: 0.78 },
+  turtleCrash: { files: ['turtleCrash'], gain: 0.8 },
+  skeletonWindup: { files: ['skeletonWindup'], gain: 0.65 },
+  skeletonThrust: { files: ['skeletonThrust'], gain: 0.72 },
+  demonBreath: { files: ['demonBreath'], gain: 0.78 },
+  fireballCast: { files: ['fireballCast'], gain: 0.72 },
+  fireballBoom: { files: ['fireballBoom'], gain: 0.8 },
+  shardThrow: { files: ['shardThrow'], gain: 0.65 },
+  shardLand: { files: ['shardLand'], gain: 0.55 },
+  enemyKill: { files: ['enemyKill'], gain: 0.78 },
+  abilityUnlock: { files: ['abilityUnlock'], gain: 0.8 },
+  abilityDoubleJump: { files: ['abilityDoubleJump'], gain: 0.65 },
+  abilityDash: { files: ['abilityDash'], gain: 0.72 },
 }
 
 /**
@@ -411,6 +445,61 @@ export class AudioSystem {
       case 'ghostDash':
         this.air(0.3, 0.1, 2400)
         this.tone('sine', 587.3 * k, 174.6 * k, 0.3, 0.05)
+        break
+      case 'turtleWindup':
+        this.thump(95 * k, 0.14, 0.15)
+        this.thump(130 * k, 0.09, 0.1)
+        break
+      case 'turtleRoll':
+        this.thump(72 * k, 0.35, 0.2)
+        this.air(0.6, 0.08, 900)
+        break
+      case 'turtleBounce':
+        this.thump(210 * k, 0.08, 0.14)
+        this.partials(880 * k, 0.25, 0.07, 0.4)
+        break
+      case 'turtleCrash':
+        this.thump(68 * k, 0.28, 0.22)
+        this.partials(293.7 * k, 0.45, 0.07, 0.6)
+        break
+      case 'skeletonWindup':
+        this.partials(740 * k, 0.14, 0.05, 0.2)
+        break
+      case 'skeletonThrust':
+        this.air(0.18, 0.09, 3200)
+        break
+      case 'demonBreath':
+        this.air(0.42, 0.12, 1200)
+        this.thump(82 * k, 0.25, 0.16)
+        break
+      case 'fireballCast':
+        this.air(0.22, 0.09, 1800)
+        break
+      case 'fireballBoom':
+        this.thump(74 * k, 0.3, 0.2)
+        this.air(0.32, 0.12, 1400)
+        break
+      case 'shardThrow':
+        this.air(0.14, 0.07, 3600)
+        this.partials(1400 * k, 0.18, 0.05, 0.2)
+        break
+      case 'shardLand':
+        this.partials(1174 * k, 0.16, 0.05, 0.2)
+        break
+      case 'enemyKill':
+        this.thump(90 * k, 0.22, 0.18)
+        this.air(0.28, 0.1, 3200)
+        break
+      case 'abilityUnlock':
+        this.partials(587 * k, 0.9, 0.1, 0.8)
+        this.partials(440 * k, 1.0, 0.07, 0.6)
+        break
+      case 'abilityDoubleJump':
+        this.air(0.16, 0.08, 2800)
+        this.partials(1174 * k, 0.2, 0.05, 0.3)
+        break
+      case 'abilityDash':
+        this.air(0.2, 0.1, 2400)
         break
       // Sisa demo arena: dibiarkan apa adanya.
       case 'shoot':

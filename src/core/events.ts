@@ -27,6 +27,7 @@ export interface GameEvents {
   'shard:place': { socket: number; x: number; y: number }
   /** Kepingan dilempar (F, throw.ts) dan dipungut lagi. shards = jumlah di tas setelah event. */
   'shard:throw': { x: number; y: number }
+  'shard:land': { x: number; y: number }
   'shard:pickup': { shards: number; x: number; y: number }
   'seal:open': { socket: number }
   'relic:warning': { reason: string }
@@ -36,8 +37,8 @@ export interface GameEvents {
   /** Musuh (enemies.ts). add = damage terbuang dari sentuhan (0 saat kurir masih kebal). */
   'enemy:hit': { kind: string; add: number; x: number; y: number }
   'enemy:kill': { kind: string; x: number; y: number }
-  /** Aba-aba serangan (spirits.ts) untuk suara: mata charge/fire, hantu charge/dash. */
-  'enemy:cue': { kind: string; cue: 'charge' | 'fire' | 'dash'; x: number; y: number }
+  /** Aba-aba serangan (spirits.ts / enemies.ts / throw.ts) untuk suara musuh. */
+  'enemy:cue': { kind: string; cue: 'charge' | 'fire' | 'dash' | 'bounce' | 'crash' | 'boom'; x: number; y: number }
   /** Level selesai dalam run (run.ts). scar = dibawa ke level berikutnya, waste = total run sejauh ini. */
   'run:scar': { scar: number; waste: number }
   /** Gerak kurir (hanya untuk suara/efek). */

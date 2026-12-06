@@ -58,6 +58,25 @@ fade 5 ms.
 | `shatter` | relik pecah | kaca pecah + sub + benturan | **stereo** | 2,10 s |
 | `fail` | banner gagal | gong rendah + sub panjang | mono | 2,60 s |
 | `clear` | level terakhir selesai | akor bell D + choir + shimmer | **stereo** | 2,95 s |
+| `turtleWindup` | kura-kura batu masuk cangkang | thud batu + geseran + ketukan bergetar | mono | 0,67 s |
+| `turtleRoll` | kura-kura batu berguling | taiko + sub + geseran batu + hentakan berirama | mono | 1,50 s |
+| `turtleBounce` | kepingan memantul di cangkang batu | thud batu + pantulan shard + bell | mono | 0,48 s |
+| `ghostCharge` | arwah beraura sebelum menerjang | rintihan D minor (F4→A3) + kain + gong jauh | mono | 0,87 s |
+| `ghostDash` | arwah menerjang | desau spektral (D5→F3) + kain + gong jauh | mono | 0,70 s |
+| `laserCharge` | mata mengisi laser | dengung kristal naik (D4→A5) + shimmer + glint bell | mono | 0,97 s |
+| `laserFire` | mata menembak laser | berkas resonan A5/A4 + sub + thud batu + gong jauh | mono | 0,88 s |
+| `skeletonWindup` | skeleton angkat pedang | geseran bilah + ketukan tulang | mono | 0,50 s |
+| `skeletonThrust` | skeleton menusuk | desau kain + kilat kaca + langkah | mono | 0,42 s |
+| `demonBreath` | demon menyembur api | derau api hangat + geraman D2/A2 + taiko | mono | 0,74 s |
+| `fireballCast` | demon melempar bola api | nyala desau naik + kain + sub | mono | 0,52 s |
+| `fireballBoom` | bola api meledak | letupan api + thud batu + sub + gong jauh | mono | 0,64 s |
+| `turtleCrash` | kura-kura menabrak dinding | thud batu rendah + taiko + sub + bell D4 pusing | mono | 0,76 s |
+| `shardThrow` | melempar kepingan (F) | desau kain + pantulan shard + bell tinggi | mono | 0,36 s |
+| `shardLand` | kepingan mendarat di lantai | pantulan shard + ketukan batu | mono | 0,34 s |
+| `enemyKill` | musuh rubuh | kaca pecah rendah + thud batu + gong jauh + sub | mono | 0,70 s |
+| `abilityUnlock` | kemampuan Pivot 2 terbuka | shimmer + akor bell D5/A4 + sub | mono | 1,28 s |
+| `abilityDoubleJump` | lompat ganda | desau kain + kilau bell D6 | mono | 0,42 s |
+| `abilityDash` | dash udara | desau angin cepat + kain + sub | mono | 0,48 s |
 | `ambient` | musik latar | drone kuil + pad choir + bel jarang, loop 40 dtk | **stereo** | 40 s |
 
 `accept` + `clear` dan `shatter` + `fail` memang boleh tumpang tindih (dua lapis: transient +
@@ -65,7 +84,7 @@ badan) — level sudah dijaga di `src/systems/audio.ts`.
 
 ## Ukuran
 
-Total `public/sfx` **604 KB** (batas 2 MB). Semua SFX di bawah 150 KB per berkas; satu-satunya
+Total `public/sfx` **783 KB** (batas 2 MB). Semua SFX di bawah 150 KB per berkas; satu-satunya
 yang lebih besar adalah `ambient.ogg` (musik, 40 dtk, stereo, ~277 KB) karena batas 150 KB
 ditujukan untuk SFX. Format Ogg Vorbis 44,1 kHz.
 
