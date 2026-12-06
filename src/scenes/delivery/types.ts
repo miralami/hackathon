@@ -46,6 +46,8 @@ export interface DeliveryView {
   readonly wasted: number
   /** True bila relik tidak cukup lagi untuk soket tersisa (lihat 'relic:warning'). */
   readonly warning: boolean
+  /** True bila kepingan sudah cukup dan banting berikutnya menghancurkan relik (aturan tetap, hanya peringatan). */
+  readonly enough: boolean
   /** Soket kosong dalam jangkauan E, atau null. */
   readonly nearSocket: Socket | null
 }
