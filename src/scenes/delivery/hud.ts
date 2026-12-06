@@ -6,7 +6,7 @@ import type { DeliveryView } from './types'
 
 /**
  * Pemilik: Low-spec + HUD (#3). HUD digambar SETELAH dunia, resolusi penuh (selalu tajam).
- * Kiri atas: meter relik (zona 50-79, bagian terbuang beda warna), label state, kepingan + soket.
+ * Kiri atas: meter relik (bagian terbuang beda warna), label state, kepingan + soket.
  * Kanan atas: LEVEL n/N. Gaya panel fantasi (systems/fantasy). Baris kepingan/soket hanya di level bersoket. Tengah atas: peringatan relik. Dekat soket: prompt E.
  */
 export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
@@ -55,21 +55,21 @@ export function drawHud(ctx: CanvasRenderingContext2D, v: DeliveryView): void {
   }
 
   // Bawah: petunjuk kontrol.
-  frame(ctx, w / 2 - 236, h - 30, 472, 24, 0.85)
+  frame(ctx, w / 2 - 280, h - 30, 560, 24, 0.85)
   ui.text(ctx, texts.hint, w / 2, h - 18, { size: 12, color: UI.muted, align: 'center' })
 }
 
 function stateColor(dmg: number): string {
-  const { accept } = config.delivery
-  return dmg < accept.min ? UI.gem : dmg <= accept.max ? UI.good : UI.danger
+  const { states } = config.delivery
+  return dmg < states.cracked ? UI.gem : dmg < states.critical ? UI.good : UI.danger
 }
 
 /**
  * Angka damage + bar 0-100: bagian kepingan (sengaja) dari kiri, bagian terbuang (tidak sengaja,
- * merah bergaris) dari kanan, penanda di posisi total. Zona terima = bingkai emas. (x,y) = kiri-atas bar.
+ * merah bergaris) dari kanan, penanda di posisi total. (x,y) = kiri-atas bar.
  */
 export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wasted: number, x: number, y: number): void {
-  const { accept, texts, colors } = config.delivery
+  const { texts, colors } = config.delivery
   const w = 260
   const h = 12
   ui.text(ctx, `${texts.damage}: ${dmg} / 100`, x, y - 19, { size: 17, weight: 'bold', color: UI.parchment })
@@ -102,15 +102,6 @@ export function drawDamageMeter(ctx: CanvasRenderingContext2D, dmg: number, wast
     ctx.fillRect(tx - 1, y - 5, 2, h + 10)
     diamond(ctx, tx, y - 7, 4)
   }
-  const zx = x + (w * accept.min) / 100
-  const zw = (w * (accept.max + 1 - accept.min)) / 100
-  ctx.strokeStyle = UI.ink
-  ctx.lineWidth = 4
-  ctx.strokeRect(zx, y - 4, zw, h + 8)
-  ctx.strokeStyle = UI.gold
-  ctx.lineWidth = 2
-  ctx.strokeRect(zx, y - 4, zw, h + 8)
-  ui.text(ctx, `${accept.min}-${accept.max}`, zx + zw / 2, y + h + 13, { size: 11, weight: 'bold', color: UI.gold, align: 'center' })
 }
 
 /** Kepingan di tas (berlian kaca) + soket level (permata kosong/terisi). */

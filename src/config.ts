@@ -45,8 +45,8 @@ export interface EnemyDef {
 /**
  * Anggaran level (PIVOT, RENCANA.md). Damage: jatuh dari diam <= 5 tile dan lompat turun <= 2 tile aman;
  * jatuh 6 tile ~12; 7+ tile atau lompat turun >= 4 tile = 25; menyentuh '^' = 10; menabrak dinding di udara = 3.
- * '=' = batu altar (lompat masuk = kepingan, shardCost 20), soket wajib.
- * Aturan: damage wajib >= 50, ruang salah 15-25 sebelum 79.
+ * '=' = batu altar (lompat masuk = kepingan, shardCost 25), soket wajib.
+ * Aturan: altar menerima relik apa pun yang belum hancur (< 100); ruang salah 15-25 sebelum 99.
  * Hanya 2 level, keduanya memakai kepingan + soket (tutorial First Crack, Soft Landing, Orange Stone dibuang).
  */
 
@@ -55,7 +55,7 @@ export interface EnemyDef {
  * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 (kolom 7) membuka jembatan '%' kolom 9-15;
  * di bawahnya lubang dengan '^' dua baris lebih rendah (jatuh = +10, terlempar keluar). Soket 2-3
  * (kolom 18 dan 23) membuka segel '|' kolom 20 dan 25. Semua aset berjarak >= 1 tile (spacing.ts).
- * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 79 - 60 = 19.
+ * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 99 - 75 = 24.
  */
 const ALTAR_STONE = [
   '################################',
@@ -79,11 +79,11 @@ const ALTAR_STONE = [
 ] as const
 
 /**
- * Level 2 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (60).
+ * Level 2 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (75).
  * Rute melompati pilar 2 tile (kolom 9-10 dan 13-14) di atas lantai '^' (10 per sentuhan); jembatan
  * '%' kolom 15-20 juga di atas '^'. Urutan soket mengikuti rute: s1 (kolom 5) segel kolom 7,
  * s2 (di pilar kedua, kolom 13) jembatan, s3 (kolom 23) segel kolom 25. Aset berjarak >= 1 tile.
- * Wajib 3 x 20 = 60, jatuhan wajib 0. Ruang salah 19 = satu sentuhan hazard (+3 dinding) masih aman.
+ * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 24 = dua sentuhan hazard (+3 dinding) masih aman.
  */
 const THIN_MARGIN = [
   '################################',
@@ -112,7 +112,7 @@ export const config = {
   /** Lore singkat di layar judul (Inggris). */
   lore: [
     'The relic anchors the world. Seals open only to its own shards.',
-    'The altar reads a relic by its cracks: it accepts 50-79, never whole, never ruined.',
+    'The altar takes any relic that still holds together. Only shards open the seals.',
   ],
 
   /** Resolusi logis. Canvas diskalakan ke jendela dengan letterbox. */
@@ -284,7 +284,7 @@ export const config = {
   },
 
   /**
-   * Fragile Delivery (scenes/delivery). Relik di tas; antar dalam keadaan RETAK (damage 50-79) ke altar.
+   * Fragile Delivery (scenes/delivery). Relik di tas; antar ke altar sebelum hancur (damage < 100).
    * Pemilik sub-bagian: levels = Level (#2), colors = Low-spec/Art (#3/#4),
    * texts = siapa pun yang menambah teks (bahasa Inggris), sisanya Lead (#1).
    */
@@ -297,7 +297,7 @@ export const config = {
      * 'o' soket, '%' jembatan glitch, '|' segel. Desain dan hitungan anggaran di atas `config`.
      */
     levels: [
-      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it cracked (50-79).', slamHint: true, rows: ALTAR_STONE },
+      { name: 'Altar Stone', hint: 'Jump hard onto the altar stone to break off a shard. Press E at a socket.', goal: 'Break shards off the relic to open the way. Deliver it before it shatters.', slamHint: true, rows: ALTAR_STONE },
       { name: 'Thin Margin', hint: 'Every touch of red costs relic. Carry three shards across without a slip.', goal: '', slamHint: false, rows: THIN_MARGIN },
     ],
     /** Efek permukaan pada damage benturan: round(dasar * mul) + bonus (lihat surfaces.ts). */
@@ -332,7 +332,7 @@ export const config = {
      * jadi slamSpeed di atasnya: lompat turun ke cekungan '=' sedalam 1 tile (~724) = banting,
      * berjalan turun (~340) = tidak.
      */
-    shardCost: 20,
+    shardCost: 25,
     slamSpeed: 700,
     /** Tile pivot. Kunci = tile tertutup, *Open = setelah soket terisi. */
     tiles: { socket: 'o', socketFilled: 'O', bridge: '%', bridgeOpen: '&', seal: '|', sealOpen: ':' },
@@ -340,7 +340,8 @@ export const config = {
     socketRadius: 4,
     /** Jarak (px) kurir ke soket untuk menekan E. */
     socketRange: 46,
-    accept: { min: 50, max: 79 },
+    /** Shift = sprint: lebih cepat, tapi tiap `interval` dtk di tanah relik +`add` (terbuang). */
+    sprint: { speedMul: 1.6, interval: 0.5, add: 2 },
     /** Batas state artefak (damage minimum). */
     states: { chipped: 25, cracked: 50, critical: 80, shattered: 100 },
     scanTime: 1,
@@ -397,10 +398,10 @@ export const config = {
       retry: 'Press Enter or R to retry',
       toMenu: 'Press Enter to return to the menu',
       skip: 'Press Enter to skip',
-      hint: 'A/D move · SPACE jump · E place shard · R restart · ESC menu',
+      hint: 'A/D move · SHIFT sprint (cracks) · SPACE jump · E shard · R restart',
       shards: 'SHARDS',
       noRelic: 'Not enough relic left. Press R.',
-      tooCracked: 'Too cracked for the altar. Press R.',
+      tooCracked: "The relic can't survive what's left. Press R.",
       socketHint: 'Press E to place a shard',
       socketEmpty: 'No shard. Jump hard onto an orange altar stone.',
       sockets: 'SOCKETS',

@@ -23,9 +23,11 @@ export interface Relic {
   hazardT: number
   /** Sedang dilempar hazard: lompatan tidak dipotong walau tombol lompat dilepas. */
   launched: boolean
+  /** Detik sprint di tanah sejak guncangan terakhir (sprint.ts). */
+  jostleT: number
 }
 
-export type ImpactKind = 'land' | 'wall' | 'hazard' | 'slam'
+export type ImpactKind = 'land' | 'wall' | 'hazard' | 'slam' | 'jostle'
 
 /** Satu benturan. add = damage yang ditambahkan (0 = benturan ringan / masih cooldown). */
 export interface Impact {
@@ -44,7 +46,7 @@ export interface Before {
 }
 
 export function makeRelic(): Relic {
-  return { damage: 0, wasted: 0, shards: 0, cooldown: 0, hazardT: 0, launched: false }
+  return { damage: 0, wasted: 0, shards: 0, cooldown: 0, hazardT: 0, launched: false, jostleT: 0 }
 }
 
 export function getArtifactState(damage: number): ArtifactState {
@@ -134,12 +136,12 @@ export function stepRelic(r: Relic, b: PlatformBody, map: TileMap, prev: Before,
   return null
 }
 
-function hurt(r: Relic, hit: Impact, counts: boolean): Impact {
+export function hurt(r: Relic, hit: Impact, counts: boolean, cooldown = true): Impact {
   hit.add = Math.min(hit.add, 100 - r.damage)
   if (hit.add <= 0) return hit
   r.damage += hit.add
   if (counts) r.wasted += hit.add
-  r.cooldown = config.delivery.impactCooldown
+  if (cooldown) r.cooldown = config.delivery.impactCooldown
   return hit
 }
 
@@ -148,10 +150,10 @@ export function shardsNeeded(r: Relic, emptySockets: number): number {
   return Math.max(0, emptySockets - r.shards)
 }
 
-/** True bila relik tidak cukup lagi: damage + kepingan yang masih harus dibuat > accept.max. */
+/** True bila relik tidak cukup lagi: damage + kepingan yang masih harus dibuat akan menghancurkannya. */
 export function relicShort(r: Relic, emptySockets: number): boolean {
   const D = config.delivery
-  return r.damage + shardsNeeded(r, emptySockets) * D.shardCost > D.accept.max
+  return r.damage + shardsNeeded(r, emptySockets) * D.shardCost >= D.states.shattered
 }
 
 /**

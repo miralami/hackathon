@@ -6,7 +6,7 @@ import type { Scene } from '../../core/scene'
 import { juice } from '../../systems/juice'
 import { moveX } from '../../systems/modifiers'
 import { particles } from '../../systems/particles'
-import { centerOf, DEFAULT_TUNING, makePlatformBody, stepPlatformer } from '../../systems/platformer'
+import { centerOf, makePlatformBody, stepPlatformer } from '../../systems/platformer'
 import type { PlatformBody } from '../../systems/platformer'
 import { MenuScene } from '../menu'
 import { bindArt } from './art'
@@ -23,6 +23,7 @@ import { drawScreen } from './screens'
 import { findSockets, openSocket, socketNear } from './seals'
 import type { Socket } from './seals'
 import { bindSounds } from './sounds'
+import { sprintTuning, stepJostle } from './sprint'
 import type { ArtifactState, DeliveryView, Phase } from './types'
 
 /** Pemilik: Lead (#1). State + input + alur level + event; dibaca render/hud/screens lewat DeliveryView. */
@@ -134,21 +135,23 @@ export class DeliveryScene implements Scene, DeliveryView {
     const dir = moveX()
     if (dir) this.facing = Math.sign(dir)
     const prev = before(b)
+    const sprinting = input.isDown('ShiftLeft', 'ShiftRight')
     const jumped = stepPlatformer(b, this.level.map, {
       x: dir,
       jumpPressed: input.wasPressed('Space', 'KeyW', 'ArrowUp'),
       jumpHeld: input.isDown('Space', 'KeyW', 'ArrowUp') || launching(this.relic, b),
-    }, DEFAULT_TUNING, dt)
+    }, sprintTuning(sprinting && b.onGround), dt)
     const feet = { x: b.x + b.w / 2, y: b.y + b.h }
     if (jumped) events.emit('courier:jump', feet)
     this.stepDist = b.onGround ? this.stepDist + Math.abs(b.vx) * dt : 0
     if (this.stepDist >= 34) { this.stepDist = 0; events.emit('courier:step', feet) }
 
-    const hit = stepRelic(this.relic, b, this.level.map, prev, dt, this.sockets.length > 0)
+    const counts = this.sockets.length > 0
+    const hit = stepRelic(this.relic, b, this.level.map, prev, dt, counts) ?? stepJostle(this.relic, b, sprinting, dt, counts)
     // Banting = 'shard:gain' saja (bukan retak tidak sengaja), supaya efek/suara bisa membedakan.
     const ev = { damage: this.relic.damage, x: hit?.x ?? 0, y: hit?.y ?? 0 }
     if (hit?.kind === 'slam') events.emit('shard:gain', { ...ev, shards: this.relic.shards })
-    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, kind: hit.kind, wasted: this.sockets.length > 0 })
+    else if (hit) events.emit('artifact:impact', { ...ev, speed: hit.speed, add: hit.add, kind: hit.kind, wasted: counts })
 
     const c = centerOf(b)
     this.nearSocket = socketNear(this.sockets, c.x, c.y, config.delivery.socketRange)

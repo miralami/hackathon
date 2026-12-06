@@ -28,13 +28,9 @@ export function inZone(zone: Rect, x: number, y: number): boolean {
   return x >= zone.x && x <= zone.x + zone.w && y >= zone.y && y <= zone.y + zone.h
 }
 
-/** Hasil scan untuk damage tertentu. */
+/** Hasil scan: altar menerima relik apa pun yang belum hancur (rute tersegel sudah memaksa berkorban). */
 export function judge(damage: number): ReceiverResult {
-  const { accept, states } = config.delivery
-  if (damage >= states.shattered) return 'shattered'
-  if (damage < accept.min) return 'intact'
-  if (damage > accept.max) return 'damaged'
-  return 'accepted'
+  return damage >= config.delivery.states.shattered ? 'shattered' : 'accepted'
 }
 
 /** Kurir diam (di tanah, |vx| kecil) di zona selama scanTime -> satu hasil scan (selain itu null). */

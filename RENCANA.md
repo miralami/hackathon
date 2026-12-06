@@ -25,6 +25,11 @@ di angka target, dan efek low-spec hanya kosmetik (risiko yang sudah dicatat GDD
   ditolak, 80-99 ditolak, 100 = relik hancur dan **dunia runtuh** (gagal).
 - Low-spec tetap: makin retak relik, makin rusak dunia. Sekarang ada alasannya: dunia bocor lewat retakan relik.
 
+> **Keputusan 6 Des (ikuti usulan "integritas = mata uang"):** aturan altar 50-79 dihapus. Altar menerima relik
+> apa pun yang belum hancur (< 100); rute tersegel sudah memaksa berkorban. `shardCost` 20 -> 25 (3 soket = 75,
+> ruang salah 24). Baru: Shift = sprint (1,6x, hanya di tanah), tiap 0,5 dtk sprint +2 retak terbuang (`sprint.ts`).
+> Hitungan "79" di bawah ini sudah usang; batasnya sekarang 99.
+
 ### Kenapa ini lose to win (bukan sekadar biaya)
 
 - Relik utuh **tidak bisa** menang: segel tidak terbuka dan altar menolak. Kalah (rusak) itu wajib.

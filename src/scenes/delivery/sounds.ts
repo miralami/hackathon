@@ -15,6 +15,8 @@ export function bindSounds(): () => void {
         audio.sfx(kind === 'land' ? 'land' : 'hit', kind === 'land' ? 1 : 0.9)
         return
       }
+      // Guncangan sprint: retak kecil bernada tinggi, tanpa 'hurt' (terjadi berulang).
+      if (kind === 'jostle') return audio.sfx('crack', 1.5)
       audio.sfx('crack', (wasted ? 0.85 : 1.3) - add / 60)
       if (wasted) audio.sfx('hurt', 0.7)
     }),
