@@ -135,7 +135,8 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
   (level tutorial lama dibuang).
   Di bawah setiap jembatan `%` wajib hazard `^`. Hazard itu harus **4 tile di bawah lantai** (pantulan `^` ~3,7 tile, jadi
   tidak sampai tepi seberang dan jembatan tidak bisa dilewati tanpa soket), dengan pijakan 2 tile di bawah lantai di
-  sisi asal supaya kurir yang jatuh bisa naik kembali. Jembatan minimal 6 tile.
+  sisi asal supaya kurir yang jatuh bisa naik kembali. Jembatan **minimal 8 tile**: lompat jalan menjangkau 6 tile dan
+  lompat sprint 7 tile (diukur dengan fisika game), jadi jembatan 6-7 tile bisa dilompati tanpa soket.
 - **Level delivery baru/ubah**: Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih. Validator `spacing.ts` (`spacingIssues(rows)`) memberi
   peringatan konsol saat dev; perbaiki sampai kosong.
 
