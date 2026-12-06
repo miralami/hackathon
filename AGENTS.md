@@ -148,6 +148,8 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
   diam/lari, pose mendarat/menaruh/kena dari `courierPose`). `courier_full.png` Gemini hanya cadangan.
   **Latar** = gambar tim 3 lapis (`backgroundArt.ts`: `forest_bg`, `swamp_bg`, `ferns_fg`, 2x diulang ke samping),
   dipanggil sebelum parallax Gemini; dipakai juga di menu/backdrop.
+  **Segel dan altar** (`runeArt.ts`): deret segel `|` = satu tiang `rune_wall.png` (tutup, badan rune diulang, alas;
+  trapdoor mendatar diputar 90 derajat; terbuka `:` transparan). Altar = `portal.png` 8 frame berputar 2x + cahaya keadaan.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - **Musuh skeleton** (Patroller, `enemies.ts` + gambar `enemyArt.ts` dari `art/export/skeleton.png`, 12 frame 16x16):
   karakter `e` di level ber-`enemies: true` (L2 di ujung jembatan, L3 di atas menjaga soket terakhir + trapdoor). Patroli, berbalik

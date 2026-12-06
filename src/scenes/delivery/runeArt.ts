@@ -1,0 +1,79 @@
+import { config } from '../../config'
+import { draw } from '../../systems/draw'
+import { tileAt } from '../../systems/tilemap'
+import type { TileMap } from '../../systems/tilemap'
+import type { ReceiverState } from './receiver'
+import portalUrl from '../../../art/export/portal.png'
+import wallUrl from '../../../art/export/rune_wall.png'
+
+/**
+ * Pemilik: Art (#4). Segel dan altar gambar tim.
+ * rune_wall.png (32x256): tutup 0-15, badan rune 16-247 (diulang sesuai panjang), alas 248-255. Satu deret segel
+ * '|' digambar sebagai satu tiang utuh dari tile pertamanya; deret mendatar (trapdoor) diputar 90 derajat.
+ * Segel terbuka ':' = tiang yang sama, transparan. portal.png: 8 frame 32x48 berputar, digambar 2x rata bawah zona
+ * altar dengan cahaya warna keadaan (diam ungu, scan biru, terima hijau, tolak merah).
+ */
+function load(url: string): HTMLImageElement {
+  const img = new Image()
+  img.src = url
+  return img
+}
+const IMG = { wall: load(wallUrl), portal: load(portalUrl) }
+const ready = (img: HTMLImageElement): boolean => img.complete && img.naturalWidth > 0
+const CAP = 16
+const BASE = 8
+const BODY = 256 - CAP - BASE
+
+/** Tiang selebar 32 (x -1..31 lokal) dan sepanjang `len` mulai y = 0 lokal. */
+function pillar(g: CanvasRenderingContext2D, len: number): void {
+  const img = IMG.wall
+  g.drawImage(img, 0, 0, 32, CAP, -1, 0, 32, CAP)
+  for (let y = CAP; y < len - BASE; y += BODY) {
+    const h = Math.min(BODY, len - BASE - y)
+    g.drawImage(img, 0, CAP, 32, h, -1, y, 32, h)
+  }
+  g.drawImage(img, 0, 256 - BASE, 32, BASE, -1, len - BASE, 32, BASE)
+}
+
+/** Segel '|' / ':' sebagai tiang rune. True = tile ini sudah ditangani (termasuk tile lanjutan deret). */
+export function drawRuneSeal(g: CanvasRenderingContext2D, map: TileMap, ch: string, x: number, y: number, s: number): boolean {
+  const T = config.delivery.tiles
+  if ((ch !== T.seal && ch !== T.sealOpen) || !ready(IMG.wall)) return false
+  const c = Math.round(x / s)
+  const r = Math.round(y / s)
+  const side = tileAt(map, c - 1, r) === ch || tileAt(map, c + 1, r) === ch
+  const vertical = tileAt(map, c, r - 1) === ch || tileAt(map, c, r + 1) === ch || !side
+  // Hanya tile pertama deret yang menggambar; sisanya cukup dilewati.
+  if (vertical ? tileAt(map, c, r - 1) === ch : tileAt(map, c - 1, r) === ch) return true
+  let n = 1
+  while (tileAt(map, vertical ? c : c + n, vertical ? r + n : r) === ch) n++
+  g.save()
+  g.imageSmoothingEnabled = false
+  if (ch === T.sealOpen) g.globalAlpha *= 0.25
+  if (vertical) g.translate(x, y)
+  else {
+    g.translate(x, y + s)
+    g.rotate(-Math.PI / 2)
+  }
+  pillar(g, n * s)
+  g.restore()
+  return true
+}
+
+const LIGHT = ['#b48cf0', '#8fd3ff', '#9be15d', '#ff6b5b']
+
+export function drawPortalArt(g: CanvasRenderingContext2D, r: ReceiverState, t: number): boolean {
+  if (!ready(IMG.portal)) return false
+  let i = 0
+  if (r.scanT > 0) i = 1
+  else if (r.result && r.resultT > 0) i = r.result === 'accepted' ? 2 : 3
+  const z = r.zone
+  const cx = Math.round(z.x + z.w / 2)
+  const bottom = Math.round(z.y + z.h)
+  draw.glow(g, cx, bottom - 52, 50, LIGHT[i]!, i === 0 ? 0.25 + 0.08 * Math.sin(t * 2) : 0.5)
+  const f = Math.floor(t * (r.scanT > 0 ? 20 : 10)) % 8
+  g.imageSmoothingEnabled = false
+  g.drawImage(IMG.portal, f * 32, 0, 32, 48, cx - 32, bottom - 96, 64, 96)
+  if (i > 1) draw.glow(g, cx, bottom - 52, 30, LIGHT[i]!, 0.35)
+  return true
+}
