@@ -123,7 +123,7 @@ adalah tebing 5 tile (lompat biasa maks 3), dua segel setinggi langit-langit (do
 Level berkemampuan baru: pakai segel setinggi langit-langit atau tebing, jangan jembatan (double jump 10 tile).
 **Echo (`echo.ts`)**: tiap 10 damage terbuang di level itu muncul satu hantu (maks 3), mulai L2 (`enemies.echoFrom`,
 L1 bebas). Memakai musuh `ghost` yang sudah ada (perilaku `spirits.ts`, gambar `spiritArt.ts`), muncul 280 px dari
-kurir dengan jeda 1,2 dtk; dibunuh dash/lemparan dan tidak muncul lagi. Event `enemy:echo`; banner di `abilityHud.ts`.
+kurir dengan jeda 1,2 dtk, minimal 8 dtk antar Echo (`echoGap`, rem spiral); dibunuh dash/lemparan dan tidak muncul lagi. Event `enemy:echo`; banner di `abilityHud.ts`.
 **HUD Pivot 2 (`abilityHud.ts`, digambar setelah `drawHud`)**: bagian scar berarsir + "SCAR n" di meter, penanda
 emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya level `abilities: true`), banner
 "... UNLOCKED" 3,5 dtk (`AbilityState.notice`). Layar intro menulis scar bawaan bila ada. `hud.ts` tidak diubah.
@@ -160,7 +160,7 @@ emas target (scar + par), tanda ambang 25/50 dan baris DOUBLE JUMP / DASH (hanya
   skeleton tetapi lebih cepat dan menyembur api 40 px tanpa maju (`config.delivery.enemies.demon`).
   **Aturan tile musuh (`enemyTiles.ts`):** musuh tidak menginjak segel lantai `|` (trapdoor) dan tidak masuk lorong
   setinggi 2 tile atau kurang (kurir tidak bisa melompatinya di sana); demon juga tidak membidik kurir yang berada di
-  lorong rendah. Jadi terowongan L3 aman, pertarungan ada di ruang altar (kurir sudah tanpa kepingan: hanya menghindar).
+  lorong rendah (bola api maupun semburan). Jadi terowongan L3 aman, pertarungan ada di ruang altar (kurir sudah tanpa kepingan: hanya menghindar).
   Demon juga menembakkan **bola api** (`fireball.ts`, gambar `art/export/fireball.png`, angka `config.delivery.enemies.fireball`)
   bila kurir sejajar di depan di luar jangkauan semburan (sampai 270 px): buka mulut 0,5 dtk, bola api lurus 190 px/dtk,
   meledak di tile padat atau kurir (+6), maks satu di layar, jeda 2,4 dtk. Melintasi jembatan tertutup; dihindari dengan melompat.

@@ -16,12 +16,14 @@ export interface EchoState {
   spawned: number
   /** Sisa detik pemberitahuan HUD (abilityHud.ts). */
   noticeT: number
+  /** Sisa detik sebelum Echo berikutnya boleh muncul (echoGap): mengerem spiral kena Echo -> Echo baru. */
+  gapT: number
 }
 
 const NOTICE_TIME = 3
 
 export function makeEcho(): EchoState {
-  return { spawned: 0, noticeT: 0 }
+  return { spawned: 0, noticeT: 0, gapT: 0 }
 }
 
 /** Jumlah Echo yang seharusnya sudah muncul untuk damage terbuang ini. */
@@ -35,7 +37,8 @@ export function echoTarget(levelIndex: number, wasted: number): number {
 export function stepEcho(st: EchoState, levelIndex: number, wasted: number, list: Enemy[], map: TileMap,
   b: PlatformBody, dt: number): Enemy | null {
   st.noticeT = Math.max(0, st.noticeT - dt)
-  if (st.spawned >= echoTarget(levelIndex, wasted)) return null
+  st.gapT = Math.max(0, st.gapT - dt)
+  if (st.gapT > 0 || st.spawned >= echoTarget(levelIndex, wasted)) return null
   const E = config.delivery.enemies
   const G = E.ghost
   const s = map.size
@@ -49,5 +52,6 @@ export function stepEcho(st: EchoState, levelIndex: number, wasted: number, list
   list.push(e)
   st.spawned++
   st.noticeT = NOTICE_TIME
+  st.gapT = E.echoGap
   return e
 }

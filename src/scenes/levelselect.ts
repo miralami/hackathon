@@ -67,7 +67,7 @@ export class LevelSelectScene implements Scene {
     const y = r.y + lift
     // Ukuran teks menyusut bila kartu sempit (banyak level) supaya tidak keluar kartu.
     const fit = (str: string, size: number, weight: 'normal' | 'bold' = 'normal'): number =>
-      Math.min(size, Math.floor((size * (r.w - 20)) / Math.max(1, ui.measure(ctx, str, size, weight))))
+      Math.min(size, Math.floor((size * (r.w - 36)) / Math.max(1, ui.measure(ctx, str, size, weight))))
     goldText(ctx, NUMERALS[i] ?? String(i + 1), cx, y + 50, 48, sel, open ? 1 : 0.4)
     ui.text(ctx, name.toUpperCase(), cx, y + 100, { size: fit(name.toUpperCase(), 18, 'bold'), weight: 'bold', color: open ? UI.parchment : UI.muted, align: 'center' })
     divider(ctx, cx, y + 122, r.w - 60, open ? 1 : 0.4)
