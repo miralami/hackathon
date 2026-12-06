@@ -118,7 +118,7 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
 - Angka, level, warna, dan teks (bahasa Inggris) di `config.delivery`.
 - **Sprite pixel-art** (pengecualian aturan "tanpa aset eksternal", keputusan tim): `art.ts` memuat PNG
   dari `art/export/`, hasil olahan paket online (High Forest oleh Anokolisa + Magic Items oleh
-  JedimeisterX), kecuali kurir bertudung `courier.png` (sprite lama tim). Kredit wajib dijaga: `art/CREDITS.md` dan baris kredit di layar judul. `render.ts`, `level.ts`,
+  JedimeisterX), kecuali kurir `courier.png` (digambar tim di Piskel). Kredit wajib dijaga: `art/CREDITS.md` dan baris kredit di layar judul. `render.ts`, `level.ts`,
   `receiver.ts` memanggil `draw*Art` dulu dan jatuh ke gambar prosedural bila gambar belum termuat.
   Bloom dimatikan selama scene delivery (`bindArt`).
 - Urutan render: dunia ke offscreen sesuai tier damage (low-spec) -> partikel -> HUD tajam -> overlay layar.
