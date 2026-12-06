@@ -286,11 +286,11 @@ export function relicHold(b: PlatformBody, facing: number, t: number): { x: numb
   return { x: Math.round(chestX + (headX - chestX) * k), y: Math.round(chestY + (headY - chestY) * k) }
 }
 
-// ---- relik dipegang kurir (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
+// ---- relik dipegang kurir: art/export/relic.png (24x24; pristine 0-1, chipped 2, cracked 3, critical 4) ----
+// relic.png dipakai lebih dulu; relic_crystal.png Gemini (gRelic) hanya cadangan bila relic.png belum termuat.
 export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, dmg: number, t: number): boolean {
   const p = relicHold(b, facing, t)
-  if (gRelic(g, p.x, p.y, dmg, t)) return true
-  if (!ready(IMG.relic)) return false
+  if (!ready(IMG.relic)) return gRelic(g, p.x, p.y, dmg, t)
   const s = config.delivery.states
   const i = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : pick([0, 1], [1.2, 0.15], t)
   frame(g, IMG.relic, i, 24, 24, p.x - 12, p.y - 12)
