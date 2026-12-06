@@ -4,7 +4,7 @@
     512,
     329
   ],
-  "note": "Digenerate prosedural oleh skrip Aseprite art/tools/ui_overgrown_gen.lua (tanpa menempel gambar AI). Bisa dibuka & dipoles di art/export/ui_overgrown.aseprite.",
+  "note": "UI spritesheet atlas (ui_overgrown.png).",
   "frames": {
     "hud_bar": {
       "rect": [4, 4, 309, 68],
