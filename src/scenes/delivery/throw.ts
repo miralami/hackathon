@@ -3,7 +3,7 @@ import type { PlatformBody } from '../../systems/platformer'
 import { solidAt } from '../../systems/tilemap'
 import type { TileMap } from '../../systems/tilemap'
 import type { Relic } from './artifact'
-import { killEnemy } from './enemies'
+import { killEnemy, tuneOf } from './enemies'
 import type { Enemy } from './enemies'
 
 /**
@@ -78,10 +78,16 @@ function fly(s: LooseShard, map: TileMap, enemies: Enemy[], out: ThrowStep, dt: 
   else s.y = ny
   for (const e of enemies) {
     if (!e.alive || s.x + HALF < e.x || s.x - HALF > e.x + e.w || s.y + HALF < e.y || s.y - HALF > e.y + e.h) continue
-    killEnemy(e)
-    out.kills.push(e)
+    // Cangkang batu (armored): kepingan hanya memantul.
+    if (!tuneOf(e.kind).armored) {
+      killEnemy(e)
+      out.kills.push(e)
+    }
     s.vx = -s.vx * T.bounce
     s.vy = -T.lift * 0.8
+    // Keluar dari badan musuh supaya tidak memantul lagi di frame berikutnya.
+    s.x = s.vx < 0 ? e.x - HALF - 1 : e.x + e.w + HALF + 1
+    break
   }
 }
 

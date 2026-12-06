@@ -5,6 +5,7 @@ import { hurt } from './artifact'
 import type { Relic } from './artifact'
 import { blocked, lowCeiling } from './enemyTiles'
 import { makeFireball, stepFireball } from './fireball'
+import { spawnSpirits, stepSpirit } from './spirits'
 import type { Fireball } from './fireball'
 
 /**
@@ -13,11 +14,12 @@ import type { Fireball } from './fireball'
  * Bolak-balik, berbalik di dinding/tepi (jembatan tertutup dan segel lantai '|' = tepi), ancang-ancang lalu
  * menyerang bila kurir di depan: skeleton menusuk sambil maju, demon menyembur api lebih jauh tanpa maju.
  * Demon juga menembakkan bola api (fireball.ts) bila kurir sejajar di depan tetapi di luar jangkauan semburan.
+ * Kura-kura batu (L4): ancang-ancang lalu berguling kencang sampai terhalang; cangkangnya kebal lemparan (armored).
  * Sentuhan atau tusukan: +touchAdd terbuang lewat hurt(), kurir terlempar, skeleton tidak bisa mengenai lagi
  * selama `invuln` dtk. Tidak bisa diinjak; rubuh oleh kepingan yang dilempar (F, throw.ts) atau dash (prompt 12).
  * Belum: Drifter, Sentinel, Echo (prompt 13).
  */
-export type EnemyKind = 'patroller' | 'demon' | 'drifter' | 'sentinel'
+export type EnemyKind = 'patroller' | 'demon' | 'turtle' | 'ghost' | 'eye' | 'drifter' | 'sentinel'
 
 /**
  * walk -> (kurir di depan) windup -> thrust -> recover -> walk; cast = demon membuka mulut lalu menembak bola api;
@@ -46,6 +48,8 @@ export interface Enemy {
   /** Bola api demon yang sedang terbang/meledak (maks satu), dan jeda sebelum boleh menembak lagi. */
   shot: Fireball | null
   shotCool: number
+  /** Mata (spirits.ts): ujung laser di sumbu x (sampai tile padat pertama). */
+  beamX: number
 }
 
 /** Sentuhan atau bunuh satu frame; index.ts memancarkannya sebagai 'enemy:hit' / 'enemy:kill'. */
@@ -59,46 +63,40 @@ export interface EnemyEvent {
 
 interface Box { x: number; y: number; w: number; h: number }
 
-const overlap = (a: Box, b: Box): boolean => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
+export const overlap = (a: Box, b: Box): boolean => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y
 
 /** Angka musuh yang berpatroli (lihat komentar config.delivery.enemies.skeleton). */
 export interface PatrolTuning {
   w: number; h: number; speed: number; turnPause: number; sight: number; turnNear: number; lunge: number
   windup: number; thrust: number; recover: number; cool: number; reach: number; knockX: number; knockY: number
+  /** Kebal kepingan yang dilempar (memantul). */
+  armored?: boolean
+  /** Hanya melukai saat menyerang (thrust); sentuhan saat jalan/pusing aman. */
+  idleSafe?: boolean
 }
 
 /** Angka per jenis musuh yang berpatroli. */
 export function tuneOf(kind: EnemyKind): PatrolTuning {
   const E = config.delivery.enemies
-  return kind === 'demon' ? E.demon : E.skeleton
+  return kind === 'demon' ? E.demon : kind === 'turtle' ? E.turtle : E.skeleton
 }
 
 /** Musuh awal level dari titik spawn (karakter config.delivery.enemies.chars), berdiri di lantai tile-nya. */
 export function spawnEnemies(map: TileMap, enabled: boolean): Enemy[] {
   if (!enabled) return []
   const C = config.delivery.enemies.chars
-  return [...spawnKind(map, 'patroller', C.patroller), ...spawnKind(map, 'demon', C.demon)]
+  const walkers = [...spawnKind(map, 'patroller', C.patroller), ...spawnKind(map, 'demon', C.demon), ...spawnKind(map, 'turtle', C.turtle)]
+  return [...walkers, ...spawnSpirits(map)]
 }
 
 function spawnKind(map: TileMap, kind: EnemyKind, ch: string): Enemy[] {
   const S = tuneOf(kind)
-  return (map.spawns[ch] ?? []).map((p) => ({
-    kind,
-    x: p.x - S.w / 2,
-    y: p.y + map.size / 2 - S.h,
-    w: S.w,
-    h: S.h,
-    vx: 0,
-    vy: 0,
-    alive: true,
-    dir: -1,
-    mode: 'walk' as const,
-    t: 0,
-    cool: 0,
-    hitCool: 0,
-    shot: null,
-    shotCool: 0,
-  }))
+  return (map.spawns[ch] ?? []).map((p) => blankEnemy(kind, p.x - S.w / 2, p.y + map.size / 2 - S.h, S.w, S.h, -1))
+}
+
+/** Musuh baru dalam keadaan awal (dipakai juga spirits.ts). */
+export function blankEnemy(kind: EnemyKind, x: number, y: number, w: number, h: number, dir: number): Enemy {
+  return { kind, x, y, w, h, vx: 0, vy: 0, alive: true, dir, mode: 'walk', t: 0, cool: 0, hitCool: 0, shot: null, shotCool: 0, beamX: x }
 }
 
 /** Gerak semua musuh dan sentuhan ke kurir. Mengembalikan kejadian pertama di frame ini. */
@@ -114,7 +112,7 @@ export function killEnemy(e: Enemy): void {
   setMode(e, 'dead')
 }
 
-function setMode(e: Enemy, mode: EnemyMode): void {
+export function setMode(e: Enemy, mode: EnemyMode): void {
   e.mode = mode
   e.t = 0
 }
@@ -126,6 +124,7 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
   e.hitCool = Math.max(0, e.hitCool - dt)
   e.shotCool = Math.max(0, e.shotCool - dt)
   const shotHit = stepShot(e, map, b, relic, dt)
+  if (e.kind === 'ghost' || e.kind === 'eye') return stepSpirit(e, map, b, relic, dashing, dt)
   if (!e.alive) return shotHit
   const F = config.delivery.enemies.fireball
   const dx = b.x + b.w / 2 - (e.x + e.w / 2)
@@ -148,8 +147,10 @@ function stepOne(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dashing:
     setMode(e, 'recover')
   } else if (e.mode === 'windup' && e.t >= S.windup) setMode(e, 'thrust')
   else if (e.mode === 'thrust') {
-    if (!blocked(e, map)) e.x += e.dir * S.lunge * dt
-    if (e.t >= S.thrust) setMode(e, 'recover')
+    // Terhalang saat menyerang maju (tusukan skeleton, gulingan kura-kura) = serangan selesai.
+    if (blocked(e, map)) setMode(e, 'recover')
+    else e.x += e.dir * S.lunge * dt
+    if (e.mode === 'thrust' && e.t >= S.thrust) setMode(e, 'recover')
   }
   else if (e.mode === 'recover' && e.t >= S.recover) {
     e.cool = S.cool
@@ -172,7 +173,7 @@ function stepShot(e: Enemy, map: TileMap, b: PlatformBody, relic: Relic, dt: num
 function touch(e: Enemy, b: PlatformBody, relic: Relic, dashing: boolean, dx: number): EnemyEvent | null {
   const E = config.delivery.enemies
   const S = tuneOf(e.kind)
-  if (e.hitCool > 0) return null
+  if (e.hitCool > 0 || (S.idleSafe && e.mode !== 'thrust')) return null
   const blade = e.mode === 'thrust' && overlap({ x: e.dir > 0 ? e.x + e.w : e.x - S.reach, y: e.y + 8, w: S.reach, h: 12 }, b)
   if (!blade && !overlap(e, b)) return null
   const x = b.x + b.w / 2
@@ -185,7 +186,7 @@ function touch(e: Enemy, b: PlatformBody, relic: Relic, dashing: boolean, dx: nu
 }
 
 /** Kurir kena: +touchAdd terbuang, terlempar ke arah `away`, kebal `invuln` dtk terhadap musuh ini. */
-function strike(e: Enemy, b: PlatformBody, relic: Relic, away: number): EnemyEvent {
+export function strike(e: Enemy, b: PlatformBody, relic: Relic, away: number): EnemyEvent {
   const E = config.delivery.enemies
   const S = tuneOf(e.kind)
   const x = b.x + b.w / 2

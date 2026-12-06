@@ -49,6 +49,11 @@ export function bindSounds(): () => void {
       audio.sfx('hurt', 0.7)
     }),
     events.on('enemy:kill', () => audio.sfx('hit', 0.7)),
+    // Mata: dengung naik saat mengisi, desis-dengung saat laser. Hantu: rintihan saat beraura, desau saat menerjang.
+    events.on('enemy:cue', ({ kind, cue }) => {
+      if (kind === 'eye') audio.sfx(cue === 'fire' ? 'laserFire' : 'laserCharge')
+      else if (kind === 'ghost') audio.sfx(cue === 'dash' ? 'ghostDash' : 'ghostCharge')
+    }),
     // Lempar kepingan: desis lompat bernada tinggi; pungut lagi: dentang kepingan.
     events.on('shard:throw', () => audio.sfx('jump', 1.3)),
     events.on('shard:pickup', () => audio.sfx('shard', 1.2)),
