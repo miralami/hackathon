@@ -53,13 +53,12 @@ export interface EnemyDef {
 /**
  * Level 1 Altar Stone (kepingan pertama): cekungan '=' 3 tile (kolom 3-5) tepat di depan spawn
  * (lompat masuk = kepingan, jalan masuk = tidak). Soket 1 (kolom 7) membuka jembatan '%' kolom 9-15;
- * di bawahnya lubang dengan '^' dua baris lebih rendah (jatuh = +10, terlempar keluar). Soket 2-3
+ * di bawahnya lubang 4 tile dengan '^' (jatuh = +10). Pantulan tidak sampai tepi kanan, jadi jembatan tidak
+ * bisa dilewati tanpa soket; pijakan kolom 9 membawa kurir kembali ke kiri. Soket 2-3
  * (kolom 18 dan 23) membuka segel '|' kolom 20 dan 25. Semua aset berjarak >= 1 tile (spacing.ts).
  * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 99 - 75 = 24.
  */
 const ALTAR_STONE = [
-  '################################',
-  '################################',
   '################################',
   '################################',
   '################################',
@@ -75,13 +74,16 @@ const ALTAR_STONE = [
   '#P.....o..........o.|..o.|..RRR#',
   '###...###%%%%%%%################',
   '###===###.......################',
-  '#########^^^^^^^################',
+  '##########......################',
+  '##########......################',
+  '##########^^^^^^################',
 ] as const
 
 /**
  * Level 2 Thin Margin: satu-satunya cekungan '=' tepat di depan spawn, jadi 3 kepingan dibawa sejak awal (75).
  * Rute melompati pilar 2 tile (kolom 9-10 dan 13-14) di atas lantai '^' (10 per sentuhan); jembatan
- * '%' kolom 15-20 juga di atas '^'. Urutan soket mengikuti rute: s1 (kolom 5) segel kolom 7,
+ * '%' kolom 15-20 di atas lubang 4 tile berisi '^' (pantulan tidak sampai seberang; pijakan kolom 15
+ * kembali ke pilar kiri). Urutan soket mengikuti rute: s1 (kolom 5) segel kolom 7,
  * s2 (di pilar kedua, kolom 13) jembatan, s3 (kolom 23) segel kolom 25. Aset berjarak >= 1 tile.
  * Wajib 3 x 25 = 75, jatuhan wajib 0. Ruang salah 24 = dua sentuhan hazard (+3 dinding) masih aman.
  */
@@ -100,9 +102,9 @@ const THIN_MARGIN = [
   '#P...o.|.....o.........o.|..RRR#',
   '##...##..##..##%%%%%%###########',
   '##===##..##..##......###########',
-  '#######..##..##......###########',
-  '#######^^##^^##^^^^^^###########',
-  '################################',
+  '#######..##..###.....###########',
+  '#######^^##^^###.....###########',
+  '################^^^^^###########',
   '################################',
 ] as const
 

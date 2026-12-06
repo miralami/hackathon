@@ -121,7 +121,9 @@ baru (`-` satu arah, `c` rapuh, `u` pegas, `m` bergerak). Logika baru masuk `abi
 - 3 level di `config.delivery.levels`: L1 Altar Stone, L2 Thin Margin, L3 The Way Down (segel di lantai /
   trapdoor, altar di bawah titik mulai), semuanya kepingan + soket
   (level tutorial lama dibuang).
-  Di bawah setiap jembatan `%` wajib hazard `^`.
+  Di bawah setiap jembatan `%` wajib hazard `^`. Hazard itu harus **4 tile di bawah lantai** (pantulan `^` ~3,7 tile, jadi
+  tidak sampai tepi seberang dan jembatan tidak bisa dilewati tanpa soket), dengan pijakan 2 tile di bawah lantai di
+  sisi asal supaya kurir yang jatuh bisa naik kembali. Jembatan minimal 6 tile.
 - **Level delivery baru/ubah**: Jarak antar-aset: minimal 1 tile kosong antara dua objek berbeda (segel, soket, jembatan, batu altar, hazard, foam, altar/finish beserta bingkainya). Tidak boleh menempel atau tumpang tindih. Validator `spacing.ts` (`spacingIssues(rows)`) memberi
   peringatan konsol saat dev; perbaiki sampai kosong.
 
