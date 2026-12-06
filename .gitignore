@@ -6,3 +6,17 @@ dist
 
 audio-src/layers
 audio-src/render
+
+# Aset AI mentah / referensi (tidak boleh masuk repo maupun build)
+art/raw/
+art/ui_blueprint.html
+art/export/gemini_atlas.json
+art/export/courier_full.png
+art/export/enemies.png
+art/export/icons.png
+art/export/level_objects.png
+art/export/parallax_far.png
+art/export/parallax_mid.png
+art/export/parallax_near.png
+art/export/relic_crystal.png
+art/export/relic_states.png

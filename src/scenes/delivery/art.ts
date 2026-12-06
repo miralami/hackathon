@@ -1,4 +1,5 @@
 import { config } from '../../config'
+import { events } from '../../core/events'
 import { draw } from '../../systems/draw'
 import type { PlatformBody } from '../../systems/platformer'
 import { postfx } from '../../systems/postfx'
@@ -9,13 +10,13 @@ import { drawBridgeTile, drawPortal } from './artfx'
 import { drawBridgeArt } from './bridgeArt'
 import { drawLayeredBackground } from './backgroundArt'
 import { bindShardAltar, drawPortalArt, drawRuneSeal, drawShardAltar, drawStoneSocket } from './runeArt'
-import { bindGemini, courierPose, gAltar, gBackground, gCourier, gForestDecor, gRelic, gRelicState } from './artGemini'
 import type { ReceiverState } from './receiver'
 import altarUrl from '../../../art/export/altar.png'
 import bgUrl from '../../../art/export/bg_flat.png'
 import courierUrl from '../../../art/export/courier.png'
 import crystalsUrl from '../../../art/export/crystals.png'
 import decorUrl from '../../../art/export/decor.png'
+import forestUrl from '../../../art/export/forest_sheet.png'
 import grassUrl from '../../../art/export/grass_front.png'
 import socketUrl from '../../../art/export/socket.png'
 import { drawRelicPng, drawRelicSprite } from './relicArt'
@@ -24,11 +25,8 @@ import relicUrl from '../../../art/export/relic.png'
 import tilesUrl from '../../../art/export/tiles.png'
 
 /**
- * Pemilik: Art (#4). Urutan sumber per fungsi: sprite Gemini bersih (artGemini.ts, aset AI) ->
- * paket online (build_online_art.py; kredit art/CREDITS.md) -> gambar prosedural lama.
- * Jembatan memakai PNG tim (bridgeArt.ts) lebih dulu dari keduanya.
- * Setiap fungsi mengembalikan false bila gambar belum termuat, supaya pemanggil tetap memakai
- * gambar prosedural lama sebagai cadangan.
+ * Pemilik: Art (#4). Urutan sumber per fungsi: sprite Piskel tim -> skrip Aseprite / aset lokal ->
+ * gambar prosedural lama. Bebas aset AI generatif.
  */
 
 function load(url: string): HTMLImageElement {
@@ -36,8 +34,44 @@ function load(url: string): HTMLImageElement {
   img.src = url
   return img
 }
-const IMG = { altar: load(altarUrl), bg: load(bgUrl), courier: load(courierUrl), crystals: load(crystalsUrl), decor: load(decorUrl), grass: load(grassUrl), socket: load(socketUrl), relic: load(relicUrl), relicBig: load(relicBigUrl), tiles: load(tilesUrl) }
+const IMG = {
+  altar: load(altarUrl), bg: load(bgUrl), courier: load(courierUrl), crystals: load(crystalsUrl),
+  decor: load(decorUrl), forest: load(forestUrl), grass: load(grassUrl), socket: load(socketUrl),
+  relic: load(relicUrl), relicBig: load(relicBigUrl), tiles: load(tilesUrl),
+}
 const ready = (img: HTMLImageElement): boolean => img.complete && img.naturalWidth > 0
+
+const anim = { pendingPlace: false, pendingHurt: false, placeUntil: 0, hurtUntil: 0, landUntil: 0, wasGround: true }
+function bindCourierAnim(): () => void {
+  const offs = [
+    events.on('shard:place', () => { anim.pendingPlace = true }),
+    events.on('receiver:result', ({ result }) => { if (result === 'accepted') anim.pendingPlace = true }),
+    events.on('artifact:impact', ({ add }) => { if (add > 0) anim.pendingHurt = true }),
+  ]
+  return () => offs.forEach((off) => off())
+}
+function courierPose(b: PlatformBody, t: number): { hurt: boolean; place: boolean; land: boolean } {
+  if (anim.pendingPlace) { anim.placeUntil = t + 0.4; anim.pendingPlace = false }
+  if (anim.pendingHurt) { anim.hurtUntil = t + 0.35; anim.pendingHurt = false }
+  if (b.onGround && !anim.wasGround) anim.landUntil = t + 0.12
+  anim.wasGround = b.onGround
+  return { hurt: anim.hurtUntil > t, place: anim.placeUntil > t, land: anim.landUntil > t }
+}
+
+const FOREST_DECOR = [
+  [329, 92, 72, 50], [257, 75, 45, 66], [83, 73, 74, 66], [84, 155, 71, 60],
+] as const
+function drawForestDecor(g: CanvasRenderingContext2D, k: number, x: number, y: number, flip: boolean): void {
+  if (!ready(IMG.forest)) return
+  const [sx, sy, sw, sh] = FOREST_DECOR[k % FOREST_DECOR.length]!
+  g.imageSmoothingEnabled = false
+  if (!flip) { g.drawImage(IMG.forest, sx, sy, sw, sh, Math.round(x - sw / 2), Math.round(y - sh), sw, sh); return }
+  g.save()
+  g.translate(Math.round(x - sw / 2) + sw, Math.round(y - sh))
+  g.scale(-1, 1)
+  g.drawImage(IMG.forest, sx, sy, sw, sh, 0, 0, sw, sh)
+  g.restore()
+}
 
 /** Gambar frame ke-i (0-based) dari spritesheet horizontal. */
 function frame(g: CanvasRenderingContext2D, img: HTMLImageElement, i: number, fw: number, fh: number, x: number, y: number, flip = false, scale = 1): void {
@@ -73,7 +107,7 @@ function pick(frames: readonly number[], durs: readonly number[], t: number): nu
 export function bindArt(): () => void {
   const prev = postfx.bloom
   postfx.bloom = false
-  const off = bindGemini()
+  const off = bindCourierAnim()
   const offAltar = bindShardAltar()
   return () => {
     postfx.bloom = prev
@@ -88,7 +122,6 @@ export const tilesReady = (): boolean => ready(IMG.tiles)
 // ---- latar ----
 export function drawBackgroundArt(g: CanvasRenderingContext2D): boolean {
   if (drawLayeredBackground(g)) return true
-  if (gBackground(g)) return true
   if (!ready(IMG.bg)) return false
   g.imageSmoothingEnabled = false
   g.drawImage(IMG.bg, 0, 0, config.view.w, config.view.h)
@@ -242,7 +275,7 @@ export function drawDecorArt(g: CanvasRenderingContext2D, map: TileMap, avoid: R
   if (!list) decorCache.set(map, (list = placeDecor(map, avoid)))
   for (const d of list) {
     if (d.i === 200) continue
-    else if (d.i >= 100) gForestDecor(g, d.i - 100, d.x, d.y, d.flip)
+    else if (d.i >= 100) drawForestDecor(g, d.i - 100, d.x, d.y, d.flip)
     else frame(g, IMG.decor, d.i, 64, 64, d.x - 32, d.y - 64, d.flip)
   }
 }
@@ -270,7 +303,7 @@ function courierFrame(g: CanvasRenderingContext2D, i: number, x: number, y: numb
 }
 
 export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, t: number): boolean {
-  if (!ready(IMG.courier)) return gCourier(g, b, facing, t)
+  if (!ready(IMG.courier)) return false
   const pose = courierPose(b, t)
   let i = 0
   let bob = 0
@@ -337,7 +370,7 @@ export function drawRelicArt(g: CanvasRenderingContext2D, b: PlatformBody, facin
   const s = config.delivery.states
   const state = dmg >= s.critical ? 4 : dmg >= s.cracked ? 3 : dmg >= s.chipped ? 2 : 0
   if (drawRelicSprite(g, p.x, p.y, state, t, 1)) return true
-  if (!ready(IMG.relic)) return gRelic(g, p.x, p.y, dmg, t)
+  if (!ready(IMG.relic)) return false
   frame(g, IMG.relic, relicFrameFor(dmg, t), 24, 24, p.x - 12, p.y - 12)
   return true
 }
@@ -357,13 +390,12 @@ export function drawRelicFrame(g: CanvasRenderingContext2D, cx: number, cy: numb
     frame(g, IMG.relic, idx, 24, 24, cx - 12 * s, cy - 12 * s, false, s)
     return true
   }
-  return gRelicState(g, cx, cy, f, t, Math.max(1, Math.round(scale)))
+  return false
 }
 
 // ---- altar (132x104; idle 0, scan 1, accept 2, reject 3) ----
 export function drawAltarArt(g: CanvasRenderingContext2D, r: ReceiverState, t: number): boolean {
   if (drawPortalArt(g, r, t)) return true
-  if (gAltar(g, r, t)) return true
   if (!ready(IMG.altar)) return false
   let i = 0
   if (r.scanT > 0) i = 1
@@ -389,5 +421,5 @@ export function drawRelicIcon(g: CanvasRenderingContext2D, cx: number, cy: numbe
     g.drawImage(IMG.relicBig, Math.round(cx - size / 2), Math.round(cy - size / 2), size, size)
     return true
   }
-  return gRelicState(g, cx, cy, -1, t, Math.max(1, Math.round(scale)))
+  return false
 }

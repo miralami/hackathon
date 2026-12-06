@@ -1,11 +1,11 @@
 import { config } from '../../config'
 import { draw } from '../../systems/draw'
-import { gIcon } from './artGemini'
+import { drawUiSprite } from '../../systems/uiOvergrown'
 import type { LooseShard } from './throw'
 
 /**
- * Pemilik: Art (#4). Kepingan yang dilempar (throw.ts): ikon kepingan HUD (icons.png) bila ada, cadangan belah
- * ketupat prosedural. Berputar saat terbang; berdenyut pelan saat tergeletak supaya mudah ditemukan.
+ * Pemilik: Art (#4). Kepingan yang dilempar (throw.ts): memakai ikon kristal prosedural (ui_overgrown.png),
+ * cadangan belah ketupat prosedural. Berputar saat terbang; berdenyut pelan saat tergeletak.
  */
 export function drawLooseShards(g: CanvasRenderingContext2D, list: readonly LooseShard[], t: number): void {
   const color = config.delivery.colors.shard
@@ -15,7 +15,7 @@ export function drawLooseShards(g: CanvasRenderingContext2D, list: readonly Loos
     g.save()
     g.translate(Math.round(s.x), Math.round(s.y))
     if (!s.rest) g.rotate(s.t * 14 * Math.sign(s.vx || 1))
-    if (!gIcon(g, 'shard', 0, -6)) {
+    if (!drawUiSprite(g, 'icon_shard', 0, 0, 0.72)) {
       g.fillStyle = color
       g.beginPath()
       g.moveTo(0, -6)
