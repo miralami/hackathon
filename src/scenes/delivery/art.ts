@@ -197,13 +197,14 @@ export function drawDecorArt(g: CanvasRenderingContext2D, map: TileMap, avoid: R
   for (const d of list) frame(g, IMG.decor, d.i, 64, 64, d.x - 32, d.y - 64, d.flip)
 }
 
-// ---- kurir bertudung (16x16 digambar 2x; idle 0-3, run 4-9, jump 10, fall 11) ----
+// ---- kurir (16x16 digambar 2x, menghadap kanan; idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11,
+//      mendarat 12 dan kena 13-14 tersedia tapi belum dipakai) ----
 export function drawCourierArt(g: CanvasRenderingContext2D, b: PlatformBody, facing: number, t: number): boolean {
   if (!ready(IMG.courier)) return false
   let i: number
-  if (!b.onGround) i = b.vy < 0 ? 10 : 11
-  else if (Math.abs(b.vx) > 20) i = pick([4, 5, 6, 7, 8, 9], [0.08, 0.08, 0.08, 0.08, 0.08, 0.08], t)
-  else i = pick([0, 1, 2, 3], [0.22, 0.22, 0.22, 0.12], t)
+  if (!b.onGround) i = b.vy < 0 ? pick([8, 9], [0.1, 0.1], t) : pick([10, 11], [0.12, 0.12], t)
+  else if (Math.abs(b.vx) > 20) i = pick([2, 3, 4, 5, 6, 7], [0.08, 0.08, 0.08, 0.08, 0.08, 0.08], t)
+  else i = pick([0, 1], [0.5, 0.5], t)
   frame(g, IMG.courier, i, 16, 16, b.x + b.w / 2 - 16, b.y + b.h - 32, facing < 0, 2)
   return true
 }

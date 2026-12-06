@@ -209,7 +209,7 @@ for i, d in enumerate(DECOR):
 sheet.save(os.path.join(OUT, "decor.png"))
 
 # ---------------- kurir ----------------
-# Kurir bertudung TIDAK dari paket ini: courier.png (16x16, dibuat tim di Aseprite) dipakai apa adanya.
+# Kurir TIDAK dari paket ini: courier.png (15 frame 16x16, digambar tim di Piskel) dipakai apa adanya.
 
 # ---------------- relik ----------------
 crystal = item("magic crystal")

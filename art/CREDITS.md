@@ -1,9 +1,9 @@
 # Kredit aset visual
 
 Gambar dunia, relik, altar, dan latar berasal dari dua paket aset online di bawah. **Pengecualian:**
-karakter kurir bertudung (`art/export/courier.png`) tidak berasal dari paket ini; sprite itu dibuat
-lewat skrip Aseprite dengan bantuan AI (Claude) atas permintaan tim. Perhatikan aturan panitia
-tentang aset visual AI sebelum submit. File di `art/export/` adalah **hasil olahan** (dipotong, disusun ulang, sebagian diwarnai
+karakter kurir (`art/export/courier.png`) tidak berasal dari paket ini; sprite itu digambar tim di
+Piskel (piskelapp.com), 15 frame 16x16 (idle 0-1, lari 2-7, lompat 8-9, jatuh 10-11, mendarat 12, kena 13-14).
+Kurir bertudung lama (skrip Aseprite dengan bantuan AI) sudah diganti pada 6 Des. File di `art/export/` adalah **hasil olahan** (dipotong, disusun ulang, sebagian diwarnai
 ulang) oleh `art/tools/build_online_art.py`; paket aslinya tidak disimpan di repo.
 UI (panel, tombol, pembatas, sudut layar) memakai sheet pixel-art `art/export/forest_sheet.png`
 (dipotong oleh `src/systems/uiArt.ts`); teks, gulungan perkamen, dan lapisan gelap tetap digambar
